@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>HOF · Acompanhamento</title>
+<style>
+/* Dash de acompanhamento da HOF: Ano / Mês / Dia, por conta e por curso.
+   Nada de frente escrita à mão aqui: filtros, tabelas e gráficos saem do JSON. */
+:root{
+  --fundo:#f6f5f2; --painel:#fcfcfb; --linha:#e3e1da; --linha-2:#efede7;
+  --tx:#0b0b0b; --tx2:#52514e; --tx3:#8a887f;
+  --s1:#2a78d6; --s2:#eb6834; --neutro:#b4b2a8; --marca:#1c1b19; --chip:#ecebe5;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --fundo:#111110; --painel:#1a1a19; --linha:#2f2e2b; --linha-2:#242321;
+    --tx:#f0efec; --tx2:#c3c2b7; --tx3:#8d8b82;
+    --s1:#3987e5; --s2:#d95926; --neutro:#6b6a64; --marca:#f0efec; --chip:#272624;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --fundo:#111110; --painel:#1a1a19; --linha:#2f2e2b; --linha-2:#242321;
+  --tx:#f0efec; --tx2:#c3c2b7; --tx3:#8d8b82;
+  --s1:#3987e5; --s2:#d95926; --neutro:#6b6a64; --marca:#f0efec; --chip:#272624;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fundo);color:var(--tx);font:14.5px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1120px;margin:0 auto;padding:22px max(16px,env(safe-area-inset-right,0px)) 56px max(16px,env(safe-area-inset-left,0px));display:grid;gap:22px}
+h1{margin:0;font-size:clamp(22px,4vw,30px);line-height:1.15;letter-spacing:-.01em}
+h2{margin:0;font-size:15px;font-weight:650}
+p{margin:0}
+.num,td,th{font-variant-numeric:tabular-nums}
+.apagado{color:var(--tx2)} .mini{font-size:12.5px;color:var(--tx2)}
+
+.topo{display:flex;flex-wrap:wrap;gap:10px 20px;justify-content:space-between;align-items:flex-end}
+.topo .sub{color:var(--tx2);font-size:13px;margin-top:4px}
+.carimbo{font-size:12.5px;color:var(--tx2);text-align:right}
+.carimbo b{color:var(--tx);font-weight:600}
+button{font:inherit;color:inherit;cursor:pointer}
+.tema{background:none;border:1px solid var(--linha);border-radius:6px;padding:3px 9px;font-size:12px;color:var(--tx2);margin-top:6px}
+
+/* controles: tudo numa faixa só, acima dos gráficos */
+.controles{background:var(--painel);border:1px solid var(--linha);border-radius:10px;padding:14px;display:grid;gap:12px}
+.abas{display:inline-flex;border:1px solid var(--linha);border-radius:8px;overflow:hidden;width:max-content;max-width:100%}
+.abas button{background:none;border:0;padding:8px 18px;font-weight:600;color:var(--tx2)}
+.abas button+button{border-left:1px solid var(--linha)}
+.abas button[aria-pressed="true"]{background:var(--marca);color:var(--fundo)}
+.grupo{display:grid;gap:6px;min-width:0}
+.rot{font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--tx3)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{background:var(--chip);border:1px solid transparent;border-radius:999px;padding:4px 11px;font-size:13px;color:var(--tx2);white-space:nowrap}
+.chip[aria-pressed="true"]{background:var(--marca);color:var(--fundo)}
+.chip .tag{font-size:11px;opacity:.75}
+.periodo{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.periodo input[type=date]{font:inherit;color:var(--tx);background:var(--fundo);border:1px solid var(--linha);border-radius:6px;padding:5px 8px}
+.seta{background:var(--chip);border:0;border-radius:6px;padding:5px 11px;font-size:15px}
+.seta:disabled{opacity:.35;cursor:default}
+
+/* números do período */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--linha);border:1px solid var(--linha);border-radius:10px;overflow:hidden}
+.kpi{background:var(--painel);padding:15px 16px;display:grid;gap:2px;align-content:start;min-width:0}
+.kpi .v{font-size:clamp(21px,2.8vw,28px);font-weight:700;line-height:1.15;letter-spacing:-.01em}
+.kpi .s{font-size:12.5px;color:var(--tx2)}
+.kpi .s b{color:var(--tx);font-weight:600}
+@media (max-width:820px){.kpis{grid-template-columns:1fr 1fr}}
+@media (max-width:400px){.kpis{grid-template-columns:1fr}}
+
+.cartao{background:var(--painel);border:1px solid var(--linha);border-radius:10px;padding:16px;display:grid;gap:12px;min-width:0}
+.cab{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:space-between;align-items:baseline}
+.legenda{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--tx2)}
+.legenda i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.graf{position:relative;min-width:0}
+.graf svg{display:block;width:100%;height:auto;overflow:visible}
+.graf text{font:11px system-ui,-apple-system,sans-serif;fill:var(--tx3)}
+.dica{position:absolute;pointer-events:none;background:var(--marca);color:var(--fundo);border-radius:6px;padding:7px 10px;font-size:12.5px;line-height:1.45;white-space:nowrap;z-index:5;display:none}
+.dica b{font-weight:650}
+.seg{display:inline-flex;border:1px solid var(--linha);border-radius:6px;overflow:hidden}
+.seg button{background:none;border:0;padding:3px 10px;font-size:12.5px;color:var(--tx2)}
+.seg button+button{border-left:1px solid var(--linha)}
+.seg button[aria-pressed="true"]{background:var(--chip);color:var(--tx);font-weight:600}
+.aviso{font-size:13px;color:var(--tx2);border-left:3px solid var(--neutro);padding:2px 0 2px 10px}
+
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:13.5px}
+th,td{padding:7px 10px;text-align:right;border-bottom:1px solid var(--linha-2);white-space:nowrap}
+th{font-size:11.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--tx3);border-bottom:1px solid var(--linha)}
+th:first-child,td:first-child,th.e,td.e{text-align:left}
+tbody tr.clic{cursor:pointer}
+tbody tr.clic:hover{background:var(--linha-2)}
+tfoot td{font-weight:650;border-top:1px solid var(--linha);border-bottom:0}
+td .et{display:inline-block;font-size:11px;color:var(--tx2);background:var(--chip);border-radius:4px;padding:0 6px;margin-left:6px}
+td.forte{font-weight:650}
+td .bar{display:block;height:3px;border-radius:2px;background:var(--s1);margin-top:3px;min-width:1px}
+td .bar.ant{background:var(--neutro)}
+.vazio{padding:26px 0;text-align:center;color:var(--tx2)}
+details{font-size:13px;color:var(--tx2)}
+details summary{cursor:pointer;color:var(--tx)}
+details ul{margin:6px 0 0;padding-left:18px}
+.notas{font-size:13px;color:var(--tx2);display:grid;gap:6px}
+.notas b{color:var(--tx);font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topo">
+    <div>
+      <h1>HOF · Acompanhamento</h1>
+      <p class="sub">Investimento, resultado e custo por resultado no Meta Ads, por conta e por curso. Valores sem imposto.</p>
+    </div>
+    <div class="carimbo">
+      <div>Atualizado em <b id="atualizado"></b> (horário de Brasília)</div>
+      <div id="ate"></div>
+      <button class="tema" id="tema" type="button">Tema claro/escuro</button>
+    </div>
+  </header>
+
+  <section class="controles" aria-label="Filtros">
+    <div class="abas" role="group" aria-label="Visão" id="abas"></div>
+    <div class="grupo" id="g-periodo"><span class="rot" id="rot-periodo"></span><div class="periodo" id="periodo"></div></div>
+    <div class="grupo"><span class="rot">Conta</span><div class="chips" id="f-contas"></div></div>
+    <div class="grupo"><span class="rot">Curso</span><div class="chips" id="f-frentes"></div></div>
+  </section>
+
+  <section class="kpis" id="kpis" aria-label="Números do período"></section>
+  <div id="avisos" style="display:grid;gap:8px"></div>
+
+  <section class="cartao" id="c-graf">
+    <div class="cab"><h2 id="t-inv"></h2><div class="legenda" id="leg-inv"></div></div>
+    <div class="graf" id="g-inv"></div>
+    <div class="cab"><h2 id="t-custo"></h2><div class="seg" id="seg-custo" role="group" aria-label="Resultado do gráfico de custo"></div></div>
+    <div class="graf" id="g-custo"></div>
+    <p class="mini" id="dica-clique"></p>
+  </section>
+
+  <section class="cartao" id="c-periodo">
+    <div class="cab"><h2 id="t-periodo"></h2></div>
+    <div class="tw" id="tab-periodo"></div>
+  </section>
+
+  <section class="cartao">
+    <div class="cab"><h2 id="t-cc"></h2><span class="mini">Cada linha é um curso numa conta, separado pelo que a campanha busca.</span></div>
+    <div class="tw" id="tab-cc"></div>
+    <div id="baldes"></div>
+  </section>
+
+  <section class="notas">
+    <p><b>Como ler.</b> O resultado de cada linha é o que aquelas campanhas buscam: conversa iniciada no WhatsApp, lead (formulário do Meta ou cadastro no site) ou compra. O custo por resultado é o gasto dessas campanhas dividido pelo resultado delas. Campanha de alcance, distribuição ou seguidores entra no investimento, mas não tem custo por resultado.</p>
+    <p><b>Compras.</b> O número de compras e o valor contam tudo o que o pixel registrou, em qualquer campanha. O custo por compra olha só as campanhas de venda.</p>
+    <p><b>Contas antigas.</b> As contas desativadas em 2026 só têm o investimento fechado de cada mês, sem resultado e sem dia a dia. Elas somam no Ano e no Mês, marcadas como conta antiga. O dia a dia existe só para as contas em uso.</p>
+    <p><b>Mesmo investimento do dash financeiro.</b> Os cursos seguem a mesma classificação e os valores são os mesmos, sem imposto. O dia de hoje ainda está aberto e sobe ao longo do dia.</p>
+  </section>
+</div>
+
+<script>
+const D = {"atualizado":"29/11/2026 às 08h14","ano":2026,"ultimoDia":332,"contas":[{"n":"Paciente Modelo","antiga":false},{"n":"Presencial BR","antiga":false},{"n":"Portugal R$","antiga":false},{"n":"Presenciais (conta antiga)","antiga":true},{"n":"LATAM (conta antiga)","antiga":true},{"n":"Portugal (conta antiga)","antiga":true}],"frentes":["PACIENTE RP","PACIENTE LINS","ESPECIALIZAÇÃO OFF","IMERSÃO ONE","ELEVATE PORTO","INSIDERS","SSN (fora GGD)","EPIC","PACIENTE SP","HSS","OUTROS","DISTRIBUIÇÃO","PLAY","INTENSIVE","SEGUIDORES","ORIGENZ"],"L":[[50,0,0,0,102.62,9,0,0,0,0.0],[51,0,0,0,146.82,28,0,0,0,0.0],[52,0,0,0,211.02,27,0,0,0,0.0],[53,0,0,0,194.23,33,0,0,0,0.0],[54,0,0,0,118.96,27,0,0,0,0.0],[55,0,0,0,54.98,12,0,0,0,0.0],[56,0,0,0,66.87,11,0,0,0,0.0],[57,0,0,0,83.24,24,0,0,0,0.0],[58,0,0,0,84.54,18,0,0,0,0.0],[59,0,0,0,70.87,16,0,0,0,0.0],[60,0,0,0,118.42,17,0,0,0,0.0],[61,0,0,0,174.07,23,0,0,0,0.0],[62,0,0,0,114.8,8,0,0,0,0.0],[63,0,0,0,66.93,12,0,0,0,0.0],[64,0,0,0,71.27,6,0,0,0,0.0],[65,0,0,0,82.63,8,0,0,0,0.0],[66,0,0,0,79.71,14,0,0,0,0.0],[67,0,0,0,105.34,17,0,0,0,0.0],[68,0,0,0,108.65,13,0,0,0,0.0],[69,0,0,0,49.63,8,0,0,0,0.0],[70,0,0,0,57.17,13,0,0,0,0.0],[71,0,0,0,39.37,5,0,0,0,0.0],[72,0,0,0,45.68,5,0,0,0,0.0],[73,0,0,0,33.79,4,0,0,0,0.0],[74,0,0,0,70.99,8,0,0,0,0.0],[75,0,0,0,66.39,14,0,0,0,0.0],[76,0,0,0,52.43,8,0,0,0,0.0],[77,0,0,0,42.73,5,0,0,0,0.0],[78,0,0,0,40.68,8,0,0,0,0.0],[79,0,0,0,42.25,10,0,0,0,0.0],[80,0,0,0,26.27,4,0,0,0,0.0],[81,0,0,0,112.77,16,0,0,0,0.0],[82,0,0,0,84.02,20,0,0,0,0.0],[83,0,0,0,197.47,26,0,0,0,0.0],[84,0,0,0,179.26,29,0,0,0,0.0],[85,0,0,0,242.03,43,0,0,0,0.0],[86,0,0,0,214.83,24,0,0,0,0.0],[87,0,0,0,241.41,38,0,0,0,0.0],[88,0,0,0,219.6,29,0,0,0,0.0],[89,0,0,0,358.53,45,0,0,0,0.0],[90,0,0,0,425.17,36,0,0,0,0.0],[91,0,0,0,450.28,55,0,0,0,0.0],[92,0,0,0,375.22,46,0,0,0,0.0],[93,0,0,0,413.1,41,0,0,0,0.0],[94,0,0,0,514.94,33,0,0,0,0.0],[95,0,0,0,200.17,12,0,0,0,0.0],[96,0,0,0,98.47,4,0,0,0,0.0],[97,0,0,0,62.23,10,0,0,0,0.0],[98,0,0,0,15.92,1,0,0,0,0.0],[99,0,0,0,23.53,2,0,0,0,0.0],[100,0,0,0,29.79,5,0,0,0,0.0],[101,0,0,0,29.7,2,0,0,0,0.0],[102,0,0,0,315.13,22,0,0,0,0.0],[103,0,0,0,504.25,39,0,0,0,0.0],[103,0,1,0,333.7,7,0,0,0,0.0],[104,0,0,0,280.81,26,0,0,0,0.0],[104,0,1,0,152.08,3,0,0,0,0.0],[105,0,0,0,232.99,30,0,0,0,0.0],[105,0,1,0,1.99,1,0,0,0,0.0],[106,0,0,0,265.49,27,0,0,0,0.0],[107,0,0,0,271.44,23,0,0,0,0.0],[108,0,0,0,206.31,19,0,0,0,0.0],[109,0,0,0,357.54,21,0,0,0,0.0],[110,0,0,0,404.18,34,0,0,0,0.0],[111,0,0,0,277.1,17,0,0,0,0.0],[112,0,0,0,349.88,30,0,0,0,0.0],[113,0,0,0,288.84,36,0,0,0,0.0],[114,0,0,0,174.99,19,0,0,0,0.0],[115,0,0,0,297.0,43,0,0,0,0.0],[116,0,0,0,268.14,42,0,0,0,0.0],[117,0,0,0,228.55,30,0,0,0,0.0],[118,0,0,0,146.02,18,0,0,0,0.0],[119,0,0,0,119.13,19,0,0,0,0.0],[120,0,0,0,151.46,30,0,0,0,0.0],[121,0,0,0,139.74,35,0,0,0,0.0],[122,0,0,0,183.96,31,0,0,0,0.0],[123,0,0,0,192.63,31,0,0,0,0.0],[124,0,0,0,291.94,31,0,0,0,0.0],[125,0,0,0,177.97,38,0,0,0,0.0],[126,0,0,0,148.13,26,0,0,0,0.0],[127,0,0,0,207.21,33,0,0,0,0.0],[128,0,0,0,171.93,28,0,0,0,0.0],[129,0,0,0,178.28,25,0,0,0,0.0],[130,0,0,0,238.32,33,0,0,0,0.0],[131,0,0,0,327.87,49,0,0,0,0.0],[132,0,0,0,341.79,53,0,0,0,0.0],[133,0,0,0,398.66,41,0,0,0,0.0],[134,0,0,0,448.82,49,0,0,0,0.0],[135,0,0,0,218.41,28,0,0,0,0.0],[136,0,0,0,103.76,18,0,0,0,0.0],[137,0,0,0,167.61,27,0,0,0,0.0],[138,0,0,0,137.73,21,0,0,0,0.0],[139,0,0,0,128.73,21,0,0,0,0.0],[140,0,0,0,111.45,18,0,0,0,0.0],[141,0,0,0,28.27,9,0,0,0,0.0],[144,0,0,0,196.12,15,0,0,0,0.0],[145,0,0,0,223.57,34,0,0,0,0.0],[146,0,0,0,177.53,31,0,0,0,0.0],[147,0,0,0,189.68,31,0,0,0,0.0],[148,0,0,0,174.03,25,0,0,0,0.0],[149,0,0,0,168.36,27,0,0,0,0.0],[150,0,0,0,125.78,27,0,0,0,0.0],[151,0,0,0,208.2,24,0,0,0,0.0],[152,0,0,0,271.4,27,0,0,0,0.0],[153,0,0,0,225.76,34,0,0,0,0.0],[154,0,0,0,171.83,43,0,0,0,0.0],[155,0,0,0,142.48,26,0,0,0,0.0],[156,0,0,0,171.58,29,0,0,0,0.0],[157,0,0,0,208.18,37,0,0,0,0.0],[158,0,0,0,191.21,31,0,0,0,0.0],[159,0,0,0,254.07,28,0,0,0,0.0],[160,0,0,0,197.15,29,0,0,0,0.0],[161,0,0,0,177.29,24,0,0,0,0.0],[162,0,0,0,145.57,19,0,0,0,0.0],[163,0,0,0,160.63,21,0,0,0,0.0],[164,0,0,0,166.91,15,0,0,0,0.0],[165,0,0,0,205.13,23,1,0,0,0.0],[166,0,0,0,222.26,17,0,0,0,0.0],[167,0,0,0,87.62,13,0,0,0,0.0],[168,0,0,0,165.61,20,0,0,0,0.0],[169,0,0,0,200.25,17,0,0,0,0.0],[170,0,0,0,209.75,33,0,0,0,0.0],[171,0,0,0,173.75,17,0,0,0,0.0],[172,0,0,0,222.21,14,0,0,0,0.0],[173,0,0,0,242.97,13,0,0,0,0.0],[174,0,0,0,158.44,16,0,0,0,0.0],[175,0,0,0,146.74,16,0,0,0,0.0],[176,0,0,0,154.95,21,0,0,0,0.0],[177,0,0,0,160.07,17,0,0,0,0.0],[178,0,0,0,180.61,23,0,0,0,0.0],[179,0,0,0,211.34,21,0,0,0,0.0],[180,0,0,0,244.23,26,0,0,0,0.0],[181,0,0,0,213.8,19,0,0,0,0.0],[182,0,0,0,127.7,10,0,0,0,0.0],[183,0,0,0,59.25,7,0,0,0,0.0],[184,0,0,0,53.83,8,0,0,0,0.0],[185,0,0,0,85.7,7,0,0,0,0.0],[186,0,0,0,115.87,11,0,0,0,0.0],[187,0,0,0,116.02,14,0,0,0,0.0],[188,0,0,0,95.32,16,0,0,0,0.0],[189,0,0,0,73.44,10,0,0,0,0.0],[190,0,0,0,95.44,12,0,0,0,0.0],[191,0,0,0,104.21,12,0,0,0,0.0],[192,0,0,0,144.75,22,0,0,0,0.0],[193,0,0,0,156.22,22,0,0,0,0.0],[194,0,0,0,198.91,18,0,0,0,0.0],[195,0,0,0,161.05,23,0,0,0,0.0],[196,0,0,0,110.16,5,0,0,0,0.0],[197,0,0,0,131.95,11,0,0,0,0.0],[198,0,0,0,108.97,21,0,0,0,0.0],[199,0,0,0,160.35,32,0,0,0,0.0],[200,0,0,0,170.22,18,0,0,0,0.0],[201,0,0,0,193.74,26,0,0,0,0.0],[202,0,0,0,145.28,23,0,0,0,0.0],[203,0,0,0,119.79,16,0,0,0,0.0],[204,0,0,0,223.98,30,0,0,0,0.0],[205,0,0,0,222.99,18,0,0,0,0.0],[206,0,0,0,185.92,22,0,0,0,0.0],[207,0,0,0,284.08,26,0,0,0,0.0],[207,0,1,0,67.18,11,0,0,0,0.0],[208,0,0,0,314.27,33,0,0,0,0.0],[208,0,1,0,68.91,6,0,0,0,0.0],[209,0,0,0,215.66,25,0,0,0,0.0],[209,0,1,0,68.13,10,0,0,0,0.0],[210,0,0,0,281.08,28,0,0,0,0.0],[210,0,1,0,64.92,11,0,0,0,0.0],[211,0,0,0,278.31,35,0,0,0,0.0],[211,0,1,0,64.75,5,0,0,0,0.0],[212,0,0,0,330.85,20,0,0,0,0.0],[212,0,1,0,59.31,4,0,0,0,0.0],[213,0,0,0,302.16,29,0,0,0,0.0],[213,0,1,0,60.5,4,0,0,0,0.0],[214,0,0,0,316.92,23,0,0,0,0.0],[214,0,1,0,62.16,3,0,0,0,0.0],[215,0,0,0,353.96,28,0,0,0,0.0],[215,0,1,0,75.38,5,0,0,0,0.0],[216,0,0,0,443.42,31,0,0,0,0.0],[216,0,1,0,70.86,2,0,0,0,0.0],[217,0,0,0,292.11,34,0,0,0,0.0],[217,0,1,0,61.15,3,0,0,0,0.0],[218,0,0,0,422.96,29,0,0,0,0.0],[218,0,1,0,66.16,5,0,0,0,0.0],[219,0,0,0,344.39,41,0,0,0,0.0],[219,0,1,0,59.18,7,0,0,0,0.0],[220,0,0,0,321.52,35,0,0,0,0.0],[220,0,1,0,59.56,1,0,0,0,0.0],[221,0,0,0,506.07,31,0,0,0,0.0],[221,0,1,0,55.68,6,0,0,0,0.0],[222,0,0,0,515.57,30,0,0,0,0.0],[222,0,1,0,56.06,4,0,0,0,0.0],[223,0,0,0,317.22,25,0,0,0,0.0],[223,0,1,0,51.78,1,0,0,0,0.0],[224,0,0,0,226.46,26,0,0,0,0.0],[224,0,1,0,22.9,1,0,0,0,0.0],[225,0,0,0,419.38,24,0,0,0,0.0],[226,0,0,0,521.96,33,0,0,0,0.0],[227,0,0,0,328.7,28,0,0,0,0.0],[228,0,0,0,182.58,13,0,0,0,0.0],[229,0,0,0,137.73,15,0,0,0,0.0],[230,0,0,0,103.18,7,0,0,0,0.0],[231,0,0,0,124.1,5,0,0,0,0.0],[232,0,0,0,599.28,23,0,0,0,0.0],[233,0,0,0,259.8,23,0,0,0,0.0],[234,0,0,0,193.18,24,0,0,0,0.0],[235,0,0,0,644.04,38,0,0,0,0.0],[236,0,0,0,575.32,35,0,0,0,0.0],[237,0,0,0,266.01,20,0,0,0,0.0],[237,1,2,0,169.13,1,0,0,0,0.0],[237,1,3,0,127.36,2,0,0,0,0.0],[238,0,0,0,325.06,33,0,0,0,0.0],[238,1,2,0,210.82,8,0,0,0,0.0],[238,1,3,0,191.93,5,0,0,0,0.0],[239,0,0,0,159.52,21,0,0,0,0.0],[239,1,2,0,58.45,3,0,0,0,0.0],[239,1,3,0,138.45,3,0,0,0,0.0],[240,0,0,0,0.0,5,0,0,0,0.0],[240,1,2,0,86.94,4,0,0,0,0.0],[240,1,3,0,189.78,5,0,0,0,0.0],[241,0,0,0,1.48,0,0,0,0,0.0],[241,1,2,0,88.28,0,0,0,0,0.0],[241,1,3,0,160.97,1,0,0,0,0.0],[242,0,0,0,177.0,13,0,0,0,0.0],[242,1,2,0,146.13,6,0,0,0,0.0],[242,1,3,0,135.87,0,1,0,0,0.0],[243,0,0,0,74.15,2,0,0,0,0.0],[243,1,2,0,102.63,3,0,0,0,0.0],[243,1,3,0,120.13,0,0,0,0,0.0],[244,0,0,0,211.43,26,0,0,0,0.0],[244,1,2,0,96.04,0,0,0,0,0.0],[244,1,3,0,154.47,0,0,0,0,0.0],[244,2,4,1,64.41,0,7,0,0,0.0],[245,0,0,0,233.81,36,0,0,0,0.0],[245,1,2,0,59.74,0,0,0,0,0.0],[245,1,3,0,70.36,2,0,0,0,0.0],[245,2,4,1,150.31,0,10,0,0,0.0],[246,0,0,0,259.89,32,0,0,0,0.0],[246,1,2,0,44.74,3,0,0,0,0.0],[246,1,3,0,102.68,0,0,0,0,0.0],[246,1,5,0,89.5,8,0,0,0,0.0],[246,2,4,1,85.46,0,2,0,0,0.0],[247,0,0,0,144.19,21,0,0,0,0.0],[247,1,2,0,19.2,0,0,0,0,0.0],[247,1,3,0,116.08,8,1,0,0,0.0],[247,1,5,0,68.68,11,0,0,0,0.0],[247,2,4,1,67.81,0,4,0,0,0.0],[248,0,0,0,98.8,13,0,0,0,0.0],[248,1,2,0,28.17,1,0,0,0,0.0],[248,1,3,0,139.99,7,0,0,0,0.0],[248,1,5,0,278.79,32,0,0,0,0.0],[248,2,4,1,79.2,0,4,0,0,0.0],[249,0,0,0,84.28,9,0,0,0,0.0],[249,1,2,0,34.91,1,0,0,0,0.0],[249,1,3,0,110.02,3,1,0,0,0.0],[249,1,5,0,306.81,41,1,0,0,0.0],[249,2,4,1,51.9,0,1,0,0,0.0],[250,0,0,0,163.98,21,0,0,0,0.0],[250,1,2,0,31.35,3,0,0,0,0.0],[250,1,3,0,75.04,3,0,0,0,0.0],[250,1,5,0,265.29,29,2,0,0,0.0],[250,2,4,1,60.16,0,3,0,0,0.0],[251,0,0,0,151.33,18,0,0,0,0.0],[251,1,2,0,32.82,3,0,0,0,0.0],[251,1,3,0,68.82,5,0,0,0,0.0],[251,1,5,0,184.01,10,0,0,0,0.0],[251,2,4,1,58.22,0,0,0,0,0.0],[252,0,0,0,245.61,37,0,0,0,0.0],[252,0,6,0,20.17,6,0,0,0,0.0],[252,0,6,3,14.96,0,0,0,0,0.0],[252,1,2,0,33.56,1,0,0,0,0.0],[252,1,3,0,66.53,1,0,0,0,0.0],[252,1,5,0,185.65,10,1,0,0,0.0],[252,2,4,1,61.75,0,3,0,0,0.0],[253,0,0,0,129.88,23,0,0,0,0.0],[253,0,6,0,23.16,6,0,0,0,0.0],[253,0,6,3,28.68,0,0,0,0,0.0],[253,1,2,0,28.18,0,0,0,0,0.0],[253,1,3,0,37.41,0,0,0,0,0.0],[253,1,5,0,105.79,7,0,0,0,0.0],[253,2,4,1,53.32,0,1,0,0,0.0],[254,0,0,0,86.58,15,0,0,0,0.0],[254,0,6,0,26.56,8,0,0,0,0.0],[254,0,6,3,28.46,0,0,0,0,0.0],[254,1,2,0,20.65,0,0,0,0,0.0],[254,1,3,0,15.94,0,0,0,0,0.0],[254,1,5,0,0.0,1,0,0,0,0.0],[254,2,4,1,54.32,0,2,0,0,0.0],[255,0,0,0,184.95,23,0,0,0,0.0],[255,1,2,0,12.69,0,0,0,0,0.0],[255,1,3,0,74.23,3,0,0,0,0.0],[255,2,4,1,71.97,0,1,0,0,0.0],[256,0,0,0,137.13,18,0,0,0,0.0],[256,1,2,0,0.0,1,0,0,0,0.0],[256,1,3,0,85.88,5,0,0,0,0.0],[256,1,5,0,0.0,1,0,0,0,0.0],[256,2,4,1,63.74,0,3,0,0,0.0],[257,0,0,0,147.7,25,0,0,0,0.0],[257,1,2,0,129.23,3,0,0,0,0.0],[257,1,3,0,71.97,7,0,0,0,0.0],[257,1,5,0,18.18,0,0,0,0,0.0],[257,2,4,1,63.64,0,0,0,0,0.0],[258,0,0,0,146.58,25,0,0,0,0.0],[258,1,2,0,99.63,1,0,0,0,0.0],[258,1,3,0,60.45,3,0,0,0,0.0],[258,1,5,0,0.0,1,0,0,0,0.0],[258,2,4,1,52.64,0,1,0,0,0.0],[259,0,0,0,141.7,15,0,0,0,0.0],[259,1,2,0,77.09,7,0,0,0,0.0],[259,1,3,0,51.95,5,0,0,0,0.0],[259,2,4,1,57.77,0,2,0,0,0.0],[260,0,0,0,127.03,19,0,0,0,0.0],[260,1,2,0,84.92,6,0,0,0,0.0],[260,1,3,0,38.61,0,0,0,0,0.0],[260,2,4,1,64.05,0,2,0,0,0.0],[261,0,0,0,130.68,17,0,0,0,0.0],[261,1,2,0,77.56,12,0,0,0,0.0],[261,1,3,0,35.55,6,0,0,0,0.0],[261,2,4,1,44.44,0,1,0,0,0.0],[262,0,0,0,114.42,19,0,0,0,0.0],[262,1,2,0,48.69,1,0,0,0,0.0],[262,1,3,0,66.21,2,0,0,0,0.0],[262,2,4,1,64.98,0,2,0,0,0.0],[263,0,0,0,188.7,20,0,0,0,0.0],[263,1,2,0,79.09,2,0,0,0,0.0],[263,1,3,0,72.15,4,2,0,0,0.0],[263,2,4,1,63.23,0,0,0,0,0.0],[264,0,0,0,149.31,25,0,0,0,0.0],[264,0,6,0,76.08,7,0,0,0,0.0],[264,1,2,0,45.35,3,0,0,0,0.0],[264,1,3,0,35.05,0,0,0,0,0.0],[264,2,4,1,80.32,0,5,0,0,0.0],[265,0,0,0,86.12,12,0,0,0,0.0],[265,0,6,0,69.17,5,0,0,0,0.0],[265,1,2,0,31.33,0,0,0,0,0.0],[265,1,3,0,29.6,1,0,0,0,0.0],[265,2,4,1,66.49,0,2,0,0,0.0],[266,0,0,0,91.02,10,0,0,0,0.0],[266,0,6,0,61.05,8,0,0,0,0.0],[266,1,2,0,26.42,0,0,0,0,0.0],[266,1,3,0,27.72,1,0,0,0,0.0],[266,2,4,1,63.64,0,2,0,0,0.0],[267,0,0,0,81.01,12,0,0,0,0.0],[267,0,6,0,63.43,7,0,0,0,0.0],[267,1,2,0,5.77,0,0,0,0,0.0],[267,1,3,0,25.14,1,0,0,0,0.0],[267,2,4,1,80.79,0,4,0,0,0.0],[268,0,0,0,76.69,6,0,0,0,0.0],[268,0,6,0,79.85,5,0,0,0,0.0],[268,1,3,0,13.64,1,0,0,0,0.0],[268,2,4,1,57.83,0,2,0,0,0.0],[269,0,0,0,57.53,5,0,0,0,0.0],[269,0,6,0,64.54,4,0,0,0,0.0],[269,1,3,0,35.41,2,0,0,0,0.0],[269,2,4,1,67.47,0,3,0,0,0.0],[270,0,0,0,252.54,21,0,0,0,0.0],[270,0,6,0,70.82,6,0,0,0,0.0],[270,1,3,0,41.3,3,0,0,0,0.0],[270,2,4,1,66.23,0,2,0,0,0.0],[271,0,0,0,201.57,19,0,0,0,0.0],[271,0,6,0,95.88,7,0,0,0,0.0],[271,1,2,0,30.74,0,0,0,0,0.0],[271,1,3,0,34.9,3,1,0,0,0.0],[271,2,4,1,75.3,0,4,0,0,0.0],[272,0,0,0,86.32,19,0,0,0,0.0],[272,0,6,0,87.83,9,0,0,0,0.0],[272,1,2,0,102.17,4,0,0,0,0.0],[272,1,3,0,29.26,2,0,0,0,0.0],[272,1,7,0,44.16,5,0,0,0,0.0],[272,2,4,1,58.26,0,2,0,0,0.0],[273,0,0,0,78.43,11,0,0,0,0.0],[273,0,6,0,77.3,3,0,0,0,0.0],[273,1,2,0,153.7,2,0,0,0,0.0],[273,1,7,0,306.56,28,1,0,0,0.0],[273,2,4,1,43.64,0,2,0,0,0.0],[274,0,0,0,74.62,12,0,0,0,0.0],[274,0,6,0,68.96,6,0,0,0,0.0],[274,1,2,0,161.27,13,1,0,0,0.0],[274,1,3,0,0.0,2,0,0,0,0.0],[274,1,7,0,230.35,15,2,0,0,0.0],[274,2,4,1,59.95,0,1,0,0,0.0],[275,0,0,0,110.01,20,0,0,0,0.0],[275,0,6,0,59.67,3,0,0,0,0.0],[275,1,2,0,121.9,8,0,0,0,0.0],[275,1,7,0,169.56,6,0,0,0,0.0],[275,2,4,1,48.35,1,0,0,0,0.0],[276,0,0,0,161.03,35,0,0,0,0.0],[276,0,6,0,69.12,4,0,0,0,0.0],[276,1,2,0,140.57,19,1,0,0,0.0],[276,1,7,0,204.81,6,0,0,0,0.0],[276,2,4,1,68.07,0,1,0,0,0.0],[277,0,0,0,156.54,26,0,0,0,0.0],[277,0,6,0,72.18,6,0,0,0,0.0],[277,1,2,0,111.24,7,1,0,0,0.0],[277,1,7,0,195.82,8,0,0,0,0.0],[277,2,4,1,397.98,0,14,0,0,0.0],[278,0,0,0,104.05,12,0,0,0,0.0],[278,0,6,0,40.18,2,0,0,0,0.0],[278,1,2,0,125.08,4,0,0,0,0.0],[278,1,7,0,609.72,49,0,0,0,0.0],[278,2,4,1,638.84,0,32,0,0,0.0],[279,0,0,0,45.85,9,0,0,0,0.0],[279,1,2,0,133.31,3,1,0,0,0.0],[279,1,7,0,860.24,85,4,0,0,0.0],[279,2,4,1,535.07,1,32,0,0,0.0],[280,0,0,0,106.04,21,0,0,0,0.0],[280,1,2,0,132.08,3,0,0,0,0.0],[280,1,7,0,248.61,35,0,0,0,0.0],[280,2,4,1,280.67,0,19,0,0,0.0],[281,0,0,0,103.73,15,0,0,0,0.0],[281,1,2,0,99.23,2,0,0,0,0.0],[281,1,7,0,0.0,5,0,0,0,0.0],[281,2,4,1,182.11,0,10,0,0,0.0],[282,0,0,0,81.23,16,0,0,0,0.0],[282,1,2,0,47.47,2,0,0,0,0.0],[282,1,7,0,0.0,1,0,0,0,0.0],[282,2,4,1,123.88,0,10,0,0,0.0],[283,0,0,0,96.8,15,0,0,0,0.0],[283,1,2,0,101.74,5,0,0,0,0.0],[283,1,7,0,0.0,1,0,0,0,0.0],[283,2,4,1,157.94,0,3,0,0,0.0],[284,0,0,0,76.19,19,0,0,0,0.0],[284,1,2,0,91.16,4,0,0,0,0.0],[284,1,7,0,0.0,1,0,0,0,0.0],[284,2,4,1,199.79,0,14,0,0,0.0],[285,0,0,0,116.76,22,0,0,0,0.0],[285,1,2,0,74.44,1,0,0,0,0.0],[285,1,7,0,227.62,15,1,0,0,0.0],[285,2,4,1,539.61,0,19,0,0,0.0],[286,0,0,0,126.74,30,0,0,0,0.0],[286,1,2,0,81.0,4,2,0,0,0.0],[286,1,7,0,258.71,21,0,0,0,0.0],[286,2,4,1,581.78,0,10,0,0,0.0],[287,0,0,0,81.44,14,1,0,0,0.0],[287,1,2,0,49.84,2,0,0,0,0.0],[287,1,7,0,0.0,1,0,0,0,0.0],[287,2,4,1,377.75,0,8,0,0,0.0],[288,0,0,0,165.23,17,0,0,0,0.0],[288,1,2,0,36.85,3,0,0,0,0.0],[288,2,4,1,415.65,0,13,0,0,0.0],[289,0,0,0,86.74,11,0,0,0,0.0],[289,1,2,0,28.39,1,0,0,0,0.0],[289,2,4,1,408.6,0,13,0,0,0.0],[290,0,0,0,121.01,8,0,0,0,0.0],[290,1,2,0,52.65,0,0,0,0,0.0],[290,2,4,1,493.0,0,6,0,0,0.0],[291,0,0,0,208.56,28,0,0,0,0.0],[291,1,2,0,66.11,3,0,0,0,0.0],[291,2,4,1,375.81,0,7,0,0,0.0],[292,0,0,0,141.17,34,0,0,0,0.0],[292,1,2,0,11.13,2,0,0,0,0.0],[292,1,7,0,42.09,2,1,0,0,0.0],[292,1,7,1,35.27,0,0,0,0,0.0],[292,2,4,1,434.84,0,4,0,0,0.0],[293,0,0,0,121.91,24,0,0,0,0.0],[293,1,7,1,53.24,2,2,0,0,0.0],[293,2,4,1,248.26,0,6,0,0,0.0],[294,0,0,0,78.33,16,0,0,0,0.0],[294,1,7,1,78.73,2,6,0,0,0.0],[294,2,4,1,105.09,0,3,0,0,0.0],[295,0,0,0,90.68,19,0,0,0,0.0],[295,1,7,1,73.6,7,6,0,0,0.0],[295,2,4,1,94.91,0,3,0,0,0.0],[296,0,0,0,53.62,18,0,0,0,0.0],[296,1,7,1,62.37,7,7,0,0,0.0],[296,2,4,1,76.89,0,0,0,0,0.0],[297,0,0,0,67.19,12,0,0,0,0.0],[297,1,7,1,116.27,8,7,0,0,0.0],[297,2,4,1,90.71,0,3,0,0,0.0],[298,0,0,0,77.77,15,0,0,0,0.0],[298,1,7,1,120.97,2,3,0,0,0.0],[298,2,4,1,99.2,0,6,0,0,0.0],[299,0,0,0,138.55,19,0,0,0,0.0],[299,0,8,0,273.52,3,0,0,0,0.0],[299,1,7,1,104.66,2,4,0,0,0.0],[299,2,4,1,149.04,0,5,0,0,0.0],[300,0,0,0,119.51,26,0,0,0,0.0],[300,0,8,0,92.12,5,0,0,0,0.0],[300,1,7,1,138.83,13,2,0,0,0.0],[300,2,4,1,99.22,0,8,0,0,0.0],[301,0,0,0,105.84,23,0,0,0,0.0],[301,0,8,0,42.57,1,0,0,0,0.0],[301,1,7,1,265.73,6,5,0,0,0.0],[301,2,4,1,70.42,0,2,0,0,0.0],[302,0,0,0,65.55,11,0,0,0,0.0],[302,0,8,0,83.54,6,0,0,0,0.0],[302,1,7,1,240.52,8,5,0,0,0.0],[302,2,4,1,65.53,0,2,0,0,0.0],[303,0,0,0,126.06,20,0,0,0,0.0],[303,0,8,0,56.02,4,0,0,0,0.0],[303,1,7,1,252.42,3,4,0,0,0.0],[303,2,4,1,62.49,0,0,0,0,0.0],[304,0,0,0,155.34,30,0,0,0,0.0],[304,0,8,0,121.77,7,0,0,0,0.0],[304,1,7,1,259.31,53,5,0,0,0.0],[304,2,4,1,92.69,0,5,0,0,0.0],[305,0,0,0,124.03,30,0,0,0,0.0],[305,0,8,0,80.28,12,0,0,0,0.0],[305,1,7,1,213.03,12,3,0,0,0.0],[305,2,4,1,91.8,0,3,0,0,0.0],[306,0,0,0,32.81,7,0,0,0,0.0],[306,0,8,0,103.78,10,0,0,0,0.0],[306,1,7,1,150.3,9,7,0,0,0.0],[306,2,4,1,48.16,0,2,0,0,0.0],[307,0,0,0,153.11,34,0,0,0,0.0],[307,0,8,0,302.4,11,0,0,0,0.0],[307,1,7,1,146.08,4,5,0,0,0.0],[307,1,9,0,347.6,4,0,0,0,0.0],[307,1,9,1,330.8,7,14,0,0,0.0],[307,2,4,1,64.06,0,1,0,0,0.0],[308,0,0,0,95.99,24,0,0,0,0.0],[308,0,8,0,192.02,5,0,0,0,0.0],[308,1,7,1,71.34,16,5,0,0,0.0],[308,1,9,0,37.86,6,0,0,0,0.0],[308,1,9,1,202.03,5,9,0,0,0.0],[308,2,4,1,124.29,0,3,0,0,0.0],[309,0,0,0,64.86,7,0,0,0,0.0],[309,0,8,0,125.18,8,0,0,0,0.0],[309,1,7,1,66.12,43,6,0,0,0.0],[309,1,9,0,31.32,4,0,0,0,0.0],[309,1,9,1,157.8,10,7,0,0,0.0],[309,2,4,1,136.24,0,3,0,0,0.0],[310,0,0,0,85.77,16,0,0,0,0.0],[310,0,8,0,143.15,10,0,0,0,0.0],[310,1,7,1,41.71,3,3,0,0,0.0],[310,1,9,0,17.09,0,0,0,0,0.0],[310,1,9,1,218.35,4,6,0,0,0.0],[310,2,4,1,115.97,0,3,0,0,0.0],[311,0,0,0,91.53,16,0,0,0,0.0],[311,0,8,0,179.95,8,0,0,0,0.0],[311,1,7,1,70.52,0,1,0,0,0.0],[311,1,9,0,23.44,0,0,0,0,0.0],[311,1,9,1,231.64,5,7,0,0,0.0],[311,2,4,1,110.0,0,2,0,0,0.0],[312,0,0,0,124.56,28,0,0,0,0.0],[312,0,8,0,146.6,8,0,0,0,0.0],[312,1,7,1,66.41,4,3,0,0,0.0],[312,1,9,0,92.5,3,0,0,0,0.0],[312,1,9,1,229.02,9,18,0,0,0.0],[312,2,4,1,115.63,1,3,0,0,0.0],[313,0,0,0,129.54,29,0,0,0,0.0],[313,0,8,0,110.38,9,0,0,0,0.0],[313,1,7,1,42.0,0,0,0,0,0.0],[313,1,9,0,67.09,1,0,0,0,0.0],[313,1,9,1,104.45,4,6,0,0,0.0],[313,2,4,1,89.77,0,0,0,0,0.0],[314,0,0,0,78.08,13,0,0,0,0.0],[314,1,9,1,0.0,1,0,0,0,0.0],[314,1,10,1,1146.09,0,0,24,0,0.0],[314,2,4,1,128.67,0,3,0,0,0.0],[315,0,0,0,118.3,28,0,0,0,0.0],[315,1,10,1,1761.87,4,0,65,0,0.0],[315,2,4,1,88.84,0,0,0,0,0.0],[316,0,0,0,74.18,27,0,0,0,0.0],[316,1,10,1,2501.15,1,0,73,0,0.0],[316,1,10,3,122.68,0,0,0,0,0.0],[316,1,11,3,243.19,0,0,0,0,0.0],[316,2,4,1,87.77,0,1,0,0,0.0],[317,0,0,0,44.3,14,0,0,0,0.0],[317,1,10,1,2176.86,3,0,106,0,0.0],[317,1,10,3,135.59,0,0,0,0,0.0],[317,1,11,3,544.06,0,0,0,0,0.0],[317,2,4,1,76.81,0,0,0,0,0.0],[318,0,0,0,126.36,23,0,0,0,0.0],[318,1,10,1,2545.54,65,0,141,0,0.0],[318,1,10,3,144.15,17,0,0,0,0.0],[318,1,11,3,611.99,1,0,0,0,0.0],[318,2,4,1,133.97,0,4,0,0,0.0],[319,0,0,0,152.89,38,0,0,0,0.0],[319,1,10,1,4101.49,35,0,265,0,0.0],[319,1,10,3,170.96,6,0,0,0,0.0],[319,1,11,3,518.48,0,0,0,0,0.0],[319,2,4,1,126.69,0,3,0,0,0.0],[320,0,0,0,94.01,25,0,0,0,0.0],[320,1,10,1,2444.03,22,0,155,7,27553.96],[320,1,10,3,173.12,3,0,0,0,0.0],[320,1,11,3,369.24,0,0,0,0,0.0],[320,2,4,1,112.63,0,9,0,0,0.0],[321,0,0,0,86.19,29,0,0,0,0.0],[321,1,10,1,0.0,1,0,0,3,8771.76],[321,1,10,2,1213.17,4,0,0,1,3797.94],[321,2,4,1,212.93,0,16,0,0,0.0],[322,0,0,0,80.2,27,0,0,0,0.0],[322,1,10,2,375.27,2,0,0,0,0.0],[322,2,4,1,251.38,0,9,0,0,0.0],[323,0,0,0,60.05,20,0,0,0,0.0],[323,1,10,2,0.0,1,0,0,0,0.0],[323,2,4,1,311.86,0,7,0,0,0.0],[324,0,0,0,50.23,16,0,0,0,0.0],[324,2,4,1,384.62,0,6,0,0,0.0],[325,0,0,0,114.67,39,0,0,0,0.0],[325,2,4,1,358.78,0,7,0,0,0.0],[326,0,0,0,116.72,31,0,0,0,0.0],[326,2,4,1,212.67,0,5,0,0,0.0],[327,0,0,0,99.07,26,0,0,0,0.0],[327,1,10,2,0.0,1,0,0,0,0.0],[327,2,4,1,120.74,0,4,0,0,0.0],[328,0,0,0,75.81,21,0,0,0,0.0],[328,2,4,1,82.5,0,0,0,0,0.0],[329,0,0,0,125.87,32,0,0,0,0.0],[329,2,4,1,263.06,0,5,0,0,0.0],[330,0,0,0,80.32,23,0,0,0,0.0],[330,2,4,1,284.79,0,0,0,0,0.0],[331,0,0,0,178.27,33,0,0,0,0.0],[331,2,4,1,239.74,0,4,0,0,0.0],[332,0,0,0,54.26,12,0,0,0,0.0],[332,2,4,1,70.0,0,2,0,0,0.0]],"A":[[0,3,0,4228.69],[0,3,5,5270.1],[0,3,9,1309.19],[0,3,11,99.92],[0,3,12,2692.91],[0,3,13,4573.01],[0,3,14,596.17],[0,5,7,2150.73],[0,5,11,112.12],[0,5,15,1628.07],[1,3,0,644.5],[1,3,5,1005.97],[1,3,7,335.04],[1,3,9,4805.9],[1,3,11,115.53],[1,3,12,1584.4],[1,3,13,1421.67],[1,3,14,286.98],[1,5,7,1257.26],[1,5,11,97.11],[1,5,15,1514.44],[2,3,7,4232.38],[2,3,9,1118.4],[2,3,11,1139.87],[2,3,14,589.64],[2,5,7,3508.29],[2,5,15,4305.16],[3,3,7,2336.53],[3,3,10,101.18],[3,3,11,1523.63],[3,3,12,1100.36],[3,3,14,686.37],[3,5,7,1565.43],[3,5,15,2314.09],[4,3,7,1994.46],[4,3,11,554.17],[4,3,12,704.09],[4,3,14,504.88],[4,5,15,2135.15],[5,3,5,1795.25],[5,3,7,6149.49],[5,3,9,2199.21],[5,3,11,484.97],[5,3,12,2269.78],[5,3,14,633.5],[5,4,5,183.8],[5,4,7,427.16],[5,5,15,1385.86],[6,3,5,1497.06],[6,3,7,3508.67],[6,3,10,249.98],[6,3,11,196.78],[6,3,12,186.0],[6,3,14,164.49],[6,5,15,265.22],[7,3,12,4042.15]],"baldes":{"OUTROS":["GGD_ALCANCE_LEMBRETES_BLACKGERMANI_1126","GGD_LEADS_ESTATICOS_BLACKGERMANI_1126_ABO","GGD_LEADS_FRIO_BLACKGERMANI_1126_ABO","GGD_LEADS_QUENTE_BLACKGERMANI_1126_ABO","GGD_VENDAS_QUENTE_BLACKGERMANI_1126_ABO"]}};
+(function(){
+"use strict";
+const MESES=['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'];
+const MESES_L=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+// objetivo da campanha -> como aparece. índice = D.L[i][3]
+const TIPOS=[{k:'conv',um:'conversa',pl:'conversas',rot:'Conversas'},{k:'lead',um:'lead',pl:'leads',rot:'Leads'},
+             {k:'compra',um:'compra',pl:'compras',rot:'Compras'},{k:'nenhum',um:'',pl:'',rot:'Alcance e distribuição'}];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const brl0=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
+const int=v=>Math.round(v).toLocaleString('pt-BR');
+const custo=(g,r)=>r>0?brl(g/r):'—';
+const jan1=Date.UTC(D.ano,0,1);
+const dataDe=d=>new Date(jan1+d*864e5);
+const mesDe=d=>dataDe(d).getUTCMonth();
+const diaMes=d=>dataDe(d).getUTCDate();
+const iso=d=>dataDe(d).toISOString().slice(0,10);
+const deIso=s=>Math.round((Date.parse(s+'T00:00:00Z')-jan1)/864e5);
+const dm=d=>String(diaMes(d)).padStart(2,'0')+'/'+String(mesDe(d)+1).padStart(2,'0');
+
+// dias e meses que existem no dado
+const primeiroDia=D.L.reduce((m,r)=>Math.min(m,r[0]),1e9);
+const mesesCom=[...new Set(D.L.map(r=>mesDe(r[0])).concat(D.A.map(r=>r[0])))].sort((a,b)=>a-b);
+const mesesVivos=new Set(D.L.map(r=>mesDe(r[0])));
+
+const E={visao:'ano',mes:mesDe(D.ultimoDia),dia:D.ultimoDia,contas:new Set(),frentes:new Set(),metrica:null};
+
+// ── soma ───────────────────────────────────────────────────────────
+function zero(){return {g:0,ga:0,gt:[0,0,0,0],rt:[0,0,0],conv:0,lf:0,ls:0,comp:0,val:0};}
+function somaL(a,r){ // r = [dia,conta,frente,tipo,gasto,conv,leadForm,leadSite,compras,valor]
+  a.g+=r[4];a.gt[r[3]]+=r[4];a.conv+=r[5];a.lf+=r[6];a.ls+=r[7];a.comp+=r[8];a.val+=r[9];
+  if(r[3]===0)a.rt[0]+=r[5];else if(r[3]===1)a.rt[1]+=r[6]+r[7];else if(r[3]===2)a.rt[2]+=r[8];
+}
+function somaA(a,r){a.g+=r[3];a.ga+=r[3];} // conta antiga: só gasto
+const passa=(c,f)=>(!E.contas.size||E.contas.has(c))&&(!E.frentes.size||E.frentes.has(f));
+function linhasVivas(){
+  return D.L.filter(r=>passa(r[1],r[2])&&(E.visao==='ano'||(E.visao==='mes'?mesDe(r[0])===E.mes:r[0]===E.dia)));
+}
+function linhasAntigas(){
+  if(E.visao==='dia')return [];
+  return D.A.filter(r=>passa(r[1],r[2])&&(E.visao==='ano'||r[0]===E.mes));
+}
+
+// ── controles ──────────────────────────────────────────────────────
+function botoes(el,itens,ativo,aoClicar,classe){
+  el.innerHTML=itens.map(i=>`<button type="button" class="${classe||''}" data-v="${esc(i.v)}" aria-pressed="${ativo(i.v)}">${i.h}</button>`).join('');
+  el.querySelectorAll('button').forEach(b=>b.onclick=()=>aoClicar(b.dataset.v));
+}
+function alterna(conj,v){ if(v==='*'){conj.clear();return;} v=+v; conj.has(v)?conj.delete(v):conj.add(v); }
+function controles(){
+  botoes($('abas'),[{v:'ano',h:'Ano '+D.ano},{v:'mes',h:'Mês'},{v:'dia',h:'Dia'}],v=>E.visao===v,v=>{E.visao=v;render();});
+  const p=$('periodo'),rot=$('rot-periodo');
+  $('g-periodo').style.display=E.visao==='ano'?'none':'';
+  if(E.visao==='mes'){
+    rot.textContent='Mês';
+    botoes(p,mesesCom.map(m=>({v:m,h:MESES[m]})),v=>E.mes===+v,v=>{E.mes=+v;render();},'chip');
+  }else if(E.visao==='dia'){
+    rot.textContent='Dia';
+    p.innerHTML=`<button class="seta" type="button" id="ant" aria-label="Dia anterior">‹</button>
+      <input type="date" id="dia" min="${iso(primeiroDia)}" max="${iso(D.ultimoDia)}" value="${iso(E.dia)}" aria-label="Dia">
+      <button class="seta" type="button" id="prox" aria-label="Dia seguinte">›</button>`;
+    $('ant').disabled=E.dia<=primeiroDia;$('prox').disabled=E.dia>=D.ultimoDia;
+    $('ant').onclick=()=>vaiDia(E.dia-1);$('prox').onclick=()=>vaiDia(E.dia+1);
+    $('dia').onchange=e=>{if(e.target.value)vaiDia(deIso(e.target.value));};
+  }
+  // contas e cursos saem do dado; nada escrito à mão
+  botoes($('f-contas'),[{v:'*',h:'Todas'}].concat(D.contas.map((c,i)=>({v:i,h:esc(c.n)}))),
+    v=>v==='*'?!E.contas.size:E.contas.has(+v),v=>{alterna(E.contas,v);render();},'chip');
+  const ordem=D.frentes.map((n,i)=>i).sort((a,b)=>D.frentes[a].localeCompare(D.frentes[b],'pt-BR'));
+  botoes($('f-frentes'),[{v:'*',h:'Todos'}].concat(ordem.map(i=>({v:i,h:esc(D.frentes[i])}))),
+    v=>v==='*'?!E.frentes.size:E.frentes.has(+v),v=>{alterna(E.frentes,v);render();},'chip');
+}
+function vaiDia(d){E.dia=Math.max(primeiroDia,Math.min(D.ultimoDia,d));E.mes=mesDe(E.dia);render();}
+
+// ── números do período ─────────────────────────────────────────────
+function tituloPeriodo(){
+  if(E.visao==='ano')return 'Ano '+D.ano;
+  if(E.visao==='mes')return MESES_L[E.mes]+' de '+D.ano;
+  return dm(E.dia)+'/'+D.ano;
+}
+function kpis(t){
+  const leads=t.lf+t.ls;
+  const cel=(rot,v,s)=>`<div class="kpi"><span class="rot">${rot}</span><span class="v num">${v}</span><span class="s">${s}</span></div>`;
+  $('kpis').innerHTML=
+    cel('Investimento · '+esc(tituloPeriodo()),brl(t.g),t.ga>0?`<b>${brl(t.ga)}</b> em contas antigas, só investimento`:'sem imposto')+
+    cel('Conversas iniciadas',int(t.rt[0]),t.rt[0]>0?`<b>${custo(t.gt[0],t.rt[0])}</b> por conversa`:'sem campanha de conversa no período')+
+    cel('Leads',int(t.rt[1]),t.rt[1]>0?`<b>${custo(t.gt[1],t.rt[1])}</b> por lead`:'sem campanha de lead no período')+
+    cel('Compras',int(t.comp),(t.val>0?`<b>${brl0(t.val)}</b> em vendas · `:'')+(t.rt[2]>0?`campanha de venda: ${int(t.rt[2])}, a <b>${custo(t.gt[2],t.rt[2])}</b> cada`:(t.gt[2]>0?brl(t.gt[2])+' em campanha de venda, sem compra':'sem campanha de venda no período')));
+}
+
+// ── gráficos (SVG na mão: barras de investimento + linha de custo, um eixo cada) ──
+function degraus(max,n){
+  if(max<=0)return [0,1];
+  const bruto=max/n,p=Math.pow(10,Math.floor(Math.log10(bruto)));
+  const passo=[1,2,2.5,5,10].map(x=>x*p).find(x=>x>=bruto);
+  const out=[];for(let v=0;v<max+passo*0.999;v+=passo)out.push(v);return out;
+}
+const curto=v=>v>=1000?('R$ '+(v/1000).toLocaleString('pt-BR',{maximumFractionDigits:1})+' mil'):('R$ '+v.toLocaleString('pt-BR',{maximumFractionDigits:2}));
+function baldesDoGrafico(){
+  // Ano: um balde por mês. Mês e Dia: um balde por dia do mês escolhido.
+  const b=[];
+  if(E.visao==='ano'){
+    for(let m=mesesCom[0];m<=mesesCom[mesesCom.length-1];m++)b.push({id:m,rot:MESES[m],nome:MESES_L[m],a:zero()});
+    D.L.forEach(r=>{if(passa(r[1],r[2]))somaL(b[mesDe(r[0])-b[0].id].a,r);});
+    D.A.forEach(r=>{if(passa(r[1],r[2]))somaA(b[r[0]-b[0].id].a,r);});
+  }else{
+    const ini=Math.round((Date.UTC(D.ano,E.mes,1)-jan1)/864e5),fim=Math.round((Date.UTC(D.ano,E.mes+1,1)-jan1)/864e5)-1;
+    for(let d=ini;d<=fim;d++)b.push({id:d,rot:String(diaMes(d)),nome:dm(d),a:zero(),futuro:d>D.ultimoDia});
+    D.L.forEach(r=>{if(r[0]>=ini&&r[0]<=fim&&passa(r[1],r[2]))somaL(b[r[0]-ini].a,r);});
+  }
+  return b;
+}
+function desenha(b){
+  const mi=E.metrica,T=TIPOS[mi];
+  const anual=E.visao==='ano';
+  const temAnt=anual&&b.some(x=>x.a.ga>0);
+  $('t-inv').textContent=anual?'Investimento por mês':'Investimento por dia · '+MESES_L[E.mes];
+  $('leg-inv').innerHTML=temAnt?`<span><i style="background:var(--s1)"></i>Contas em uso</span><span><i style="background:var(--neutro)"></i>Contas antigas (só investimento)</span>`:'';
+  $('t-custo').textContent='Custo por '+T.um+(anual?' por mês':' por dia');
+  botoes($('seg-custo'),[0,1,2].map(i=>({v:i,h:TIPOS[i].rot})),v=>mi===+v,v=>{E.metrica=+v;E.metricaFixa=true;render();});
+  $('dica-clique').textContent=anual?'Toque num mês para abrir os dias dele.':'Toque num dia para abrir o detalhe dele.';
+
+  const larg=Math.max(300,$('g-inv').clientWidth),mE=58,mD=8,n=b.length;
+  const passo=(larg-mE-mD)/n,lb=Math.max(3,Math.min(46,passo-2)); // 2px de respiro entre barras
+  const x=i=>mE+passo*i+passo/2;
+  const cadaRot=Math.ceil(n/Math.max(1,Math.floor((larg-mE-mD)/26)));
+  const rotulos=b.map((p,i)=>(i%cadaRot===0||n<=12)?`<text x="${x(i)}" y="__Y__" text-anchor="middle">${p.rot}</text>`:'').join('');
+  const sel=i=>E.visao==='dia'&&b[i].id!==E.dia?0.35:1;
+
+  // 1) investimento
+  const H=190,topo=10,base=H-22,dg=degraus(Math.max(...b.map(p=>p.a.g),1),4),ymax=dg[dg.length-1];
+  const y=v=>base-(base-topo)*v/ymax;
+  let s=`<svg viewBox="0 0 ${larg} ${H}" role="img" aria-label="${esc($('t-inv').textContent)}">`;
+  dg.forEach(v=>{s+=`<line x1="${mE}" x2="${larg-mD}" y1="${y(v)}" y2="${y(v)}" stroke="var(--linha-2)"/><text x="${mE-6}" y="${y(v)+4}" text-anchor="end">${curto(v)}</text>`;});
+  b.forEach((p,i)=>{
+    const viva=p.a.g-p.a.ga,x0=x(i)-lb/2,r=Math.min(4,lb/2);
+    const barra=(v0,v1,cor)=>{const h=y(v0)-y(v1);if(h<=0)return'';const rr=Math.min(r,h);
+      return `<path d="M${x0},${y(v0)}v${-(h-rr)}q0,${-rr} ${rr},${-rr}h${lb-2*rr}q${rr},0 ${rr},${rr}v${h-rr}z" fill="${cor}" opacity="${sel(i)}"/>`;};
+    if(p.a.ga>0&&viva>0){ // empilhado, com 2px da superfície entre os dois
+      s+=barra(0,viva,'var(--s1)').replace(/q0,[^z]*z/,m=>m)+barra(viva,p.a.g,'var(--neutro)');
+      s+=`<line x1="${x0}" x2="${x0+lb}" y1="${y(viva)}" y2="${y(viva)}" stroke="var(--painel)" stroke-width="2"/>`;
+    }else s+=barra(0,p.a.g,p.a.ga>0?'var(--neutro)':'var(--s1)');
+  });
+  s+=`<line x1="${mE}" x2="${larg-mD}" y1="${base}" y2="${base}" stroke="var(--linha)"/>`+rotulos.replace(/__Y__/g,H-6)+alvos(b,x,passo,H)+'</svg><div class="dica"></div>';
+  $('g-inv').innerHTML=s;
+
+  // 2) custo por resultado (outro gráfico, outro eixo: nunca dois eixos no mesmo)
+  const pts=b.map(p=>p.a.rt[mi]>0?p.a.gt[mi]/p.a.rt[mi]:null);
+  const H2=140,base2=H2-22;
+  if(pts.every(v=>v===null)){
+    $('g-custo').innerHTML=`<p class="vazio">Sem ${T.pl} de campanha de ${T.um} neste recorte.</p>`;
+  }else{
+    const dg2=degraus(Math.max(...pts.filter(v=>v!==null)),3),ym2=dg2[dg2.length-1],y2=v=>base2-(base2-topo)*v/ym2;
+    let c=`<svg viewBox="0 0 ${larg} ${H2}" role="img" aria-label="${esc($('t-custo').textContent)}">`;
+    dg2.forEach(v=>{c+=`<line x1="${mE}" x2="${larg-mD}" y1="${y2(v)}" y2="${y2(v)}" stroke="var(--linha-2)"/><text x="${mE-6}" y="${y2(v)+4}" text-anchor="end">${curto(v)}</text>`;});
+    let d='',aberto=false;
+    pts.forEach((v,i)=>{if(v===null){aberto=false;return;}d+=(aberto?'L':'M')+x(i)+','+y2(v);aberto=true;});
+    c+=`<path d="${d}" fill="none" stroke="var(--s2)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+    const raio=n>20?3:4;
+    pts.forEach((v,i)=>{if(v!==null)c+=`<circle cx="${x(i)}" cy="${y2(v)}" r="${raio}" fill="var(--s2)" stroke="var(--painel)" stroke-width="2" opacity="${sel(i)}"/>`;});
+    c+=`<line x1="${mE}" x2="${larg-mD}" y1="${base2}" y2="${base2}" stroke="var(--linha)"/>`+rotulos.replace(/__Y__/g,H2-6)+alvos(b,x,passo,H2)+'</svg><div class="dica"></div>';
+    $('g-custo').innerHTML=c;
+  }
+  ['g-inv','g-custo'].forEach(id=>ligaDica($(id),b,x,larg));
+}
+// faixa invisível da coluna inteira: alvo de toque maior que a barra
+function alvos(b,x,passo,H){
+  return b.map((p,i)=>`<rect class="alvo" data-i="${i}" x="${x(i)-passo/2}" y="0" width="${passo}" height="${H}" fill="transparent" style="cursor:pointer"/>`).join('');
+}
+function ligaDica(caixa,b,x,larg){
+  const dica=caixa.querySelector('.dica');if(!dica)return;
+  const mostra=i=>{
+    const p=b[i],a=p.a;
+    let h=`<b>${esc(p.nome)}</b><br>Investimento ${brl(a.g)}`;
+    if(a.ga>0)h+=`<br>Contas antigas ${brl(a.ga)}`;
+    [0,1,2].forEach(k=>{if(a.rt[k]>0)h+=`<br>${int(a.rt[k])} ${a.rt[k]===1?TIPOS[k].um:TIPOS[k].pl} · ${custo(a.gt[k],a.rt[k])}`;});
+    if(p.futuro)h=`<b>${esc(p.nome)}</b><br>ainda não aconteceu`;
+    dica.innerHTML=h;dica.style.display='block';
+    const esc_=caixa.clientWidth/larg,px=x(i)*esc_,w=dica.offsetWidth;
+    dica.style.left=Math.max(0,Math.min(caixa.clientWidth-w,px-w/2))+'px';dica.style.top='-6px';
+  };
+  caixa.querySelectorAll('.alvo').forEach(r=>{
+    const i=+r.dataset.i;
+    r.onmouseenter=()=>mostra(i);r.onmouseleave=()=>{dica.style.display='none';};
+    r.onclick=()=>{ if(b[i].futuro)return;
+      if(E.visao==='ano'){ if(mesesVivos.has(b[i].id)||D.A.some(a=>a[0]===b[i].id)){E.mes=b[i].id;E.visao='mes';render();} }
+      else{E.visao='dia';vaiDia(b[i].id);} };
+  });
+}
+
+// ── tabelas ────────────────────────────────────────────────────────
+function tabelaPeriodo(b){
+  const anual=E.visao==='ano';
+  $('t-periodo').textContent=anual?'Mês a mês':'Dia a dia · '+MESES_L[E.mes];
+  const lin=b.filter(p=>!p.futuro&&(p.a.g>0||anual));
+  if(!lin.length){$('tab-periodo').innerHTML='<p class="vazio">Sem investimento neste recorte.</p>';return;}
+  const col=a=>`<td>${brl(a.g)}</td><td>${int(a.rt[0])}</td><td>${custo(a.gt[0],a.rt[0])}</td><td>${int(a.rt[1])}</td><td>${custo(a.gt[1],a.rt[1])}</td><td>${int(a.comp)}</td><td>${a.val>0?brl0(a.val):'—'}</td>`;
+  const tot=zero();
+  const corpo=lin.map(p=>{
+    ['g','ga','conv','lf','ls','comp','val'].forEach(k=>tot[k]+=p.a[k]);p.a.gt.forEach((v,i)=>tot.gt[i]+=v);p.a.rt.forEach((v,i)=>tot.rt[i]+=v);
+    const et=p.a.ga>0?`<span class="et">${p.a.ga>=p.a.g-0.005?'só contas antigas':'inclui conta antiga'}</span>`:'';
+    return `<tr class="clic" data-id="${p.id}"><td>${esc(anual?p.nome:p.nome)}${et}</td>${col(p.a)}</tr>`;}).join('');
+  $('tab-periodo').innerHTML=`<table><thead><tr><th>${anual?'Mês':'Dia'}</th><th>Investimento</th><th>Conversas</th><th>Custo/conversa</th><th>Leads</th><th>Custo/lead</th><th>Compras</th><th>Valor de compra</th></tr></thead>
+    <tbody>${corpo}</tbody><tfoot><tr><td>Total</td>${col(tot)}</tr></tfoot></table>`;
+  $('tab-periodo').querySelectorAll('tr.clic').forEach(tr=>tr.onclick=()=>{
+    const id=+tr.dataset.id; if(anual){E.mes=id;E.visao='mes';render();}else{E.visao='dia';vaiDia(id);} });
+}
+function tabelaContaCurso(vivas,antigas){
+  $('t-cc').textContent='Conta × curso · '+tituloPeriodo();
+  const g={};
+  vivas.forEach(r=>{const k=r[1]+'|'+r[2]+'|'+r[3];(g[k]=g[k]||{c:r[1],f:r[2],t:r[3],a:zero()});somaL(g[k].a,r);});
+  antigas.forEach(r=>{const k=r[1]+'|'+r[2]+'|a';(g[k]=g[k]||{c:r[1],f:r[2],t:-1,a:zero()});somaA(g[k].a,r);});
+  const lin=Object.values(g).filter(l=>l.a.g>0||l.a.conv||l.a.lf||l.a.ls||l.a.comp).sort((a,b)=>b.a.g-a.a.g);
+  if(!lin.length){$('tab-cc').innerHTML='<p class="vazio">Sem investimento neste recorte'+(E.visao==='dia'?'. O dia a dia existe só para as contas em uso.':'.')+'</p>';return;}
+  const max=lin[0].a.g,tot=zero();
+  const corpo=lin.map(l=>{
+    const a=l.a,ant=l.t<0,semRes=ant||l.t===3;
+    ['g','conv','lf','ls','comp','val'].forEach(k=>tot[k]+=a[k]);
+    const res=semRes?0:a.rt[l.t];
+    const et=ant?'<span class="et">só investimento</span>':`<span class="et">${esc(l.t===3?'alcance e distribuição':TIPOS[l.t].um)}</span>`;
+    return `<tr><td>${esc(D.frentes[l.f])}${et}</td><td class="e">${esc(D.contas[l.c].n)}</td>
+      <td>${brl(a.g)}<span class="bar${ant?' ant':''}" style="width:${Math.max(1,100*a.g/max)}%"></span></td>
+      <td class="forte">${semRes?'—':int(res)+' '+(res===1?TIPOS[l.t].um:TIPOS[l.t].pl)}</td><td class="forte">${semRes?'—':custo(a.g,res)}</td>
+      <td>${ant?'—':int(a.conv)}</td><td>${ant?'—':int(a.lf+a.ls)}</td><td>${ant?'—':int(a.comp)}</td><td>${a.val>0?brl0(a.val):'—'}</td></tr>`;}).join('');
+  $('tab-cc').innerHTML=`<table><thead><tr><th>Curso</th><th class="e">Conta</th><th>Investimento</th><th>Resultado</th><th>Custo por resultado</th><th>Conversas</th><th>Leads</th><th>Compras</th><th>Valor de compra</th></tr></thead>
+    <tbody>${corpo}</tbody><tfoot><tr><td>Total</td><td></td><td>${brl(tot.g)}</td><td></td><td></td><td>${int(tot.conv)}</td><td>${int(tot.lf+tot.ls)}</td><td>${int(tot.comp)}</td><td>${tot.val>0?brl0(tot.val):'—'}</td></tr></tfoot></table>`;
+  // cursos "balde": mostra as campanhas que caíram neles, se estiverem no recorte
+  const naTela=new Set(lin.map(l=>D.frentes[l.f]));
+  $('baldes').innerHTML=Object.keys(D.baldes||{}).filter(f=>naTela.has(f)).map(f=>
+    `<details><summary>O que está em ${esc(f)} (${D.baldes[f].length} campanhas no ano)</summary><ul>${D.baldes[f].map(c=>'<li>'+esc(c)+'</li>').join('')}</ul></details>`).join('');
+}
+
+function avisos(t){
+  const a=[];
+  if(E.visao==='mes'&&t.ga>0)a.push(`${brl(t.ga)} deste mês são de contas antigas: entram no total, mas não têm dia a dia nem resultado.`);
+  if(E.visao==='dia')a.push('O dia a dia existe só para as contas em uso (as antigas só têm o total do mês).'+(E.dia===D.ultimoDia?' Este é o dia mais recente e ainda pode subir.':''));
+  if(E.visao==='mes'&&!mesesVivos.has(E.mes))a.push('Neste mês só existe o investimento fechado das contas antigas.');
+  $('avisos').innerHTML=a.map(x=>`<p class="aviso">${esc(x)}</p>`).join('');
+}
+
+function lerHash(){
+  const h=location.hash.slice(1);let m;
+  if(h==='ano')E.visao='ano';
+  else if((m=h.match(/^mes-(\d{1,2})$/))&&mesesCom.includes(m[1]-1)){E.visao='mes';E.mes=m[1]-1;}
+  else if((m=h.match(/^dia-(\d{4}-\d{2}-\d{2})$/))){const d=deIso(m[1]);if(d>=primeiroDia&&d<=D.ultimoDia){E.visao='dia';E.dia=d;E.mes=mesDe(d);}}
+}
+function render(){
+  try{history.replaceState(null,'','#'+(E.visao==='ano'?'ano':E.visao==='mes'?'mes-'+(E.mes+1):'dia-'+iso(E.dia)));}catch(e){}
+  controles();
+  const vivas=linhasVivas(),antigas=linhasAntigas(),t=zero();
+  vivas.forEach(r=>somaL(t,r));antigas.forEach(r=>somaA(t,r));
+  if(!E.metricaFixa||E.metrica===null){ // por padrão, o resultado com mais investimento no recorte
+    E.metrica=[0,1,2].reduce((m,i)=>t.gt[i]>t.gt[m]?i:m,0);
+  }
+  kpis(t);avisos(t);
+  const b=baldesDoGrafico();
+  desenha(b);
+  $('c-periodo').style.display=E.visao==='dia'?'none':'';
+  if(E.visao!=='dia')tabelaPeriodo(b);
+  tabelaContaCurso(vivas,antigas);
+}
+
+$('atualizado').textContent=D.atualizado;
+$('ate').textContent='Dados até '+dm(D.ultimoDia)+'/'+D.ano;
+$('tema').onclick=()=>{
+  const r=document.documentElement,escuro=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+  r.dataset.theme=escuro?'light':'dark';
+  try{localStorage.setItem('hof-acomp-tema',r.dataset.theme);}catch(e){}
+};
+try{const s=localStorage.getItem('hof-acomp-tema');if(s)document.documentElement.dataset.theme=s;}catch(e){}
+lerHash();addEventListener('hashchange',()=>{lerHash();render();});
+let tr;addEventListener('resize',()=>{clearTimeout(tr);tr=setTimeout(render,150);});
+render();
+})();
+</script>
+</body>
+</html>
