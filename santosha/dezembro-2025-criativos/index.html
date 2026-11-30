@@ -59,6 +59,7 @@ tr:last-child td{border-bottom:0}
 <div class="tw" style="margin-top:12px"><table id="tr"></table></div>
 <p class="sm" style="margin-top:8px">ROAS: <span class="pill g">≥ 7x</span> <span class="pill m">3–7x</span> <span class="pill r">&lt; 3x</span>. "Promo Relâmpago Cartasanas" aparece com 3 vendas e R$ 0 gasto: venda atrasada de anúncio que rodou em novembro.</p></section>
 <section><p class="eb">Detalhe</p><h2>Anúncio a anúncio</h2>
+<p class="sm">Só os anúncios com mais de 5 vendas no mês.</p>
 <div class="f" id="ff"></div>
 <div class="tw"><table id="ta"></table></div></section>
 <footer class="sm">Fonte: Meta Ads, puxado em 30/11/2026. Números do Meta (atribuição padrão), não da loja. MER da loja em dez/2025 foi 7,15x (leitura anterior). Google Ads não entra nesta página.</footer>
@@ -87,8 +88,8 @@ function table(id,data,c,sortk,bar){let k=sortk,dir=-1;const el=document.getElem
  draw();return d=>{data=d;draw()}}
 table('tc',D.camp,cols.map(c=>c[0]==='nome'?['nome','Campanha']:c),'spend',true);
 table('tr',D.cre,cols,'spend',true);
-const rows=D.rows.map(r=>({...r,nome:`${r.cre}<div class="sm">${r.adset}</div>`,igs:r.ig?[r.ig]:[],ads:1}));
-const camps=['Todas',...new Set(D.rows.map(r=>r.camp))];let cur='Todas';
+const RV=D.rows.filter(r=>r.purch>5);const rows=RV.map(r=>({...r,nome:`${r.cre}<div class="sm">${r.adset}</div>`,igs:r.ig?[r.ig]:[],ads:1}));
+const camps=['Todas',...new Set(RV.map(r=>r.camp))];let cur='Todas';
 const upd=table('ta',rows,cols.map(c=>c[0]==='nome'?['nome','Anúncio · conjunto']:c),'spend',false);
 const ff=document.getElementById('ff');
 function fb(){ff.innerHTML=camps.map(c=>`<button aria-pressed="${c===cur}">${c.replace(/^\[GGD\]/,'')}</button>`).join('');ff.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{cur=camps[i];fb();upd(cur==='Todas'?rows:rows.filter(r=>r.camp===cur))})}
