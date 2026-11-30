@@ -57,7 +57,7 @@ tr:last-child td{border-bottom:0}
 </ul></section>
 <section><p class="eb">Por campanha</p><h2>Onde a verba foi</h2><div class="tw" style="margin-top:12px"><table id="tc"></table></div></section>
 <section><p class="eb">Por criativo</p><h2>Ranking de criativos</h2>
-<p class="sm">Mesmo criativo em mais de um conjunto é somado. Clique no cabeçalho para ordenar. Cada criativo tem o link do post no Instagram e a prévia do anúncio como ele aparecia (abre sem login).</p>
+<p class="sm">Mesmo criativo em mais de um conjunto é somado. Clique no cabeçalho para ordenar. Cada criativo tem o link do post no Instagram (quando roda em mais de um post, vem numerado). Catálogo Matoshas era anúncio de catálogo e não tem post.</p>
 <div class="tw" style="margin-top:12px"><table id="tr"></table></div>
 <p class="sm" style="margin-top:8px">ROAS: <span class="pill g">≥ 7x</span> <span class="pill m">3–7x</span> <span class="pill r">&lt; 3x</span>. "Promo Relâmpago Cartasanas" aparece com 3 vendas e R$ 0 gasto: venda atrasada de anúncio que rodou em novembro.</p></section>
 <section><p class="eb">Detalhe</p><h2>Anúncio a anúncio</h2>
@@ -74,7 +74,7 @@ const T=D.total;
 document.getElementById('kp').innerHTML=[[rs(T.spend),'investido'],[br(T.purch),'vendas'],[rs(T.value),'receita atribuída'],[br(T.value/T.spend,2)+'x','ROAS'],['R$ '+br(T.spend/T.purch,2),'custo por venda'],[rs(T.value/T.purch),'ticket médio']].map(([a,b])=>`<div class="k"><b>${a}</b><span>${b}</span></div>`).join('');
 const cols=[['nome','Criativo'],['spend','Investido'],['purch','Vendas'],['value','Receita'],['roas','ROAS'],['cpa','Custo/venda'],['ctr','CTR link']];
 function enrich(x){return {...x,roas:x.spend?x.value/x.spend:0,cpa:x.purch&&x.spend?x.spend/x.purch:Infinity,ctr:x.impr?x.clicks/x.impr:0}}
-function lk(x){const a=[];(x.igs||(x.ig?[x.ig]:[])).forEach((u,i,arr)=>a.push(`<a href="${u}" target="_blank" rel="noopener">Instagram${arr.length>1?' '+(i+1):''}</a>`));if(x.pv)a.push(`<a href="${x.pv}" target="_blank" rel="noopener">prévia do anúncio</a>`);return a.length?`<div class="lk">${a.join('')}</div>`:''}
+function lk(x){const a=[];(x.igs||(x.ig?[x.ig]:[])).forEach((u,i,arr)=>a.push(`<a href="${u}" target="_blank" rel="noopener">Instagram${arr.length>1?' '+(i+1):''}</a>`));return a.length?`<div class="lk">${a.join('')}</div>`:''}
 function cell(k,x,max){if(k==='nome')return `<td>${x.nome}${x.ads>1?` <span class="sm">· ${x.ads} anúncios</span>`:''}${lk(x)}${max?`<div class="bar" style="width:${Math.max(2,x.spend/max*100)}%;margin-top:4px"></div>`:''}</td>`;
  if(k==='spend'||k==='value')return `<td class="n">${rs(x[k])}</td>`;
  if(k==='purch')return `<td class="n">${x.purch}</td>`;
