@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Felipe Scherer — Relatório de Novembro de 2026</title>
+<style>
+  :root{
+    --paper:#f4f6f5; --card:#ffffff; --ink:#12211f; --ink-soft:#46574f;
+    --line:#dfe5e2; --line-soft:#eaefec; --meta:#2f6df0; --meta-soft:#e7effd;
+    --google:#cf861a; --google-soft:#faf0dd; --accent:#127a63; --accent-soft:#e3f1ec;
+    --shadow:0 1px 2px rgba(18,33,31,.05), 0 12px 34px -18px rgba(18,33,31,.22);
+    --radius:14px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#0d1512; --card:#14201d; --ink:#e9efec; --ink-soft:#9bada6;
+      --line:#253430; --line-soft:#1c2925; --meta:#6f9dff; --meta-soft:#17263f;
+      --google:#e6a54a; --google-soft:#33260f; --accent:#48c3a0; --accent-soft:#123027;
+      --shadow:0 1px 2px rgba(0,0,0,.3), 0 16px 40px -20px rgba(0,0,0,.6);
+    }
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--paper);color:var(--ink);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:860px;margin:0 auto;padding:clamp(22px,4vw,52px) clamp(16px,4vw,36px) 60px}
+  .eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:10px}
+  h1{font-size:clamp(26px,4.4vw,38px);letter-spacing:-.02em;line-height:1.08;margin-bottom:10px;font-weight:720}
+  .lede{font-size:15.5px;color:var(--ink-soft);max-width:62ch}
+  .periodo{font-size:12.5px;color:var(--ink-soft);margin-top:12px;font-variant-numeric:tabular-nums}
+
+  /* barra de meses */
+  .meses{display:flex;flex-wrap:wrap;gap:7px;margin:22px 0 4px}
+  .mes{display:inline-flex;align-items:center;font-size:12.5px;font-weight:700;padding:6px 13px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink-soft);text-decoration:none}
+  .mes:hover{border-color:var(--accent);color:var(--accent)}
+  .mes.on{background:var(--accent);border-color:var(--accent);color:#fff}
+  .meses-nota{font-size:11.5px;color:var(--ink-soft);opacity:.8;margin-bottom:26px}
+
+  h2{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);font-weight:700;margin:0 0 14px}
+  section{margin-bottom:38px}
+  .sub{font-size:11px;letter-spacing:.07em;text-transform:uppercase;font-weight:700;margin:22px 0 10px;display:flex;align-items:center;gap:7px}
+  .sub .dot{width:9px;height:9px;border-radius:3px;display:inline-block}
+  .dot.m{background:var(--meta)} .dot.g{background:var(--google)}
+  .sub.m{color:var(--meta)} .sub.g{color:var(--google)}
+
+  /* bloco 1 */
+  .headline{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .hl{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;box-shadow:var(--shadow)}
+  .hl.g{border-color:color-mix(in srgb,var(--google) 32%,var(--line));background:linear-gradient(180deg,var(--google-soft),var(--card) 62%)}
+  .hl.m{border-color:color-mix(in srgb,var(--meta) 32%,var(--line));background:linear-gradient(180deg,var(--meta-soft),var(--card) 62%)}
+  .hl .tag{font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft)}
+  .hl .big{font-size:clamp(34px,6vw,46px);font-weight:720;letter-spacing:-.03em;line-height:1.02;margin:8px 0 2px;font-variant-numeric:tabular-nums}
+  .hl .what{font-size:14.5px;font-weight:600}
+  .hl .cost{font-size:13px;color:var(--ink-soft);margin-top:7px}
+  .hl .cost b{color:var(--ink);font-variant-numeric:tabular-nums}
+  @media (max-width:640px){.headline{grid-template-columns:1fr}}
+  .frase{font-size:15px;margin-top:14px;color:var(--ink-soft)}
+
+  /* tabelas */
+  .tw{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow-x:auto}
+  table{border-collapse:collapse;width:100%;min-width:520px;font-size:14px}
+  th,td{text-align:left;padding:11px 16px;border-bottom:1px solid var(--line-soft);vertical-align:top}
+  thead th{font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-soft);font-weight:700;white-space:nowrap}
+  tbody tr:last-child td{border-bottom:none}
+  td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  tr.tot td{border-top:2px solid var(--line);font-weight:700;background:var(--line-soft)}
+  tr.sub-row td{background:var(--line-soft);font-size:11px;letter-spacing:.07em;text-transform:uppercase;font-weight:700;color:var(--ink-soft);padding:8px 16px}
+  .muted{color:var(--ink-soft);font-size:12.5px;display:block;margin-top:2px;text-transform:none;letter-spacing:0;font-weight:400}
+  .up{color:#0c7a54;font-weight:700} .down{color:#b4541a;font-weight:700} .flat{color:var(--ink-soft);font-weight:700}
+  @media (prefers-color-scheme: dark){.up{color:#7ff0c2}.down{color:#e8955c}}
+  .st{font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:2px 8px;border-radius:999px;white-space:nowrap}
+  .st.on{color:#0c7a54;background:#d6f2e5} .st.off{color:#8a6d3b;background:var(--line-soft)}
+  @media (prefers-color-scheme: dark){.st.on{color:#7ff0c2;background:#12362a}.st.off{color:#c9b68c;background:#2a2317}}
+  td a{color:var(--accent);text-decoration:none;font-weight:700;font-size:12.5px;white-space:nowrap}
+  td a:hover{text-decoration:underline}
+
+  .nota{font-size:12.5px;color:var(--ink-soft);background:var(--card);border:1px solid var(--line);border-left:3px solid var(--google);border-radius:0 12px 12px 0;padding:13px 16px;box-shadow:var(--shadow);margin-top:12px}
+  .nota b{color:var(--ink)}
+  .nota+.nota{margin-top:9px}
+
+  /* plano */
+  .plano{display:flex;flex-direction:column;gap:11px}
+  .acao{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow);display:grid;grid-template-columns:auto 1fr;gap:0 14px}
+  .acao .num{font-size:12px;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums;padding-top:2px}
+  .acao h3{font-size:15px;font-weight:700;margin-bottom:5px}
+  .acao p{font-size:13.5px;color:var(--ink-soft)}
+  .acao .muda{margin-top:8px;font-size:12px;font-weight:700;color:var(--accent);background:var(--accent-soft);display:inline-block;padding:3px 10px;border-radius:999px}
+
+  footer{margin-top:34px;border-top:1px solid var(--line);padding-top:14px;font-size:11.5px;color:var(--ink-soft);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+  footer a{color:var(--accent);text-decoration:none;font-weight:600}
+</style></head>
+<body>
+<div class="wrap">
+
+  <p class="eyebrow">GGD · Felipe Scherer</p>
+  <h1>Novembro de 2026</h1>
+  <p class="lede">Relatório mensal da mídia de <b>Felipe Scherer</b> — conta de Meta Ads. Novembro foi o mês do <b>lançamento da Imersão ILPZ</b> (“Impugnando um Laudo Pericial do Zero”, ao vivo em 17/11, com carrinho do PAT aberto até 24/11). O <b>Playbook Low Ticket</b> rodou só de 1 a 6/11 e foi pausado para a verba ir para o lançamento. O investimento subiu 65% sobre outubro.</p>
+  <p class="periodo">Período: 1 a 30 de novembro de 2026 · 24 dias com anúncio no ar (nada entregou de 25 a 30/11) · dados do Meta e do pixel lidos em 01/12/2026 · imposto ISS+IOF de 13,83% incluído em todo investimento</p>
+
+  <nav class="meses" aria-label="Meses">
+    <a class="mes" href="../relatorio-setembro-2026/">Setembro 2026</a>
+    <a class="mes" href="../relatorio-outubro-2026/">Outubro 2026</a>
+    <span class="mes on" aria-current="page">Novembro 2026</span>
+  </nav>
+  <p class="meses-nota">Os meses anteriores ficam clicáveis aqui.</p>
+
+  <!-- 1 -->
+  <section>
+    <h2>1 · O mês em um número</h2>
+    <div class="headline">
+      <div class="hl m">
+        <span class="tag">Novembro · Meta Ads · Imersão ILPZ</span>
+        <p class="big">963</p>
+        <p class="what">inscrições na imersão de 17/11</p>
+        <p class="cost">a <b>R$ 15,10</b> cada, com <b>R$ 14.541,37</b> na captação (verba + imposto) — e, no Playbook, <b>24 vendas a R$ 44,01</b> em 6 dias</p>
+      </div>
+      <div class="hl g">
+        <span class="tag">Mês anterior · outubro de 2026</span>
+        <p class="big">192</p>
+        <p class="what">vendas do Playbook em outubro</p>
+        <p class="cost">a <b>R$ 59,92</b> cada, com <b>R$ 11.504,73</b> — <b>6,2 vendas por dia</b></p>
+      </div>
+    </div>
+    <p class="frase">Novembro mudou de foco: <b>94,4% do investimento</b> foi para o lançamento. A captação trouxe <b>963 inscrições a R$ 15,10</b> (R$ 13,27 sem imposto), abaixo do alvo de R$ 14 sem imposto. No carrinho, o Meta informa <b>14 compras do curso (PAT), somando R$ 30.434,00</b>, para <b>R$ 17.890,25</b> investidos no lançamento inteiro. Esse número ainda precisa ser confirmado no extrato da Ticto (bloco 3). O Playbook, nos 6 dias em que rodou, vendeu <b>24 vezes a R$ 44,01</b>, <b>26,6% mais barato</b> que a média de outubro, e está pausado desde 06/11. O que fazer com isso está no bloco 5.</p>
+  </section>
+
+  <!-- 2 -->
+  <section>
+    <h2>2 · Quanto foi investido</h2>
+    <div class="tw">
+      <table>
+        <thead>
+          <tr><th>Investimento</th><th class="n">Novembro</th><th class="n">Outubro</th><th class="n">Variação</th></tr>
+        </thead>
+        <tbody>
+          <tr class="sub-row"><td colspan="4">Meta Ads — Playbook Low Ticket</td></tr>
+          <tr><td>Verba em anúncio<span class="muted">o que virou entrega · só de 1 a 6/11</span></td><td class="n">R$ 927,86</td><td class="n">R$ 10.106,94</td><td class="n down">−90,8%</td></tr>
+          <tr><td>Imposto ISS+IOF 13,83%<span class="muted">cobrado por fora da verba</span></td><td class="n">R$ 128,32</td><td class="n">R$ 1.397,79</td><td class="n down">−90,8%</td></tr>
+          <tr><td><b>Subtotal do Low Ticket</b></td><td class="n"><b>R$ 1.056,18</b></td><td class="n"><b>R$ 11.504,73</b></td><td class="n down">−90,8%</td></tr>
+          <tr class="sub-row"><td colspan="4">Meta Ads — outras frentes da conta (lançamento da Imersão ILPZ: captação, lembrete e carrinho)</td></tr>
+          <tr><td>Verba em anúncio<span class="muted">de 5 a 24/11</span></td><td class="n">R$ 15.716,64</td><td class="n">R$ 0,00</td><td class="n up">nova</td></tr>
+          <tr><td>Imposto ISS+IOF 13,83%</td><td class="n">R$ 2.173,61</td><td class="n">R$ 0,00</td><td class="n up">nova</td></tr>
+          <tr><td><b>Subtotal das outras frentes</b></td><td class="n"><b>R$ 17.890,25</b></td><td class="n"><b>R$ 0,00</b></td><td class="n up">nova</td></tr>
+          <tr class="tot"><td>Total pago no mês</td><td class="n">R$ 18.946,43</td><td class="n">R$ 11.504,73</td><td class="n up">+64,7%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="nota"><b>O dinheiro mudou de lugar:</b> depois de dois meses com tudo no Playbook, em novembro <b>94,4% do investimento</b> foi para o lançamento. Dentro dele: <b>captação R$ 14.541,37</b> (81%), <b>conteúdo e lembrete para os inscritos R$ 1.058,95</b> (6%) e <b>carrinho do PAT R$ 2.289,93</b> (13%), sempre com imposto. A verba planejada para o lançamento era de R$ 15.000 sem imposto; saíram <b>R$ 15.716,64</b> (4,8% acima), porque a captação passou do seu teto de R$ 12.000 enquanto o lembrete e o carrinho gastaram menos que o reservado.</div>
+    <div class="nota"><b>Ritmo, em três fases:</b> a média foi de <b>R$ 631,55 por dia</b> (verba + imposto) nos 30 dias, mas o mês não foi uniforme. De <b>1 a 4/11</b> só o Playbook rodou (R$ 853,00). De <b>5 a 17/11</b>, captação e lembrete da imersão concentraram <b>83% do investimento</b> (R$ 15.803,51), com os últimos dias do Playbook até 06/11. De <b>18 a 24/11</b> rodou só o carrinho (R$ 2.289,93). De <b>25 a 30/11</b> não houve entrega.</div>
+    <div class="nota"><b>A conta não tem freio escondido:</b> o limite de gasto acumulado segue em <b>zero</b> (ou seja, sem teto), então nada desliga a entrega sozinho. O que define o ritmo é só o orçamento diário de cada conjunto.</div>
+  </section>
+
+  <!-- 3 -->
+  <section>
+    <h2>3 · O que isso deu</h2>
+    <div class="tw">
+      <table>
+        <thead>
+          <tr><th>Resultado</th><th class="n">Novembro</th><th class="n">Custo por resultado</th><th class="n">vs. outubro</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Vendas do Playbook<span class="muted">21 a R$ 19,90 · 3 a R$ 37,90 · todas na Ticto · só de 1 a 6/11</span></td><td class="n"><b>24</b></td><td class="n"><b>R$ 44,01</b></td><td class="n down">−87,5% em volume<span class="muted">custo por venda 26,6% menor</span></td></tr>
+          <tr><td>Faturamento do Playbook<span class="muted">vendas × preço da oferta</span></td><td class="n">R$ 531,60</td><td class="n">retorno 0,50x</td><td class="n down">−87,5%<span class="muted">retorno era 0,37x</span></td></tr>
+          <tr><td>Venda do curso caro creditada ao Playbook<span class="muted">quem comprou o Playbook e voltou para o PAT em até 7 dias · as compras do PAT no lançamento estão na nota abaixo</span></td><td class="n">0</td><td class="n">—<span class="muted">sem venda no mês</span></td><td class="n flat">igual a outubro (0)</td></tr>
+          <tr><td>Checkouts iniciados no Playbook<span class="muted">chegou na tela de pagamento</span></td><td class="n">35</td><td class="n">R$ 30,18</td><td class="n down">−89,6%<span class="muted">337 em outubro</span></td></tr>
+          <tr><td>Visitas às páginas<span class="muted">clicou no anúncio e a página abriu · conta inteira (inscrição, venda do PAT e Playbook)</span></td><td class="n">4.990</td><td class="n">R$ 3,80</td><td class="n up">+117,1%<span class="muted">2.298 em outubro</span></td></tr>
+          <tr><td>Exibições e alcance<span class="muted">quantas vezes o anúncio apareceu e para quanta gente</span></td><td class="n">865.083 · 412.788 pessoas</td><td class="n">CPM R$ 21,90</td><td class="n up">+138,1% em exibição<span class="muted">CPM era R$ 31,67</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="nota"><b>A partir de 12/11 o Meta passou a contar mais conversões pelo próprio aparelho do cliente.</b> Por isso o resultado informado pelo Meta sobe sem que as vendas e inscrições reais mudem; as compras do curso informadas pelo Meta neste mês não se comparam com as dos meses anteriores e só valem depois de conferidas no extrato da Ticto. As 24 vendas do Playbook são de 1 a 6/11, antes da mudança, e se comparam normalmente com outubro.</div>
+    <div class="nota"><b>Onde o Playbook ganha e onde ele perde:</b> nos 6 dias, de cada 100 pessoas que clicaram, <b>82 abriram a página</b> (83 em outubro); de cada 100 que abriram, <b>14,4 iniciaram o pagamento</b> (14,7 em outubro); e <b>68,6% de quem iniciou concluiu</b> (57,0% em outubro). A melhora do mês veio do último passo. Em números redondos: <b>11 pessoas chegaram na tela de pagamento e não compraram</b>. A R$ 19,90 cada, são R$ 218,90 que pararam no último passo.</div>
+    <div class="nota"><b>O lançamento, pelo número do Meta:</b> a captação, de 5 a 17/11, trouxe <b>963 inscrições a R$ 15,10</b> com imposto (R$ 13,27 sem). A exibição ficou <b>30,8% mais barata</b> que em outubro (CPM de R$ 31,67 para R$ 21,90) e alcançou <b>412.788 pessoas</b>, com frequência de <b>2,1 exibições por pessoa</b>. No carrinho, com compras creditadas de 17 a 25/11, o Meta informa <b>14 compras do PAT, R$ 30.434,00</b>: 11 na campanha de venda (R$ 23.153,70) e 3 nas campanhas de captação (R$ 7.280,10). Sobre os <b>R$ 17.890,25</b> do lançamento inteiro, isso daria <b>1,70x</b> e <b>R$ 1.277,88 por compra</b>. Como todas essas compras são de depois de 12/11, este é um número da plataforma, não um faturamento confirmado.</div>
+    <div class="nota"><b>A régua desta página, e o que ficou de fora:</b> o faturamento do Playbook acima é calculado como <b>vendas × preço da oferta</b>. <b>Não é extrato de checkout:</b> a GGD não tem acesso ao relatório financeiro da Ticto, então <b>reembolso, chargeback e Pix gerado e não pago não estão descontados</b>, e as <b>compras do PAT do lançamento não estão confirmadas</b>. Para fechar faturamento de verdade, falta o extrato da Ticto de novembro — está no bloco 5.</div>
+    <div class="nota"><b>Dois números que não batem, e por quê.</b> Primeiro: o pixel do Meta somou <b>R$ 770,80</b> em valor de compra nas campanhas do Playbook, mas esta página reconhece <b>R$ 531,60</b>. A diferença de R$ 239,20 é valor que o pixel declara por cima do preço das ofertas (pode ser adicional do checkout), e <b>não dá para confirmar sem o extrato</b>; ficou de fora, por conservadorismo. Se ela se confirmar inteira, o retorno do Playbook sobe de 0,50x para 0,73x. Segundo: a página de fechamento do lançamento, lida em 24/11, mostrava <b>6 compras e R$ 13.613</b> na campanha de venda; a leitura de 01/12 mostra <b>11 compras e R$ 23.153,70</b> na mesma campanha. O Meta continua creditando compras dias depois do clique ou da visualização, e desde 12/11 também pelo aparelho do cliente. Um exemplo: um anúncio do carrinho (cópia do AD04) aparece com <b>3 compras e R$ 6.994,00 com só R$ 31,46 investidos</b>. Por isso, para o lançamento, vale o número da Ticto.</div>
+    <div class="nota"><b>Sobre a venda do curso caro:</b> <b>em novembro, nenhuma foi creditada ao Playbook.</b> A régua é a mesma de outubro e é uma estimativa pelo pixel: a maior soma de compras em um único dia nas campanhas do Playbook foi de <b>R$ 279,10</b>, abaixo do valor do curso. Isso não quer dizer que quem comprou o Playbook não comprou o PAT no lançamento, só que o pixel não ligou uma coisa à outra. A confirmação depende dos seus números.</div>
+    <div class="nota"><b>Comparação com o ano passado, só pelo investimento:</b> em novembro de 2025 a conta investiu <b>R$ 27.700,39</b> com imposto (R$ 24.334,88 de verba), também com captação e carrinho; o pixel registrou 500 cadastros e 55 compras. Novembro de 2026 investiu <b>31,6% menos</b>. Os resultados não se comparam: as compras e cadastros de 2026 foram contados depois da mudança de medição de 12/11, e o Playbook não existia em 2025. A comparação justa depende das vendas reais dos dois lançamentos na plataforma de pagamento.</div>
+  </section>
+
+  <!-- 4 -->
+  <section>
+    <h2>4 · O que funcionou e o que saiu</h2>
+
+    <p class="sub m"><span class="dot m"></span>Novembro — o custo por venda de cada lote (a régua do Low Ticket)</p>
+    <div class="tw">
+      <table>
+        <thead>
+          <tr><th>Lote / frente</th><th class="n">Investido</th><th class="n">Checkouts</th><th class="n">Vendas</th><th class="n">Custo por venda</th><th>Status hoje</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><b>LOTE07 — estáticos</b><span class="muted">religado em 02/11 · o melhor custo por venda do mês entre os lotes</span></td><td class="n">R$ 239,41</td><td class="n">9</td><td class="n"><b>8</b></td><td class="n"><b>R$ 29,93</b></td><td><span class="st off">Pausado 06/11</span></td></tr>
+          <tr><td><b>Página vtic2 — a vencedora do teste de setembro</b><span class="muted">a maior verba do Playbook no mês</span></td><td class="n">R$ 450,33</td><td class="n">17</td><td class="n"><b>10</b></td><td class="n">R$ 45,03</td><td><span class="st off">Pausado 06/11</span></td></tr>
+          <tr><td>LOTE13 — estáticos novos (página vtic2)</td><td class="n">R$ 228,22</td><td class="n">6</td><td class="n">3</td><td class="n">R$ 76,07</td><td><span class="st off">Pausado 04/11</span></td></tr>
+          <tr><td>Outras 2 campanhas<span class="muted">página de R$ 37,90 (3 vendas) e LOTE12 vídeos (nenhuma)</span></td><td class="n">R$ 138,22</td><td class="n">3</td><td class="n">3</td><td class="n">R$ 46,07</td><td><span class="st off">Pausadas</span></td></tr>
+          <tr><td><b>Lançamento Imersão ILPZ — captação, lembrete e carrinho</b><span class="muted">963 inscrições · vendas = compras do PAT informadas pelo Meta, sem confirmação da Ticto</span></td><td class="n">R$ 17.890,25</td><td class="n">19</td><td class="n">14</td><td class="n">R$ 1.277,88</td><td><span class="st off">Encerrado 24/11</span></td></tr>
+          <tr class="tot"><td>Novembro inteiro — 11 campanhas</td><td class="n">R$ 18.946,43</td><td class="n">54</td><td class="n">39<span class="muted">24 Playbook · 14 PAT · 1 Playbook a R$ 37,90 creditado à captação</span></td><td class="n">—<span class="muted">produtos diferentes</span></td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="sub g"><span class="dot g"></span>Os cinco criativos que puxaram o mês</p>
+    <div class="tw">
+      <table>
+        <thead>
+          <tr><th>Criativo</th><th class="n">Investido</th><th class="n">Checkouts</th><th class="n">Vendas</th><th class="n">Custo por venda</th><th>Status hoje</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><b>AD01_IMG_PAT_CARRINHO</b> — imagem, carrinho do PAT<span class="muted">a maior verba do carrinho · compras pelo Meta</span></td><td class="n">R$ 789,24</td><td class="n">5</td><td class="n"><b>3</b></td><td class="n">R$ 263,08</td><td><span class="st off">Pausado</span></td></tr>
+          <tr><td><b>VIDEO01_ULTIMA_TURMA_PAT_CARRINHO</b> — vídeo, carrinho do PAT<span class="muted">R$ 4.955,70 em compras pelo Meta</span></td><td class="n">R$ 551,14</td><td class="n">2</td><td class="n">2</td><td class="n">R$ 275,57</td><td><span class="st off">Pausado</span></td></tr>
+          <tr><td><b>AD03_IMG_PAT_CARRINHO</b> — imagem, carrinho do PAT<span class="muted">o menor custo por compra do carrinho</span></td><td class="n">R$ 236,91</td><td class="n">1</td><td class="n">2</td><td class="n"><b>R$ 118,46</b></td><td><span class="st off">Pausado</span></td></tr>
+          <tr><td><b>AD06_VIDEO_LT</b> — vídeo, Playbook<span class="muted">o melhor custo por venda do Playbook no mês</span></td><td class="n">R$ 174,79</td><td class="n">7</td><td class="n"><b>7</b></td><td class="n"><b>R$ 24,97</b></td><td><span class="st off">Pausado</span></td></tr>
+          <tr><td>AD20_ESTA_FELIPE_LT — estático, Playbook<span class="muted">pelo terceiro mês entre os que mais venderam</span></td><td class="n">R$ 196,39</td><td class="n">6</td><td class="n">7</td><td class="n">R$ 28,06</td><td><span class="st off">Pausado</span></td></tr>
+          <tr class="tot"><td>Os cinco somados</td><td class="n">R$ 1.948,47</td><td class="n">21</td><td class="n">21<span class="muted">7 PAT · 14 Playbook</span></td><td class="n">—<span class="muted">produtos diferentes</span></td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="nota"><b>Na captação, quem puxou as inscrições:</b> o vídeo <b>VID_9</b> (“Impugnando um laudo pericial do zero”) foi o mais barato, com <b>110 inscrições a R$ 11,54</b>. Os dois de maior volume foram o carrossel <b>CARR03_V3</b> (175 a R$ 13,94) e o vídeo <b>VID_AD20</b> (147 a R$ 13,86). Todos com imposto e todos <span class="st off">Pausados</span> com o fim da captação em 17/11. No Playbook, os dois criativos acima venderam a menos de R$ 30; o AD06, a R$ 24,97, ficou abaixo do melhor criativo de outubro (AD73, R$ 27,08).</div>
+    <div class="nota"><b>O que foi cortado, e por quê:</b> todo corte deste mês foi feito <b>na mão</b>, peça por peça — a conta <b>não tem nenhuma regra automática ligada</b>, por decisão nossa, e a estrutura do Playbook segue <b>um conjunto para cada criativo</b>. No Playbook, saiu por custo alto o <b>AD03_VIDEO_LT</b> (R$ 253,94 · 3 vendas · R$ 84,65 cada) e não venderam o <b>AD73_ESTA_FITA_ALERTA</b> (R$ 103,72 · 3 checkouts) e o <b>AD1_PLAYBOOK_VIDEO_LT</b> (R$ 57,50), todos <span class="st off">Pausados</span>; em 06/11 o Playbook inteiro foi pausado para o lançamento. Na captação, saíram os anúncios com inscrição cara, como o <b>VID_AD6</b> (2 inscrições a R$ 58,30) e o <b>CARR01_V1</b> (2 a R$ 43,77). No carrinho, <b>AD02, AD04 e AD06</b> gastaram R$ 236,45 somados sem compra. Todos <span class="st off">Pausados</span>.</div>
+    <div class="nota"><b>Os três checkouts, lado a lado:</b> em novembro <b>todo o Playbook foi vendido na Ticto</b> (24 vendas); <b>Kiwify e Hubla ficaram em R$ 0,00</b>. Por preço, dentro do mesmo checkout: a <b>R$ 19,90</b> foram R$ 975,45 · 21 vendas · R$ 46,45 cada · <b>retorno 0,43x</b>. A <b>R$ 37,90</b> foram R$ 80,73 · 3 vendas · R$ 26,91 cada · <b>retorno 1,41x</b>. São <b>só 3 vendas</b> em 3 dias, então é indicação, não decisão, mas vai na mesma direção do teste de outubro (0,62x a R$ 37,90 contra 0,37x a R$ 19,90).</div>
+    <div class="nota"><b>Datas dos cortes, para registro (último dia de entrega):</b> 04/11 o LOTE13 · 05/11 o LOTE12 · 06/11 a página vtic2, o LOTE07 e a página de R$ 37,90 (fim do Playbook no mês) · 17/11 as três campanhas de captação e os lembretes · 24/11 o carrinho do PAT. A conta entrou em dezembro <b>sem nenhum anúncio do Playbook ou do lançamento no ar</b>, e nada entregou de 25/11 a 01/12.</div>
+  </section>
+
+  <!-- 5 -->
+  <section>
+    <h2>5 · O que vem em dezembro</h2>
+    <div class="plano">
+
+      <div class="acao">
+        <span class="num">01</span>
+        <div>
+          <h3>Religar o Playbook só com os criativos que venderam abaixo de R$ 30</h3>
+          <p>Nos 6 dias de novembro, o Playbook vendeu a <b>R$ 44,01</b>, o menor dos três meses medidos (R$ 51,56 em setembro, R$ 59,92 em outubro), puxado por <b>AD06 vídeo</b> (R$ 24,97) e <b>AD20</b> (R$ 28,06), e pelo LOTE07 (R$ 29,93). A proposta é voltar com esses criativos, um conjunto para cada, e só depois abrir espaço para peça nova. A conta está sem entrega desde 25/11.</p>
+          <span class="muda">Verba: de R$ 0 para cerca de R$ 120/dia (R$ 136,60 com imposto) · estrutura: 3 a 4 conjuntos</span>
+        </div>
+      </div>
+
+      <div class="acao">
+        <span class="num">02</span>
+        <div>
+          <h3>Perseguir retorno de 1,3x: custo por venda perto de R$ 25</h3>
+          <p>Com o valor médio de <b>R$ 32,12 por venda</b> registrado pelo pixel no Playbook em novembro, retorno de 1,3x pede custo de até <b>R$ 24,71</b>, e esse valor ainda precisa ser confirmado no extrato. O AD06 já chegou perto (R$ 24,97). Conjunto com pelo menos 5 vendas a até R$ 30 sobe 30% de verba; depois de R$ 75 investidos, acima de R$ 50 por venda, sai. O corte segue <b>100% manual</b>, com um conjunto por criativo.</p>
+          <span class="muda">Verba: +30% só nos conjuntos que baterem a régua · corte manual, um conjunto por criativo</span>
+        </div>
+      </div>
+
+      <div class="acao">
+        <span class="num">03</span>
+        <div>
+          <h3>Testar de novo o preço de R$ 37,90, agora com a página e o checkout iguais à oferta atual</h3>
+          <p>Em outubro a página de R$ 37,90 devolveu 0,62x contra 0,37x da oferta de R$ 19,90; em novembro, em 3 dias, foram 3 vendas a R$ 26,91. São poucas vendas, mas os dois meses apontam para o mesmo lado. Para a nova rodada valer, o checkout de R$ 37,90 precisa ter <b>os mesmos adicionais e a taxa padronizada</b>. A decisão do preço é sua; a medição é nossa.</p>
+          <span class="muda">Depende de você: adicionais e taxa no checkout de R$ 37,90 · estrutura: 1 página de teste contra a atual, verba dividida 50/50</span>
+        </div>
+      </div>
+
+      <div class="acao">
+        <span class="num">04</span>
+        <div>
+          <h3>Preparar o próximo lançamento com o que a Imersão ILPZ ensinou</h3>
+          <p>A captação ficou abaixo do alvo (R$ 13,27 sem imposto contra R$ 14). Para a próxima, a base é repetir desde o primeiro dia o vídeo <b>VID_9</b>, os carrosséis com legenda técnica e de honorários e o público de quem já se envolveu com o perfil, que foi o mais barato. Os <b>963 inscritos</b> e quem assistiu aos vídeos de aquecimento já viram públicos prontos para o próximo ciclo.</p>
+          <span class="muda">Verba: a definir com você para a próxima data · estrutura: mesma divisão de 80% captação, 10% lembrete e 10% carrinho</span>
+        </div>
+      </div>
+
+      <div class="acao">
+        <span class="num">05</span>
+        <div>
+          <h3>Fechar a conta de verdade: extrato da Ticto de novembro, PAT e Playbook</h3>
+          <p>O Meta informa <b>14 compras do PAT e R$ 30.434,00</b> no lançamento, mas, depois da mudança de medição de 12/11, esse número precisa da confirmação da plataforma de pagamento. Faltam três coisas que só você tem: o <b>relatório de vendas da Ticto de novembro</b> (PAT e Playbook, com reembolsos), <b>quantos inscritos da imersão compraram o PAT</b> e <b>quem comprou o Playbook antes e depois comprou o PAT</b>. Com isso dá para dizer quanto o lançamento realmente devolveu e quanto o Playbook ajuda o curso caro.</p>
+          <span class="muda">Depende de você: relatório da Ticto + vendas do PAT por origem · nenhuma mudança de verba</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer>
+    <span>Preparado por GGD Growth Digital · investimento e resultados pelo Meta Ads e pelo pixel · dados fechados em 30 de novembro de 2026</span>
+  </footer>
+
+</div>
+</body>
+</html>
