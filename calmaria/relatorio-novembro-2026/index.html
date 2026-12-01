@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Cal.maria — Relatório de Novembro de 2026</title>
+<style>
+  :root{
+    --paper:#f4f6f5; --card:#ffffff; --ink:#12211f; --ink-soft:#46574f;
+    --line:#dfe5e2; --line-soft:#eaefec; --meta:#2f6df0; --meta-soft:#e7effd;
+    --google:#cf861a; --google-soft:#faf0dd; --accent:#127a63; --accent-soft:#e3f1ec;
+    --shadow:0 1px 2px rgba(18,33,31,.05), 0 12px 34px -18px rgba(18,33,31,.22);
+    --radius:14px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#0d1512; --card:#14201d; --ink:#e9efec; --ink-soft:#9bada6;
+      --line:#253430; --line-soft:#1c2925; --meta:#6f9dff; --meta-soft:#17263f;
+      --google:#e6a54a; --google-soft:#33260f; --accent:#48c3a0; --accent-soft:#123027;
+      --shadow:0 1px 2px rgba(0,0,0,.3), 0 16px 40px -20px rgba(0,0,0,.6);
+    }
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--paper);color:var(--ink);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:860px;margin:0 auto;padding:clamp(22px,4vw,52px) clamp(16px,4vw,36px) 60px}
+  .eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:10px}
+  h1{font-size:clamp(26px,4.4vw,38px);letter-spacing:-.02em;line-height:1.08;margin-bottom:10px;font-weight:720}
+  .lede{font-size:15.5px;color:var(--ink-soft);max-width:62ch}
+  .periodo{font-size:12.5px;color:var(--ink-soft);margin-top:12px;font-variant-numeric:tabular-nums}
+
+  /* barra de meses */
+  .meses{display:flex;flex-wrap:wrap;gap:7px;margin:22px 0 4px}
+  .mes{display:inline-flex;align-items:center;font-size:12.5px;font-weight:700;padding:6px 13px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink-soft);text-decoration:none}
+  .mes:hover{border-color:var(--accent);color:var(--accent)}
+  .mes.on{background:var(--accent);border-color:var(--accent);color:#fff}
+  .meses-nota{font-size:11.5px;color:var(--ink-soft);opacity:.8;margin-bottom:26px}
+
+  h2{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);font-weight:700;margin:0 0 14px}
+  section{margin-bottom:38px}
+  .sub{font-size:11px;letter-spacing:.07em;text-transform:uppercase;font-weight:700;margin:22px 0 10px;display:flex;align-items:center;gap:7px}
+  .sub .dot{width:9px;height:9px;border-radius:3px;display:inline-block}
+  .dot.m{background:var(--meta)} .dot.g{background:var(--google)}
+  .sub.m{color:var(--meta)} .sub.g{color:var(--google)}
+
+  /* bloco 1 */
+  .headline{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .hl{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;box-shadow:var(--shadow)}
+  .hl.g{border-color:color-mix(in srgb,var(--google) 32%,var(--line));background:linear-gradient(180deg,var(--google-soft),var(--card) 62%)}
+  .hl.m{border-color:color-mix(in srgb,var(--meta) 32%,var(--line));background:linear-gradient(180deg,var(--meta-soft),var(--card) 62%)}
+  .hl .tag{font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft)}
+  .hl .big{font-size:clamp(34px,6vw,46px);font-weight:720;letter-spacing:-.03em;line-height:1.02;margin:8px 0 2px;font-variant-numeric:tabular-nums}
+  .hl .what{font-size:14.5px;font-weight:600}
+  .hl .cost{font-size:13px;color:var(--ink-soft);margin-top:7px}
+  .hl .cost b{color:var(--ink);font-variant-numeric:tabular-nums}
+  @media (max-width:640px){.headline{grid-template-columns:1fr}}
+  .frase{font-size:15px;margin-top:14px;color:var(--ink-soft)}
+
+  /* tabelas */
+  .tw{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow-x:auto}
+  table{border-collapse:collapse;width:100%;min-width:520px;font-size:14px}
+  th,td{text-align:left;padding:11px 16px;border-bottom:1px solid var(--line-soft);vertical-align:top}
+  thead th{font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-soft);font-weight:700;white-space:nowrap}
+  tbody tr:last-child td{border-bottom:none}
+  td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  tr.tot td{border-top:2px solid var(--line);font-weight:700;background:var(--line-soft)}
+  tr.sub-row td{background:var(--line-soft);font-size:11px;letter-spacing:.07em;text-transform:uppercase;font-weight:700;color:var(--ink-soft);padding:8px 16px}
+  .muted{color:var(--ink-soft);font-size:12.5px;display:block;margin-top:2px;text-transform:none;letter-spacing:0;font-weight:400}
+  .up{color:#0c7a54;font-weight:700} .down{color:#b4541a;font-weight:700} .flat{color:var(--ink-soft);font-weight:700}
+  @media (prefers-color-scheme: dark){.up{color:#7ff0c2}.down{color:#e8955c}}
+  .st{font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:2px 8px;border-radius:999px;white-space:nowrap}
+  .st.on{color:#0c7a54;background:#d6f2e5} .st.off{color:#8a6d3b;background:var(--line-soft)}
+  @media (prefers-color-scheme: dark){.st.on{color:#7ff0c2;background:#12362a}.st.off{color:#c9b68c;background:#2a2317}}
+  td a{color:var(--accent);text-decoration:none;font-weight:700;font-size:12.5px;white-space:nowrap}
+  td a:hover{text-decoration:underline}
+
+  .nota{font-size:12.5px;color:var(--ink-soft);background:var(--card);border:1px solid var(--line);border-left:3px solid var(--google);border-radius:0 12px 12px 0;padding:13px 16px;box-shadow:var(--shadow);margin-top:12px}
+  .nota b{color:var(--ink)}
+  .nota+.nota{margin-top:9px}
+
+  /* plano */
+  .plano{display:flex;flex-direction:column;gap:11px}
+  .acao{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow);display:grid;grid-template-columns:auto 1fr;gap:0 14px}
+  .acao .num{font-size:12px;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums;padding-top:2px}
+  .acao h3{font-size:15px;font-weight:700;margin-bottom:5px}
+  .acao p{font-size:13.5px;color:var(--ink-soft)}
+  .acao .muda{margin-top:8px;font-size:12px;font-weight:700;color:var(--accent);background:var(--accent-soft);display:inline-block;padding:3px 10px;border-radius:999px}
+
+  footer{margin-top:34px;border-top:1px solid var(--line);padding-top:14px;font-size:11.5px;color:var(--ink-soft);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+  footer a{color:var(--accent);text-decoration:none;font-weight:600}
+
+ /* vitórias */
+ .vits{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+ .vit{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:0 var(--radius) var(--radius) 0;padding:15px 17px;box-shadow:var(--shadow)}
+ .vit .k{font-size:24px;font-weight:720;letter-spacing:-.02em;color:var(--accent);font-variant-numeric:tabular-nums;line-height:1.1}
+ .vit h3{font-size:14.5px;font-weight:700;margin:4px 0 4px}
+ .vit p{font-size:13px;color:var(--ink-soft)}
+ /* clarity */
+ .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+ .kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 15px;box-shadow:var(--shadow)}
+ .kpi .v{font-size:24px;font-weight:720;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+ .kpi .l{font-size:12px;color:var(--ink-soft)}
+ @media (max-width:640px){.kpis{grid-template-columns:1fr 1fr}}
+ .funil{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:11px}
+ .etapa .top{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;margin-bottom:5px}
+ .etapa .top b{font-variant-numeric:tabular-nums}
+ .etapa .bar{height:12px;border-radius:6px;background:var(--line-soft);overflow:hidden}
+ .etapa .bar i{display:block;height:100%;background:var(--accent);border-radius:6px;min-width:3px}
+ .etapa .pass{font-size:12px;color:var(--ink-soft);margin-top:3px}
+ .etapa.gargalo .pass{color:#b4541a;font-weight:700}
+ @media (prefers-color-scheme: dark){.etapa.gargalo .pass{color:#e8955c}}
+ a.peca{color:var(--ink);font-weight:700;font-size:inherit;white-space:normal;text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--accent) 45%,transparent);text-underline-offset:3px}
+ a.peca:hover{color:var(--accent)}
+ .nota a{color:var(--accent);font-weight:700;text-decoration:none}
+ .pend{display:flex;flex-direction:column;gap:10px}
+ .pi{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:15px 18px;box-shadow:var(--shadow)}
+ .pi .hd{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:5px}
+ .pi h3{font-size:15px;font-weight:700}
+ .pi .quando{font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#8a6d3b;background:var(--google-soft);padding:2px 9px;border-radius:999px;white-space:nowrap}
+ .pi p{font-size:13.5px;color:var(--ink-soft)}
+ .pi a{color:var(--accent);font-weight:700;text-decoration:none;font-size:13px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <p class="eyebrow">GGD · Cal.maria</p>
+  <h1>Novembro de 2026</h1>
+  <p class="lede">Relatório mensal da mídia da <b>Cal.maria</b>, que vende almofadas de yoga e meditação em tecido 100% algodão na loja <b>vivacalmaria.com.br</b>. Em novembro os dois canais ficaram no ar durante a Black. O <b>Google</b> passou a ter três campanhas: duas vitrines de produtos e uma de busca. O <b>Meta</b> (Instagram e Facebook) rodou as peças da Black, as peças novas para mães e as que já estavam no ar.</p>
+  <p class="periodo">Período: 1 a 30 de novembro de 2026 · Google com anúncio nos 30 dias, Meta em 25 (sem anúncio de 19 a 23/11) · pedidos contados pelo Google Analytics de 1 a 30/11, porque a lista de pedidos da loja não foi lida nesta edição · status das peças lido em 01/12/2026</p>
+
+  <nav class="meses" aria-label="Meses">
+    <a class="mes" href="../relatorio-setembro-2026/">Setembro 2026</a>
+    <a class="mes" href="../relatorio-outubro-2026/">Outubro 2026</a>
+    <span class="mes on" aria-current="page">Novembro 2026</span>
+  </nav>
+  <p class="meses-nota">Novembro está fechado. Setembro e outubro seguem como foram publicados e abrem nas abas ao lado.</p>
+
+  <!-- 1 -->
+  <section>
+    <h2>1 · O mês em um número</h2>
+    <div class="headline">
+      <div class="hl m">
+        <span class="tag">Meta · Instagram e Facebook</span>
+        <p class="big">9</p>
+        <p class="what">carrinhos montados depois do anúncio</p>
+        <p class="cost"><b>R$ 396,55</b> investidos com imposto. Cada carrinho custou <b>R$ 38,71</b> em verba de anúncio. Foram <b>345 acessos à loja</b> e <b>13.130 exibições</b>.</p>
+      </div>
+      <div class="hl g">
+        <span class="tag">Google · conta pré-paga</span>
+        <p class="big">9</p>
+        <p class="what">pedidos vindos dos anúncios do Google</p>
+        <p class="cost">Cada pedido custou <b>R$ 60,20</b>, e as vendas somaram <b>R$ 1.856,59</b>: <b>R$ 3,43</b> de venda para cada R$ 1 investido.</p>
+      </div>
+    </div>
+    <p class="frase">Em novembro foram investidos <b>R$ 938,34</b> nos dois canais, e a loja teve <b>pelo menos 17 pedidos, que somam R$ 3.661,43</b>. É o melhor mês de 2026: o faturamento ficou <b>101% acima de outubro</b> (R$ 1.819,42). Cada pedido custou <b>R$ 55,20</b> de mídia, contra R$ 152,00 em outubro. <b>9 dos 17 pedidos vieram dos anúncios do Google</b> (8 da vitrine de produtos e 1 da busca). Os outros 8 chegaram por busca gratuita no Google (5), direto na loja (2) e pelo perfil do Instagram (1). Nenhum pedido veio direto dos anúncios do Meta.</p>
+    <p class="frase">Os pedidos deste mês foram contados pelo Google Analytics, porque a lista de pedidos da loja não foi lida nesta edição. O Analytics não registra todos os pedidos: ficou de fora pelo menos o pedido nº 252, que aparece como lacuna na numeração. Por isso o número real é igual ou maior que o publicado aqui.</p>
+    <p class="frase">A partir de 12/11, o Meta passou a contar mais resultados pelo próprio aparelho do cliente. Por isso o resultado informado pelo Meta pode subir sem que as vendas reais mudem. A comparação com os meses anteriores foi feita pela loja e pelo Google Analytics.</p>
+    </section>
+
+  <section>
+    <h2>2 · As vitórias de novembro</h2>
+    <div class="vits">
+      <div class="vit"><div class="k">R$ 3.661,43</div><h3>O melhor mês de 2026</h3><p>Foram pelo menos 17 pedidos, e o faturamento ficou 101% acima de outubro (R$ 1.819,42). É o maior do ano até aqui.</p></div>
+      <div class="vit"><div class="k">−64%</div><h3>Cada pedido saiu bem mais barato</h3><p>Cada pedido custou R$ 55,20 de mídia, contra R$ 152,00 em outubro. Cada R$ 1 investido voltou R$ 3,90 em vendas (R$ 1,71 em outubro).</p></div>
+      <div class="vit"><div class="k">R$ 32,76</div><h3>A vitrine principal do Google vendeu barato</h3><p>A vitrine com os produtos de maior valor trouxe 7 pedidos e R$ 1.563,42 em vendas, a R$ 32,76 por pedido. Ficou bem abaixo dos R$ 150 combinados.</p></div>
+      <div class="vit"><div class="k">17 × 2</div><h3>Muito acima do ano passado</h3><p>Pela mesma medida (Google Analytics), novembro de 2025 teve 2 pedidos e R$ 370,90. Novembro de 2026 teve 17 pedidos e R$ 3.661,43.</p></div>
+      <div class="vit"><div class="k">5</div><h3>Mais gente achou a loja pela busca gratuita</h3><p>Em novembro, 5 pedidos vieram da busca gratuita do Google, contra 1 em outubro. São compras que não custaram verba de anúncio.</p></div>
+      <div class="vit"><div class="k">15% OFF</div><h3>A Black da Cal.maria no ar</h3><p>Os 79 produtos da loja tiveram desconto de 10 a 30/11, com mensagens para a base de clientes e peças próprias no Instagram. Só na semana de 23 a 29/11 foram 6 pedidos e R$ 1.566. Os preços voltaram ao normal em 30/11. O catálogo para estúdios ficou pronto e foi aprovado em 24/11.</p></div>
+    </div>
+  </section>
+
+
+  <!-- 2 -->
+  <section>
+    <h2>3 · Quanto foi investido</h2>
+    <div class="tw">
+      <table>
+        <thead>
+          <tr><th>Investimento</th><th class="n">Novembro</th><th class="n">Outubro</th><th class="n">Variação</th></tr>
+        </thead>
+        <tbody>
+          <tr class="sub-row"><td colspan="4">Meta Ads — conta CA_CALMARIA · 551454998262282</td></tr>
+          <tr><td>Verba em anúncio<span class="muted">o que virou entrega</span></td><td class="n">R$ 348,37</td><td class="n">R$ 559,26</td><td class="n flat">−37,7%</td></tr>
+          <tr><td>Impostos da plataforma<span class="muted">13,83% cobrados por dentro</span></td><td class="n">R$ 48,18</td><td class="n">R$ 77,35</td><td class="n flat">−37,7%</td></tr>
+          <tr class="tot"><td>Total pago no Meta</td><td class="n">R$ 396,55</td><td class="n">R$ 636,61</td><td class="n flat">−37,7%</td></tr>
+          <tr class="sub-row"><td colspan="4">Google Ads — conta 899-131-6621 (pré-paga)</td></tr>
+          <tr><td>Verba em anúncio<span class="muted">duas vitrines de produtos e uma busca, no ar o mês inteiro</span></td><td class="n">R$ 541,79</td><td class="n">R$ 427,40</td><td class="n up">+26,8%</td></tr>
+          <tr><td>Impostos da plataforma<span class="muted">esta conta não tem cobrança por dentro</span></td><td class="n">R$ 0,00</td><td class="n">R$ 0,00</td><td class="n flat">—</td></tr>
+          <tr class="tot"><td>Total pago no Google</td><td class="n">R$ 541,79</td><td class="n">R$ 427,40</td><td class="n up">+26,8%</td></tr>
+          <tr class="tot"><td>Total do mês nos dois canais</td><td class="n">R$ 938,34</td><td class="n">R$ 1.064,01</td><td class="n flat">−11,8%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="nota"><b>Como a verba foi usada:</b> o plano era de <b>R$ 1.000</b>, sendo R$ 650 no Google e R$ 350 no Meta. O mês fechou em <b>R$ 938,34</b>, abaixo do combinado: <b>R$ 541,79 no Google e R$ 396,55 no Meta</b>. O Meta ficou sem anúncio de 19 a 23/11 e voltou em 24/11 com as peças para mães. O Google teve verba nos 30 dias.</div>
+    <div class="nota"><b>A diferença de imposto entre os dois canais:</b> o Meta cobra <b>13,83% por dentro</b> da verba. De cada R$ 100 que saem do caixa, R$ 87,85 viram anúncio. Pela forma como é faturada, a conta do Google da Cal.maria não tem essa cobrança: R$ 100 são R$ 100 de anúncio. Por isso os dois canais aparecem sempre separados aqui.</div>
+  </section>
+
+  <!-- 3 -->
+  <section>
+    <h2>4 · O que isso deu</h2>
+    <div class="tw">
+      <table>
+        <thead>
+          <tr><th>Resultado</th><th class="n">Novembro</th><th class="n">Custo por resultado</th><th class="n">vs. outubro</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Pedidos na loja<span class="muted">a régua de verdade · R$ 3.661,43 · este mês contados pelo Google Analytics, que deixa de fora pelo menos 1 pedido (o número real é igual ou maior)</span></td><td class="n"><b>17</b></td><td class="n"><b>R$ 55,20</b></td><td class="n up">+143% · custo −64%</td></tr>
+          <tr><td>Carrinhos montados<span class="muted">Meta · quem colocou produto no carrinho depois do anúncio</span></td><td class="n"><b>9</b></td><td class="n"><b>R$ 38,71</b></td><td class="n flat">−64% · custo +73%</td></tr>
+          <tr><td>Finalizações iniciadas<span class="muted">Meta · quem começou a fechar o pedido</span></td><td class="n">1</td><td class="n">R$ 348,37</td><td class="n flat">−50% · custo +25%</td></tr>
+          <tr><td>Acessos à loja<span class="muted">Meta · quem tocou no anúncio e a página abriu</span></td><td class="n">345</td><td class="n">R$ 1,01</td><td class="n flat">−14% · custo −28%</td></tr>
+          <tr><td>Páginas de produto vistas<span class="muted">Meta · quem chegou e olhou um produto</span></td><td class="n">118</td><td class="n">R$ 2,95</td><td class="n flat">−42% · custo +8%</td></tr>
+          <tr><td>Exibições do anúncio<span class="muted">Meta · quantas vezes a peça apareceu · 8.366 pessoas, 1,6 vez cada</span></td><td class="n">13.130</td><td class="n">R$ 26,53 por mil</td><td class="n flat">−38% · custo por mil igual</td></tr>
+        </tbody>
+      </table>
+    </div>
+    </section>
+
+  <section>
+    <h2>5 · O caminho dentro da loja</h2>
+    <p class="frase" style="margin:0 0 14px">Em novembro, a gravação de navegação (Microsoft Clarity) não foi lida, porque ela só abre no painel com login. Por isso os números abaixo vêm do <b>Google Analytics</b> da loja, e a comparação com outubro usa essa mesma fonte. Os números de outubro publicados no relatório anterior vieram da gravação de navegação e não se comparam diretamente com estes. A contagem de pedidos é a do bloco 1.</p>
+    <div class="kpis">
+      <div class="kpi"><div class="v">1.891</div><div class="l">visitas à loja (1.793 em outubro)</div></div>
+      <div class="kpi"><div class="v">1.581</div><div class="l">pessoas diferentes</div></div>
+      <div class="kpi"><div class="v">99%</div><div class="l">das pessoas vieram pela 1ª vez</div></div>
+      <div class="kpi"><div class="v">78%</div><div class="l">das visitas foram pelo celular</div></div>
+    </div>
+
+    <div class="sub" style="color:var(--ink-soft)">Da página de produto até o pedido</div>
+    <div class="funil">
+      <div class="etapa"><div class="top"><span>Viu um produto</span><b>996 visitas</b></div><div class="bar"><i style="width:100%"></i></div><div class="pass">53% de todas as visitas chegaram a uma página de produto</div></div>
+      <div class="etapa gargalo"><div class="top"><span>Colocou no carrinho</span><b>57 visitas</b></div><div class="bar"><i style="width:5.7%"></i></div><div class="pass">quase 6 em cada 100 que veem um produto colocam no carrinho (3,6 em outubro, pela mesma medida). Melhorou, mas segue sendo o passo em que a loja perde mais gente</div></div>
+      <div class="etapa"><div class="top"><span>Começou a fechar o pedido</span><b>25 visitas</b></div><div class="bar"><i style="width:2.5%"></i></div><div class="pass">44% de quem montou carrinho avançou para o pagamento (38% em outubro)</div></div>
+      <div class="etapa"><div class="top"><span>Concluiu o pedido</span><b>17 visitas</b></div><div class="bar"><i style="width:1.7%"></i></div><div class="pass">17 de 25 que começaram a pagar concluíram. Quando a pessoa chega ao pagamento, a loja funciona</div></div>
+    </div>
+
+    <div class="tw" style="margin-top:16px">
+      <table>
+        <thead><tr><th>De onde vieram as visitas</th><th class="n">Visitas</th><th class="n">Parte de quem veio de fora</th></tr></thead>
+        <tbody>
+          <tr><td>Google<span class="muted">anúncios (vitrine e busca) e busca gratuita juntos</span></td><td class="n">935</td><td class="n">58%</td></tr>
+          <tr><td>Instagram e Facebook<span class="muted">anúncios e perfil juntos</span></td><td class="n">627</td><td class="n">39%</td></tr>
+          <tr><td>Direto na loja<span class="muted">quem digitou o endereço ou chegou por link sem origem identificada</span></td><td class="n">277</td><td class="n">—</td></tr>
+          <tr><td>Outros<span class="muted">ChatGPT, indicações de outros sites e origem não identificada</span></td><td class="n">58</td><td class="n">4%</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="tw" style="margin-top:12px">
+      <table>
+        <thead><tr><th>Páginas de produto mais vistas</th><th class="n">Visitas</th><th>O que isso diz</th></tr></thead>
+        <tbody>
+          <tr><td><a class="peca" href="https://www.vivacalmaria.com.br/produtos/zafu-almofada-meditacao-tribal-boho-g13ig/" target="_blank" rel="noopener">Zafu Tribal Boho ↗</a></td><td class="n">262</td><td>o produto mais visto pelo 2º mês seguido, com 3 vendidos</td></tr>
+          <tr><td><a class="peca" href="https://www.vivacalmaria.com.br/produtos/kit-meditacao-yoga-almofada-zafu-zabuton-menta-conforto/" target="_blank" rel="noopener">Kit zafu e zabuton menta ↗</a></td><td class="n">193</td><td>muito visto e nenhuma venda no mês</td></tr>
+          <tr><td><a class="peca" href="https://www.vivacalmaria.com.br/produtos/bolster-yoga-almofada-cilindrico-tribal-boho/" target="_blank" rel="noopener">Bolster Tribal Boho ↗</a></td><td class="n">131</td><td>entrou entre os mais vistos, com 1 vendido</td></tr>
+          <tr><td><a class="peca" href="https://www.vivacalmaria.com.br/produtos/kit-meditacao-yoga-almofada-zafu-zabuton-caramelo-conforto/" target="_blank" rel="noopener">Kit zafu e zabuton caramelo ↗</a></td><td class="n">69</td><td>o produto que mais faturou: 2 vendidos, R$ 580,90</td></tr>
+          <tr><td><a class="peca" href="https://www.vivacalmaria.com.br/produtos/mini-bolster-yoga-almofada-cilindrica-menta-1l17j/" target="_blank" rel="noopener">Mini bolster menta ↗</a></td><td class="n">57</td><td>procurado, com 1 vendido</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="nota" style="border-left-color:var(--accent)"><b>O que a navegação mostra:</b> com a Black, mais gente passou da página de produto para o carrinho. O passo do carrinho melhorou (de 3,6 para 5,7 em cada 100) e o do pagamento também (de 5 para 17 pedidos concluídos, pela mesma medida). O ponto fraco continua sendo a <b>página de produto</b>, e o exemplo mais claro é o <b>kit menta</b>: 193 visitas e nenhuma venda. Quase todo visitante ainda é novo (99%), e 78% das visitas são pelo celular.</div>
+  </section>
+
+
+  <!-- 4 -->
+  <section>
+    <h2>6 · O que funcionou e o que saiu</h2>
+
+    <p class="sub m"><span class="dot m"></span>O catálogo — a vitrine automática de produtos</p>
+    <div class="tw">
+      <table>
+        <thead>
+          <tr><th>Peça</th><th class="n">Verba</th><th class="n">Exibições</th><th class="n">Acessos</th><th class="n">Carrinhos</th><th class="n">Custo por carrinho</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Catálogo com todos os produtos, para quem já conhece a Cal.maria<span class="muted">criado em 30/11 e começa a entregar em dezembro</span></td><td class="n">R$ 0,00</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">—</td><td><span class="st on">No ar</span></td></tr>
+          <tr class="tot"><td>Catálogo — nenhuma verba em novembro</td><td class="n">R$ 0,00</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">—</td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="nota"><b>A leitura:</b> não houve dado de catálogo em novembro, porque o catálogo do Meta só entrou no ar em 30/11. Ele mostra os produtos que a pessoa olhou na loja e não comprou. O primeiro resultado aparece no relatório de dezembro.</div>
+
+    <p class="sub g"><span class="dot g"></span>Os carrosséis novos — a marca contada em sequência</p>
+    <div class="tw">
+      <table>
+        <thead>
+          <tr><th>Peça</th><th class="n">Verba</th><th class="n">Exibições</th><th class="n">Acessos</th><th class="n">Carrinhos</th><th class="n">Custo por carrinho</th><th>Status</th><th>Post</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><a class="peca" href="https://www.instagram.com/p/DgIfCw1MujT/" target="_blank" rel="noopener"><b>M05 — Tummy time</b> ↗</a><span class="muted">peça para mães · no ar desde 24/11</span></td><td class="n">R$ 36,53</td><td class="n">1.513</td><td class="n">60</td><td class="n"><b>2</b></td><td class="n"><b>R$ 18,27</b></td><td><span class="st on">No ar</span></td><td><a href="https://www.instagram.com/p/DgIfCw1MujT/" target="_blank" rel="noopener">ver ↗</a></td></tr>
+          <tr><td><a class="peca" href="https://www.instagram.com/p/DgIfDAhM0GV/" target="_blank" rel="noopener"><b>B04 — Presente de Natal</b> ↗</a><span class="muted">peça para mães · de 24 a 30/11</span></td><td class="n">R$ 37,57</td><td class="n">1.266</td><td class="n">69</td><td class="n"><b>2</b></td><td class="n"><b>R$ 18,79</b></td><td><span class="st off">Pausado</span></td><td><a href="https://www.instagram.com/p/DgIfDAhM0GV/" target="_blank" rel="noopener">ver ↗</a></td></tr>
+          <tr><td><a class="peca" href="https://www.instagram.com/p/DgIfB22ME-v/" target="_blank" rel="noopener"><b>M01 — Gestante e zafu</b> ↗</a><span class="muted">peça para mães · no ar desde 24/11</span></td><td class="n">R$ 37,77</td><td class="n">1.493</td><td class="n">43</td><td class="n"><b>2</b></td><td class="n"><b>R$ 18,89</b></td><td><span class="st on">No ar</span></td><td><a href="https://www.instagram.com/p/DgIfB22ME-v/" target="_blank" rel="noopener">ver ↗</a></td></tr>
+          <tr><td><a class="peca" href="https://www.instagram.com/p/DfAARcPsKLu/" target="_blank" rel="noopener">O02 — Presente de Natal e kits ↗</a><span class="muted">para quem já conhece a Cal.maria</span></td><td class="n">R$ 38,37</td><td class="n">1.084</td><td class="n">18</td><td class="n">2</td><td class="n">R$ 19,19</td><td><span class="st off">Pausado</span></td><td><a href="https://www.instagram.com/p/DfAARcPsKLu/" target="_blank" rel="noopener">ver ↗</a></td></tr>
+          <tr><td><a class="peca" href="https://www.instagram.com/p/De_-71HMcop/" target="_blank" rel="noopener">O03 — O acessório certo ↗</a><span class="muted">para quem já conhece a Cal.maria · melhor peça de outubro</span></td><td class="n">R$ 42,68</td><td class="n">1.929</td><td class="n">54</td><td class="n">1</td><td class="n">R$ 42,68</td><td><span class="st off">Pausado</span></td><td><a href="https://www.instagram.com/p/De_-71HMcop/" target="_blank" rel="noopener">ver ↗</a></td></tr>
+          <tr><td><a class="peca" href="https://www.instagram.com/p/DgIfDOQsGBR/" target="_blank" rel="noopener">B05 — Do tamanho do mini bolster ↗</a><span class="muted">peça para mães · de 24 a 30/11</span></td><td class="n">R$ 37,70</td><td class="n">1.989</td><td class="n">60</td><td class="n">0</td><td class="n">—</td><td><span class="st off">Pausado</span></td><td><a href="https://www.instagram.com/p/DgIfDOQsGBR/" target="_blank" rel="noopener">ver ↗</a></td></tr>
+          <tr><td><a class="peca" href="https://www.instagram.com/p/DfkDqY_sOYu/" target="_blank" rel="noopener">BF04 — As cores do zafu ↗</a><span class="muted">Black, para quem já conhece a Cal.maria · encerrada em 30/11</span></td><td class="n">R$ 38,87</td><td class="n">1.114</td><td class="n">17</td><td class="n">0</td><td class="n">—</td><td><span class="st off">Pausado</span></td><td><a href="https://www.instagram.com/p/DfkDqY_sOYu/" target="_blank" rel="noopener">ver ↗</a></td></tr>
+          <tr><td><a class="peca" href="https://www.instagram.com/p/DfpHNjvsGeG/" target="_blank" rel="noopener">BF03 — Preço caindo ↗</a><span class="muted">Black · encerrada em 30/11</span></td><td class="n">R$ 33,75</td><td class="n">793</td><td class="n">7</td><td class="n">0</td><td class="n">—</td><td><span class="st off">Pausado</span></td><td><a href="https://www.instagram.com/p/DfpHNjvsGeG/" target="_blank" rel="noopener">ver ↗</a></td></tr>
+          <tr><td><a class="peca" href="https://www.instagram.com/p/DfpHKWtM0HV/" target="_blank" rel="noopener">BF01 — Mês de Black ↗</a><span class="muted">Black · encerrada em 30/11</span></td><td class="n">R$ 28,15</td><td class="n">542</td><td class="n">9</td><td class="n">0</td><td class="n">—</td><td><span class="st off">Pausado</span></td><td><a href="https://www.instagram.com/p/DfpHKWtM0HV/" target="_blank" rel="noopener">ver ↗</a></td></tr>
+          <tr><td>Anúncios do festival de yoga — 4 peças<span class="muted">alcance perto do local do festival · juntas, R$ 13,62 de verba · ver: <a href="https://www.instagram.com/p/DfXwof6M4pc/" target="_blank" rel="noopener">mais conforto, meia lua</a></span></td><td class="n">R$ 13,62</td><td class="n">1.338</td><td class="n">6</td><td class="n">0</td><td class="n">—</td><td><span class="st on">No ar</span></td><td></td></tr>
+          <tr><td><a class="peca" href="https://www.instagram.com/p/DfpHKK6MQ1j/" target="_blank" rel="noopener">BF02 — Fotos reais ↗</a><span class="muted">Black · quase não recebeu verba</span></td><td class="n">R$ 3,36</td><td class="n">69</td><td class="n">2</td><td class="n">0</td><td class="n">—</td><td><span class="st off">Pausado</span></td><td><a href="https://www.instagram.com/p/DfpHKK6MQ1j/" target="_blank" rel="noopener">ver ↗</a></td></tr>
+          <tr class="tot"><td>Meta — 14 peças</td><td class="n">R$ 348,37</td><td class="n">13.130</td><td class="n">345</td><td class="n">9</td><td class="n">R$ 38,71</td><td></td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="nota"><b>A leitura:</b> a tabela traz todas as peças do Meta em novembro. Os carrinhos mais baratos vieram das <b>peças para mães</b>: M05 (R$ 18,27), B04 (R$ 18,79) e M01 (R$ 18,89). Em uma semana no ar, elas fizeram 6 dos 9 carrinhos do mês. As quatro peças da Black receberam R$ 104,13 e não levaram ninguém ao carrinho. Elas pararam em 30/11, com o fim da promoção. Pelo Google Analytics, <b>nenhum dos 17 pedidos veio direto de um anúncio do Meta</b>, o mesmo que aconteceu em outubro.</div>
+    <div class="nota"><b>O lote novo do mês:</b> as peças para mães foram ajustadas com você e aprovadas na versão 3, com o rosto do bebê desfocado na M05. Elas entraram no ar em 24/11. M01 e M05 seguem no ar. B04 e B05 estão pausadas.</div>
+
+    <p class="sub g"><span class="dot g"></span>Google — o que rodou neste mês</p>
+    <div class="nota"><b>Três campanhas, todas no ar.</b> A <b>vitrine de produtos principal</b> <i>Núcleo sem tapete</i> <span class="st on">No ar</span> usou R$ 229,31 e teve 428 cliques. Ela trouxe <b>7 pedidos e R$ 1.563,42 em vendas</b>, a R$ 32,76 por pedido, e foi a que mais vendeu no mês. A <b>vitrine geral</b>, nova em novembro, <span class="st on">No ar</span> usou R$ 181,98 e teve 342 cliques. Ela trouxe 1 pedido, de incensos (R$ 98,60). A <b>busca por zafu, zabuton e bolster</b>, também nova, <span class="st on">No ar</span> usou R$ 130,50 e teve 110 cliques. Ela trouxe 1 pedido de bolster (R$ 194,57). <b>O que puxou:</b> o <a href="https://www.vivacalmaria.com.br/produtos/zafu-almofada-meditacao-tribal-boho-g13ig/" target="_blank" rel="noopener">zafu Tribal Boho ↗</a> e o <a href="https://www.vivacalmaria.com.br/produtos/kit-meditacao-yoga-almofada-zafu-zabuton-caramelo-conforto/" target="_blank" rel="noopener">kit de zafu e zabuton caramelo ↗</a>. <b>Onde ajustamos:</b> o <a href="https://www.vivacalmaria.com.br/produtos/kit-meditacao-yoga-almofada-zafu-zabuton-menta-conforto/" target="_blank" rel="noopener">kit menta ↗</a> recebeu 152 cliques e R$ 80,26 sem vender. A vitrine geral custou R$ 181,98 por pedido, contra R$ 32,76 da principal.</div>
+  </section>
+
+  <!-- 5 -->
+  <section>
+    <h2>7 · O que está com você</h2>
+    <p class="frase" style="margin:0 0 14px">Estes pontos dependem da sua resposta para seguir. Os que têm data vêm primeiro. A Black já aconteceu e saiu da lista.</p>
+    <div class="pend">
+      <div class="pi"><div class="hd"><h3>Natal: data-limite de envio</h3><span class="quando">responder até 05/12</span></div><p>As mensagens de Natal para a base de clientes vão até 10/12. Para fechar a última mensagem e os anúncios de presente, falta confirmar até que dia um pedido chega antes do Natal e quantos Kits Natal ainda há.</p><p style="margin-top:6px"><a href="https://relatorios.giogrowthdigital.com.br/calmaria/regua-mensagens/" target="_blank" rel="noopener">Calendário de mensagens ↗</a></p></div>
+      <div class="pi"><div class="hd"><h3>Catálogo para estúdios: começar o envio</h3><span class="quando">com você</span></div><p>O catálogo de parceiros foi aprovado em 24/11 e tem botões para pedir pelo WhatsApp. Agora é enviar para os estúdios da lista. A partir das respostas, ajustamos a abordagem e o anúncio para estúdios.</p><p style="margin-top:6px"><a href="https://relatorios.giogrowthdigital.com.br/calmaria/atacado-estudios/" target="_blank" rel="noopener">Plano de atacado ↗</a></p></div>
+      <div class="pi"><div class="hd"><h3>Frete grátis a partir de R$ 169</h3><span class="quando">aguarda sua decisão</span></div><p>O frete grátis começa em R$ 299, e o pedido médio de novembro foi de R$ 215. Baixar esse valor ajuda justamente no passo em que mais gente desiste: sair da página de produto e montar o carrinho.</p></div>
+      <div class="pi"><div class="hd"><h3>Ajustes nas páginas de produto</h3><span class="quando">aguarda sua autorização</span></div><p>Do estudo de navegação de 21/10: (1) frete, troca e vantagens logo abaixo do preço; (2) botão Comprar fixo na tela do celular; (3) mais vendidos primeiro na vitrine de Zafu. Com o seu ok, fazemos os três na Nuvemshop.</p><p style="margin-top:6px"><a href="https://relatorios.giogrowthdigital.com.br/calmaria/clarity/" target="_blank" rel="noopener">Estudo de navegação ↗</a></p></div>
+      <div class="pi"><div class="hd"><h3>Blog da loja: 8 guias prontos</h3><span class="quando">aguarda sua aprovação</span></div><p>Os guias foram enviados em 21/10. Depois do seu ok, publicamos 1 por semana. Em novembro, 5 pedidos vieram da busca gratuita do Google, e os guias ajudam a trazer mais visitas por esse caminho.</p><p style="margin-top:6px"><a href="https://relatorios.giogrowthdigital.com.br/calmaria/guias-blog/" target="_blank" rel="noopener">Ler os guias ↗</a></p></div>
+      <div class="pi"><div class="hd"><h3>Mensagem de carrinho abandonado</h3><span class="quando">aguarda seu ok</span></div><p>O e-mail automático já está ligado, com o texto padrão da Nuvemshop. Falta aprovar o texto novo, com a cara da Cal.maria, e a versão por WhatsApp.</p></div>
+      <div class="pi"><div class="hd"><h3>Google Search Console</h3><span class="quando">1 passo no Registro.br</span></div><p>Para o Google mostrar todos os dados de busca da loja, falta incluir um registro no Registro.br, que só você acessa. O passo a passo já foi enviado.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>8 · O que vem em dezembro</h2>
+    <div class="plano">
+
+      <div class="acao">
+        <span class="num">01</span>
+        <div>
+          <h3>O Google segue como o canal responsável por vender, com mais verba na vitrine principal</h3>
+          <p>A vitrine <i>Núcleo sem tapete</i> vendeu a R$ 32,76 por pedido, e a vitrine geral, a R$ 181,98. Em dezembro, a verba passa da vitrine geral para a principal. O kit menta sai da vitrine paga até a página dele ser revisada. A busca por zafu, zabuton e bolster continua, porque já trouxe pedido no primeiro mês.</p>
+          <span class="muda">Verba: R$ 650 no Google, como em novembro, com mais peso na vitrine principal · kit menta fora da vitrine paga · meta: pedido abaixo de R$ 150</span>
+        </div>
+      </div>
+
+      <div class="acao">
+        <span class="num">02</span>
+        <div>
+          <h3>O Meta tem dezembro para provar que vende</h3>
+          <p>Em outubro e novembro, nenhum pedido veio direto dos anúncios do Meta. Ele leva gente nova para a loja e monta carrinho, mas a venda fecha por outros caminhos. Em dezembro, a verba vai para o catálogo de produtos (no ar desde 30/11), que mostra a quem visitou a loja o produto que a pessoa olhou, e para as peças para mães que fizeram os carrinhos mais baratos (M01 e M05). Se até 15/12 nenhum pedido vier do Meta, a verba da segunda quinzena vai para o Google.</p>
+          <span class="muda">Verba: R$ 350 no mês com imposto · revisão em 15/12 · se não vender, o restante vai para o Google</span>
+        </div>
+      </div>
+
+      <div class="acao">
+        <span class="num">03</span>
+        <div>
+          <h3>Natal: presente até a data-limite de envio</h3>
+          <p>As peças e mensagens de dezembro falam de presente (Kit Natal, kits de zafu e zabuton, descanso para os olhos bordado <i>Menos pressa</i>) até a data-limite de envio que você confirmar. Depois dessa data, os anúncios voltam a falar dos produtos do dia a dia.</p>
+          <span class="muda">Sem aumento de verba · depende de você: data-limite de envio e estoque do Kit Natal</span>
+        </div>
+      </div>
+
+      <div class="acao">
+        <span class="num">04</span>
+        <div>
+          <h3>Contar os pedidos pela loja, e não só pelo Analytics</h3>
+          <p>O Google Analytics registrou 5 dos 7 pedidos de outubro e deixou de fora pelo menos 1 em novembro. A partir de dezembro, o fechamento do mês volta a usar a lista de pedidos da Nuvemshop, com a origem de cada compra.</p>
+          <span class="muda">Nada disso muda verba de anúncio</span>
+        </div>
+      </div>
+
+      <div class="acao">
+        <span class="num">05</span>
+        <div>
+          <h3>Atacar o gargalo que não é da mídia: a página de produto</h3>
+          <p>Em novembro, de <b>996 visitas que viram um produto, 57 montaram carrinho, 25 começaram a pagar e 17 concluíram</b>. O pagamento funciona, e quem desiste desiste antes, na página de produto. Os três ajustes já mapeados e o frete grátis mais baixo atacam exatamente esse passo.</p>
+          <span class="muda">Depende de você: autorizar os ajustes da página e decidir o valor do frete grátis · nada disso muda verba de anúncio</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer>
+    <span>Preparado por GGD Growth Digital · mídia fechada em 30 de novembro de 2026 · pedidos de 1 a 30/11 pelo Google Analytics</span>
+  </footer>
+
+</div>
+</body>
+</html>
