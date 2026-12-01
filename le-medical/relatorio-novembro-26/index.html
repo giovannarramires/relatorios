@@ -1,0 +1,1029 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Relatório Mensal — LE Medical — Novembro 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --le-ink: #403838;
+    --le-blue-soft: #A4C9FA;
+    --le-blue: #4A7FC7;
+    --le-blue-ice: #EEF4FD;
+    --le-warm-gray: #F4F2F1;
+    --le-bg: #FFFFFF;
+    --le-text-secondary: #8A8180;
+    --le-border: #E7E3E1;
+    --le-success: #4E9C7A;
+    --le-warning: #C9A24B;
+    --le-danger: #C15B5B;
+    --le-font-title: 'Nunito', system-ui, sans-serif;
+    --le-font-body: 'Inter', system-ui, sans-serif;
+    --le-radius: 16px;
+  }
+
+  body {
+    background: #2a2a2a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    font-family: var(--le-font-body);
+    overflow: hidden;
+  }
+
+  #stage {
+    width: 1280px;
+    height: 720px;
+    position: relative;
+    transform-origin: top left;
+  }
+
+  .slide {
+    width: 1280px;
+    height: 720px;
+    position: absolute;
+    top: 0; left: 0;
+    background: var(--le-bg);
+    display: none;
+    overflow: hidden;
+  }
+  .slide.active { display: flex; flex-direction: column; }
+
+  /* Nav */
+  #nav {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(64,56,56,0.85);
+    color: #fff;
+    padding: 10px 24px;
+    border-radius: 50px;
+    font-family: var(--le-font-body);
+    font-size: 13px;
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    z-index: 9999;
+    backdrop-filter: blur(8px);
+  }
+  #nav button {
+    background: none;
+    border: 1.5px solid rgba(255,255,255,0.4);
+    color: #fff;
+    padding: 4px 14px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 13px;
+    font-family: var(--le-font-body);
+    transition: background 0.15s;
+  }
+  #nav button:hover { background: rgba(255,255,255,0.15); }
+
+  /* ─── SHARED COMPONENTS ─── */
+  .slide-header {
+    padding: 36px 56px 0;
+    border-bottom: 2px solid var(--le-blue-soft);
+    padding-bottom: 16px;
+    margin-bottom: 0;
+  }
+  .slide-header h2 {
+    font-family: var(--le-font-title);
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--le-ink);
+  }
+  .slide-header p {
+    font-size: 13px;
+    color: var(--le-text-secondary);
+    margin-top: 2px;
+  }
+
+  .slide-body {
+    flex: 1;
+    padding: 24px 56px 20px;
+    overflow: hidden;
+  }
+
+  /* Footer */
+  .slide-footer {
+    padding: 0 56px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .slide-footer span {
+    font-size: 11px;
+    color: var(--le-text-secondary);
+    font-family: var(--le-font-body);
+  }
+  .footer-logo {
+    height: 22px;
+    opacity: 0.55;
+  }
+
+  /* Cards */
+  .kpi-grid {
+    display: grid;
+    gap: 14px;
+  }
+  .kpi-card {
+    background: var(--le-warm-gray);
+    border-radius: var(--le-radius);
+    padding: 16px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .kpi-card .label {
+    font-size: 11px;
+    color: var(--le-text-secondary);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .kpi-card .value {
+    font-family: var(--le-font-title);
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--le-ink);
+    line-height: 1;
+  }
+  .kpi-card .sub {
+    font-size: 11px;
+    color: var(--le-text-secondary);
+  }
+  .kpi-card.blue { background: var(--le-blue-ice); }
+  .kpi-card.blue .value { color: var(--le-blue); }
+  .kpi-card.green .value { color: var(--le-success); }
+
+  /* Tables */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+  }
+  thead th {
+    font-family: var(--le-font-body);
+    font-weight: 600;
+    color: var(--le-text-secondary);
+    text-align: left;
+    padding: 8px 12px;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    border-bottom: 1.5px solid var(--le-border);
+  }
+  tbody tr:nth-child(even) { background: var(--le-warm-gray); }
+  tbody td {
+    padding: 9px 12px;
+    color: var(--le-ink);
+    font-size: 12px;
+    border-bottom: 1px solid var(--le-border);
+  }
+  tbody tr:last-child td { border-bottom: none; font-weight: 600; }
+  tbody tr.nao-total td { font-weight: 400; }
+
+  /* Tag */
+  .tag {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+  .tag-green { background: #E8F5EF; color: var(--le-success); }
+  .tag-red { background: #FBEAEA; color: var(--le-danger); }
+  .tag-yellow { background: #FDF5E6; color: var(--le-warning); }
+  .tag-blue { background: var(--le-blue-ice); color: var(--le-blue); }
+
+  /* Highlight box */
+  .info-box {
+    background: var(--le-blue-ice);
+    border-left: 3px solid var(--le-blue);
+    border-radius: 0 12px 12px 0;
+    padding: 12px 16px;
+    font-size: 12px;
+    color: var(--le-ink);
+    line-height: 1.5;
+  }
+  .info-box strong { color: var(--le-blue); }
+
+  /* Bar */
+  .bar-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .bar-label {
+    font-size: 12px;
+    color: var(--le-ink);
+    width: 160px;
+    flex-shrink: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .bar-track {
+    flex: 1;
+    height: 22px;
+    background: var(--le-warm-gray);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    background: var(--le-blue);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    padding-left: 8px;
+    font-size: 11px;
+    color: #fff;
+    font-weight: 600;
+    white-space: nowrap;
+    min-width: 60px;
+  }
+  .bar-val {
+    font-size: 12px;
+    color: var(--le-text-secondary);
+    width: 110px;
+    text-align: right;
+    flex-shrink: 0;
+  }
+
+  /* Funnel */
+  .funnel-step {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 8px;
+  }
+  .funnel-step .step-label {
+    font-size: 12px;
+    color: var(--le-ink);
+    width: 170px;
+    flex-shrink: 0;
+  }
+  .funnel-step .step-bar {
+    height: 28px;
+    background: var(--le-blue);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    padding: 0 12px;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    min-width: 80px;
+  }
+  .funnel-step .step-pct {
+    font-size: 11px;
+    color: var(--le-text-secondary);
+    min-width: 80px;
+  }
+
+  /* ─── SLIDE 1 — CAPA ─── */
+  #s1 {
+    background: var(--le-bg);
+    flex-direction: row;
+    align-items: stretch;
+  }
+  .capa-left {
+    width: 55%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 60px 56px;
+  }
+  .capa-right {
+    width: 45%;
+    background: var(--le-blue-ice);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+    gap: 18px;
+    position: relative;
+  }
+  .capa-circle {
+    width: 220px;
+    height: 220px;
+    background: var(--le-blue-soft);
+    border-radius: 50%;
+    position: absolute;
+    top: -60px;
+    right: -60px;
+    opacity: 0.4;
+  }
+  .capa-badge {
+    background: var(--le-blue);
+    color: #fff;
+    padding: 6px 18px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    display: inline-block;
+    margin-bottom: 16px;
+  }
+  .capa-left h1 {
+    font-family: var(--le-font-title);
+    font-size: 42px;
+    font-weight: 800;
+    color: var(--le-ink);
+    line-height: 1.15;
+    margin-bottom: 10px;
+  }
+  .capa-left p {
+    font-size: 15px;
+    color: var(--le-text-secondary);
+    margin-bottom: 36px;
+  }
+  .kpi-mini {
+    background: var(--le-bg);
+    border-radius: var(--le-radius);
+    padding: 18px 22px;
+    width: 100%;
+    max-width: 280px;
+    position: relative;
+    z-index: 1;
+  }
+  .kpi-mini .label {
+    font-size: 11px;
+    color: var(--le-text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 500;
+  }
+  .kpi-mini .value {
+    font-family: var(--le-font-title);
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--le-blue);
+    margin-top: 2px;
+  }
+
+  /* ─── SLIDE 2 — RESUMO ─── */
+  .resumo-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .resumo-card {
+    background: var(--le-warm-gray);
+    border-radius: var(--le-radius);
+    padding: 18px 16px;
+  }
+  .resumo-card .r-label {
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--le-text-secondary);
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .resumo-card .r-val {
+    font-family: var(--le-font-title);
+    font-size: 22px;
+    font-weight: 800;
+    color: var(--le-ink);
+    line-height: 1;
+  }
+  .resumo-card .r-sub {
+    font-size: 11px;
+    color: var(--le-text-secondary);
+    margin-top: 4px;
+  }
+  .resumo-card.highlight { background: var(--le-blue-ice); }
+  .resumo-card.highlight .r-val { color: var(--le-blue); }
+
+  /* ─── ROAS BAR ─── */
+  .roas-compare {
+    display: flex;
+    gap: 12px;
+    margin-top: 8px;
+  }
+  .roas-item {
+    flex: 1;
+    background: var(--le-warm-gray);
+    border-radius: 12px;
+    padding: 14px 16px;
+  }
+  .roas-item .ri-label {
+    font-size: 11px;
+    color: var(--le-text-secondary);
+    font-weight: 500;
+    margin-bottom: 6px;
+  }
+  .roas-item .ri-bar {
+    height: 10px;
+    border-radius: 5px;
+    margin-bottom: 6px;
+  }
+  .roas-item .ri-val {
+    font-family: var(--le-font-title);
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--le-ink);
+  }
+
+  /* ─── two-col layout ─── */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  .three-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+  }
+
+  /* ─── Section label ─── */
+  .section-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--le-blue-soft);
+    color: var(--le-ink);
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 16px;
+    font-family: var(--le-font-title);
+  }
+
+  /* ─── Tax breakdown ─── */
+  .tax-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--le-border);
+    font-size: 13px;
+  }
+  .tax-row:last-child { border-bottom: none; }
+  .tax-row .tr-name { color: var(--le-ink); }
+  .tax-row .tr-val { font-weight: 600; color: var(--le-ink); }
+  .tax-row.total-row .tr-name { font-family: var(--le-font-title); font-weight: 800; font-size: 15px; color: var(--le-blue); }
+  .tax-row.total-row .tr-val { font-family: var(--le-font-title); font-size: 20px; color: var(--le-blue); }
+
+  /* oportunidades */
+  .op-item {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: var(--le-warm-gray);
+    margin-bottom: 8px;
+  }
+  .op-num {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 800;
+    flex-shrink: 0;
+    font-family: var(--le-font-title);
+  }
+  .op-num.red { background: var(--le-danger); color: #fff; }
+  .op-num.amber { background: var(--le-warning); color: #fff; }
+  .op-body .op-title {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--le-ink);
+    line-height: 1.3;
+  }
+  .op-body .op-impact {
+    font-size: 11px;
+    color: var(--le-text-secondary);
+    margin-top: 2px;
+  }
+
+  /* ─── Barra de meses (a partir de setembro/26) ─── */
+  .monthbar{position:fixed;top:12px;right:16px;left:auto;z-index:1200;
+    display:flex;align-items:center;gap:6px;background:rgba(238,244,253,0.95);
+    backdrop-filter:blur(8px);padding:5px 8px 5px 14px;border-radius:30px;
+    border:1px solid rgba(74,127,199,0.35);box-shadow:0 2px 12px rgba(64,56,56,0.15);
+    font-family:var(--le-font-body);}
+  .monthbar .mb-label{font-size:10px;text-transform:uppercase;letter-spacing:.08em;
+    color:var(--le-blue);font-weight:700;margin-right:4px;}
+  .monthbar a{font-size:12px;color:var(--le-ink);text-decoration:none;padding:4px 12px;
+    border-radius:20px;transition:background .2s;font-weight:600;}
+  .monthbar a:hover{background:rgba(74,127,199,0.18);}
+  .monthbar a.active{background:var(--le-blue);color:#fff;}
+  @media print{ .monthbar{display:none !important;} }
+
+  /* encerramento */
+  #s14 {
+    background: var(--le-blue-ice);
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 0;
+  }
+</style>
+</head>
+<body>
+<nav class="monthbar"><span class="mb-label">Relatório mensal</span><a href="/le-medical/relatorio-junho-26/">Junho</a><a href="/le-medical/relatorio-julho-26/">Julho</a><a href="/le-medical/relatorio-agosto-26/">Agosto</a><a href="/le-medical/relatorio-setembro-26/">Setembro</a><a href="/le-medical/relatorio-outubro-26/">Outubro</a><a class="active" href="/le-medical/relatorio-novembro-26/">Novembro</a></nav>
+
+<div id="stage">
+
+<!-- SLIDE 1 — CAPA -->
+<div class="slide active" id="s1">
+  <div class="capa-left">
+    <span class="capa-badge">Novembro 2026</span>
+    <h1>Relatório<br>Mensal</h1>
+    <p>Performance completa — Site · Meta Ads · Google Ads</p>
+    <img src="Manual da Marca/logo-le-medical.png" alt="LE Medical" style="height:40px; object-fit:contain; margin-top:12px;">
+  </div>
+  <div class="capa-right">
+    <div class="capa-circle"></div>
+    <div class="kpi-mini"><div class="label">Receita do site (novembro)</div><div class="value">R$ 1.264.817</div></div>
+    <div class="kpi-mini"><div class="label">Investimento Total em Mídia</div><div class="value">R$ 61.700</div></div>
+    <div class="kpi-mini"><div class="label">ROAS real (novembro)</div><div class="value">20,50x</div></div>
+  </div>
+</div>
+
+<!-- SLIDE 2 — RESUMO EXECUTIVO -->
+<div class="slide" id="s2">
+  <div class="slide-header"><h2>Resumo Executivo</h2><p>Principais indicadores — Novembro 2026 (mês fechado)</p></div>
+  <div class="slide-body">
+    <div class="resumo-grid">
+      <div class="resumo-card highlight"><div class="r-label">Receita total (site)</div><div class="r-val">R$ 1.264.817</div><div class="r-sub">1.657 pedidos · GA4, mês fechado</div></div>
+      <div class="resumo-card"><div class="r-label">Ticket médio</div><div class="r-val">R$ 763</div><div class="r-sub">por pedido (mês fechado)</div></div>
+      <div class="resumo-card"><div class="r-label">Compras no Meta</div><div class="r-val">918</div><div class="r-sub">R$ 37 por compra</div></div>
+      <div class="resumo-card"><div class="r-label">Conversões no Google</div><div class="r-val">545</div><div class="r-sub">R$ 42 por conversão</div></div>
+      <div class="resumo-card"><div class="r-label">Meta Ads (c/ impostos)</div><div class="r-val">R$ 38.626</div><div class="r-sub">mídia R$ 33.933 + 13,83%</div></div>
+      <div class="resumo-card"><div class="r-label">Google Ads</div><div class="r-val">R$ 23.074</div><div class="r-sub">5 campanhas ativas</div></div>
+      <div class="resumo-card"><div class="r-label">Total investido em mídia</div><div class="r-val">R$ 61.700</div><div class="r-sub">Meta + Google</div></div>
+      <div class="resumo-card highlight"><div class="r-label">ROAS Geral Real</div><div class="r-val">20,50x</div><div class="r-sub">receita do site ÷ investimento</div></div>
+    </div>
+    <div style="display:grid;grid-template-columns:3fr 2fr;gap:24px;margin-top:0;">
+      <div class="roas-compare" style="margin-top:0;">
+        <div class="roas-item"><div class="ri-label">ROAS Meta (plataforma)</div><div class="ri-bar" style="width:92%; background: var(--le-blue-soft);"></div><div class="ri-val">23,07x</div></div>
+        <div class="roas-item"><div class="ri-label">ROAS Google (plataforma)</div><div class="ri-bar" style="width:77%; background: var(--le-blue);"></div><div class="ri-val">19,33x</div></div>
+        <div class="roas-item" style="background: var(--le-blue-ice);"><div class="ri-label">ROAS Geral Real (conservador)</div><div class="ri-bar" style="width:82%; background: var(--le-success);"></div><div class="ri-val" style="color:var(--le-success);">20,50x</div></div>
+      </div>
+      <div>
+        <div class="section-pill" style="font-size:11px;padding:3px 12px;margin-bottom:10px;">Novembro vs. Outubro</div>
+        <div class="bar-row" style="margin-bottom:7px;"><span class="bar-label">Receita do site</span><div class="bar-track"><div class="bar-fill" style="width:61%; background:var(--le-success);">+63,3%</div></div><span class="bar-val">775k → 1,26M</span></div>
+        <div class="bar-row" style="margin-bottom:7px;"><span class="bar-label">Vendas pagas</span><div class="bar-track"><div class="bar-fill" style="width:58%; background:var(--le-success);">+71,4%</div></div><span class="bar-val">967 → 1.657</span></div>
+        <div class="bar-row" style="margin-bottom:7px;"><span class="bar-label">Investimento em mídia</span><div class="bar-track"><div class="bar-fill" style="width:98%; background:var(--le-blue-soft); color:var(--le-ink);">+2,1%</div></div><span class="bar-val">60k → 62k</span></div>
+        <div class="bar-row" style="margin-bottom:0px;"><span class="bar-label">ROAS real</span><div class="bar-track"><div class="bar-fill" style="width:63%; background:var(--le-success);">+59,9%</div></div><span class="bar-val">12,82x → 20,50x</span></div>
+      </div>
+    </div>
+    <div style="font-size:10.5px;color:var(--le-text-secondary);margin-top:8px;line-height:1.4;">A partir de 12/11 o Meta passou a contar mais conversões pelo próprio aparelho do cliente. Por isso o resultado informado pelo Meta sobe sem que as vendas reais mudem; a comparação com os meses anteriores foi feita pela loja e pelo Google Analytics.</div>
+  </div>
+  <div class="slide-footer">
+    <img src="Manual da Marca/logo-le-medical.png" class="footer-logo" alt="">
+    <span>2 / 14 · GGD — Gio Growth Digital · Novembro 2026</span>
+  </div>
+</div>
+
+<!-- SLIDE 3 — COMPARATIVO -->
+<div class="slide" id="s3">
+  <div class="slide-header"><h2>Novembro/26 × Outubro/26 × Novembro/25</h2><p>Mês fechado nas três colunas</p></div>
+  <div class="slide-body">
+    <table style="width:100%;border-collapse:collapse;font-size:13px;">
+      <thead><tr style="border-bottom:2px solid var(--le-blue);">
+        <th style="text-align:left;padding:9px 8px;">Indicador</th>
+        <th style="text-align:right;padding:9px 8px;">Novembro 2026</th>
+        <th style="text-align:right;padding:9px 8px;">Outubro 2026</th>
+        <th style="text-align:right;padding:9px 8px;">vs. outubro</th>
+        <th style="text-align:right;padding:9px 8px;">Novembro 2025</th>
+        <th style="text-align:right;padding:9px 8px;">vs. ano anterior</th>
+      </tr></thead>
+      <tbody>
+        <tr style=""><td style="padding:5px 8px;"><b>Receita do site</b></td><td style="text-align:right;padding:5px 8px;"><b>R$ 1.264.817</b></td><td style="text-align:right;padding:5px 8px;">R$ 774.770</td><td style="text-align:right;padding:5px 8px;"><span style="color:var(--le-success);font-weight:700">&#9650; 63,3%</span></td><td style="text-align:right;padding:5px 8px;">R$ 882.600</td><td style="text-align:right;padding:5px 8px;"><span style="color:var(--le-success);font-weight:700">&#9650; 43,3%</span></td></tr>
+        <tr style=""><td style="padding:5px 8px;">Pedidos pagos</td><td style="text-align:right;padding:5px 8px;">1.657</td><td style="text-align:right;padding:5px 8px;">967</td><td style="text-align:right;padding:5px 8px;"><span style="color:var(--le-success);font-weight:700">&#9650; 71,4%</span></td><td style="text-align:right;padding:5px 8px;">1.266</td><td style="text-align:right;padding:5px 8px;"><span style="color:var(--le-success);font-weight:700">&#9650; 30,9%</span></td></tr>
+        <tr style=""><td style="padding:5px 8px;">Ticket médio</td><td style="text-align:right;padding:5px 8px;">R$ 763,32</td><td style="text-align:right;padding:5px 8px;">R$ 801,21</td><td style="text-align:right;padding:5px 8px;"><span style="color:var(--le-danger);font-weight:700">&#9660; 4,7%</span></td><td style="text-align:right;padding:5px 8px;">R$ 697,16</td><td style="text-align:right;padding:5px 8px;"><span style="color:var(--le-success);font-weight:700">&#9650; 9,5%</span></td></tr>
+        <tr style="background:var(--le-blue-ice);"><td style="padding:5px 8px;"><b>Receita atribuída (Meta+Google)</b></td><td style="text-align:right;padding:5px 8px;"><b>R$ 1.228.806</b></td><td style="text-align:right;padding:5px 8px;">R$ 895.274</td><td style="text-align:right;padding:5px 8px;"><span style="color:var(--le-text-secondary);font-weight:700">não comparável*</span></td><td style="text-align:right;padding:5px 8px;">R$ 1.294.083</td><td style="text-align:right;padding:5px 8px;"><span style="color:var(--le-text-secondary);font-weight:700">não comparável*</span></td></tr>
+        <tr style=""><td style="padding:5px 8px;">Investimento total</td><td style="text-align:right;padding:5px 8px;">R$ 61.700</td><td style="text-align:right;padding:5px 8px;">R$ 60.446</td><td style="text-align:right;padding:5px 8px;"><span style="color:var(--le-danger);font-weight:700">&#9650; 2,1%</span></td><td style="text-align:right;padding:5px 8px;">R$ 62.266</td><td style="text-align:right;padding:5px 8px;"><span style="color:var(--le-success);font-weight:700">&#9660; 0,9%</span></td></tr>
+        <tr style=""><td style="padding:5px 8px;">Compras no Meta</td><td style="text-align:right;padding:5px 8px;">918</td><td style="text-align:right;padding:5px 8px;">449</td><td style="text-align:right;padding:5px 8px;"><span style="color:var(--le-text-secondary);font-weight:700">não comparável*</span></td><td style="text-align:right;padding:5px 8px;">1.518</td><td style="text-align:right;padding:5px 8px;"><span style="color:var(--le-text-secondary);font-weight:700">não comparável*</span></td></tr>
+        <tr style=""><td style="padding:5px 8px;">ROAS Meta</td><td style="text-align:right;padding:5px 8px;">23,07x</td><td style="text-align:right;padding:5px 8px;">14,39x</td><td style="text-align:right;padding:5px 8px;"><span style="color:var(--le-text-secondary);font-weight:700">não comparável*</span></td><td style="text-align:right;padding:5px 8px;">21,72x</td><td style="text-align:right;padding:5px 8px;"><span style="color:var(--le-text-secondary);font-weight:700">não comparável*</span></td></tr>
+        <tr style=""><td style="padding:5px 8px;">ROAS Google</td><td style="text-align:right;padding:5px 8px;">19,33x</td><td style="text-align:right;padding:5px 8px;">16,84x</td><td style="text-align:right;padding:5px 8px;"><span style="color:var(--le-success);font-weight:700">&#9650; 14,8%</span></td><td style="text-align:right;padding:5px 8px;">17,12x</td><td style="text-align:right;padding:5px 8px;"><span style="color:var(--le-success);font-weight:700">&#9650; 12,9%</span></td></tr>
+        <tr style="border-top:2px solid var(--le-blue);"><td style="padding:5px 8px;"><b>ROAS atribuído consolidado</b></td><td style="text-align:right;padding:5px 8px;"><b>19,92x</b></td><td style="text-align:right;padding:5px 8px;">14,81x</td><td style="text-align:right;padding:5px 8px;"><span style="color:var(--le-text-secondary);font-weight:700">não comparável*</span></td><td style="text-align:right;padding:5px 8px;">20,78x</td><td style="text-align:right;padding:5px 8px;"><span style="color:var(--le-text-secondary);font-weight:700">não comparável*</span></td></tr>
+        <tr style=""><td style="padding:5px 8px;"><b>ROAS real (caixa da loja ÷ investimento)</b></td><td style="text-align:right;padding:5px 8px;"><b>20,50x</b></td><td style="text-align:right;padding:5px 8px;">12,82x</td><td style="text-align:right;padding:5px 8px;"><span style="color:var(--le-success);font-weight:700">&#9650; 59,9%</span></td><td style="text-align:right;padding:5px 8px;">14,17x</td><td style="text-align:right;padding:5px 8px;"><span style="color:var(--le-success);font-weight:700">&#9650; 44,6%</span></td></tr>
+      </tbody>
+    </table>
+    <div style="font-size:9.5px;color:var(--le-text-secondary);margin-top:8px;line-height:1.45;">* Número informado pelo Meta: a partir de 12/11/2026 ele passou a contar conversões também no aparelho do cliente, por isso não se compara com meses anteriores. Receita e pedidos do site de novembro/26 e novembro/25 vêm do Google Analytics 4 (a loja de 13 a 30/11 não foi lida — ver Pontos de Atenção); outubro/26 é a loja (Nuvemshop), como foi entregue. Investimento de novembro/25 sem imposto.</div>
+  </div>
+  <div class="slide-footer">
+    <img src="Manual da Marca/logo-le-medical.png" class="footer-logo" alt="">
+    <span>3 / 14 · GGD — Gio Growth Digital · Novembro 2026</span>
+  </div>
+</div>
+
+<!-- SLIDE 4 — FUNIL -->
+<div class="slide" id="s4">
+  <div class="slide-header"><h2>Funil de Conversão — Meta Ads</h2><p>Do clique no anúncio à compra · novembro/2026 · comparado com outubro</p></div>
+  <div class="slide-body">
+    <div style="display:grid;grid-template-columns:1.3fr 1fr;gap:28px;align-items:start;">
+      <div>
+        <div class="funnel-step" style="width:100%;"><b>46.233</b> cliques no anúncio</div>
+        <div style="font-size:11px;color:var(--le-muted);margin:4px 0 4px 6px;">▼ 68,7% carregam a página <span style="color:var(--le-muted)">(outubro: 57,3%)</span></div>
+        <div class="funnel-step" style="width:78%;"><b>31.753</b> chegaram ao site</div>
+        <div style="font-size:11px;color:var(--le-muted);margin:4px 0 4px 6px;">▼ 20,9% colocam no carrinho <span style="color:var(--le-muted)">(outubro: 17,0%)</span></div>
+        <div class="funnel-step" style="width:56%;"><b>6.640</b> adicionaram ao carrinho</div>
+        <div style="font-size:11px;color:var(--le-muted);margin:4px 0 4px 6px;">▼ 26,0% iniciam o checkout <span style="color:var(--le-muted)">(outubro: 20,8%)</span></div>
+        <div class="funnel-step" style="width:38%;"><b>1.725</b> iniciaram o checkout</div>
+        <div style="font-size:11px;color:var(--le-muted);margin:4px 0 4px 6px;">▼ 53,2% compram <span style="color:var(--le-muted)">(outubro: 54,0%)</span></div>
+        <div class="funnel-step" style="width:22%;background:var(--le-success);"><b>918</b> compraram ✓</div>
+      </div>
+      <div>
+        <div class="kpi-grid" style="grid-template-columns:1fr 1fr;">
+          <div class="kpi-card"><div class="k-label">Alcance</div><div class="k-value">401.109</div></div>
+          <div class="kpi-card"><div class="k-label">CPM</div><div class="k-value">R$ 15,72</div></div>
+          <div class="kpi-card"><div class="k-label">CPC</div><div class="k-value">R$ 0,73</div></div>
+          <div class="kpi-card green"><div class="k-label">Custo por compra</div><div class="k-value">R$ 36,96</div></div>
+        </div>
+        <div class="info-box" style="margin-top:14px;">
+          <b>A chegada na página voltou.</b> 68,7% de quem clica no anúncio carregou o site, contra 57,3% em outubro —
+          a melhor taxa dos três meses. Ainda assim, <b>14.480 cliques pagos não chegaram a abrir a página</b>.
+          Com a Black, o clique ficou mais caro (R$ 0,73 contra R$ 0,63) e o CPM subiu de R$ 9,68 para R$ 15,72.
+        </div>
+        <div class="info-box" style="margin-top:10px;background:#fff8e6;border-left-color:var(--le-warning);">
+          <b>O carrinho se recuperou na Black.</b> Página → carrinho subiu de 17,0% para <b>20,9%</b> e carrinho → checkout de 20,8% para 26,0%.
+          A última etapa (checkout → compra, 53,2%) usa a compra informada pelo Meta, que mudou de régua em 12/11 — não dá para comparar com outubro.
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer">
+    <img src="Manual da Marca/logo-le-medical.png" class="footer-logo" alt="">
+    <span>4 / 14 · GGD — Gio Growth Digital · Novembro 2026</span>
+  </div>
+</div>
+
+<!-- SLIDE 5 — META POR CAMPANHA -->
+<div class="slide" id="s5">
+  <div class="slide-header"><h2>Meta Ads — Performance por Campanha</h2><p>Principais campanhas · mídia total R$ 33.933 (débito R$ 38.626 com impostos) · novembro/2026</p></div>
+  <div class="slide-body">
+    <table style="width:100%;border-collapse:collapse;font-size:12px;">
+      <thead><tr style="border-bottom:2px solid var(--le-blue);">
+        <th style="text-align:left;padding:8px;">Campanha</th><th style="text-align:right;padding:8px;">Investido</th>
+        <th style="text-align:right;padding:8px;">Compras</th><th style="text-align:right;padding:8px;">Receita</th>
+        <th style="text-align:right;padding:8px;">CPA</th><th style="text-align:right;padding:8px;">ROAS</th>
+      </tr></thead>
+      <tbody><tr class="nao-total"><td style="padding:7px 8px;font-size:12px;">GGD_VENDAS_BLACK_MATERIAL_NOVO_1126_ABO</td><td style="text-align:right;padding:7px 8px;">R$ 10.917</td><td style="text-align:right;padding:7px 8px;">286</td><td style="text-align:right;padding:7px 8px;">R$ 226.427</td><td style="text-align:right;padding:7px 8px;">R$ 38,17</td><td style="text-align:right;padding:7px 8px;font-weight:700;color:var(--le-success);">20,7x</td></tr><tr class="nao-total"><td style="padding:7px 8px;font-size:12px;">GGD_VENDAS_TESTE_BLACK_1126_ABO</td><td style="text-align:right;padding:7px 8px;">R$ 7.536</td><td style="text-align:right;padding:7px 8px;">223</td><td style="text-align:right;padding:7px 8px;">R$ 192.302</td><td style="text-align:right;padding:7px 8px;">R$ 33,79</td><td style="text-align:right;padding:7px 8px;font-weight:700;color:var(--le-success);">25,5x</td></tr><tr class="nao-total"><td style="padding:7px 8px;font-size:12px;">GGD_VENDAS_ESQUENTA_BLACK_1026_ABO</td><td style="text-align:right;padding:7px 8px;">R$ 5.576</td><td style="text-align:right;padding:7px 8px;">156</td><td style="text-align:right;padding:7px 8px;">R$ 131.209</td><td style="text-align:right;padding:7px 8px;">R$ 35,74</td><td style="text-align:right;padding:7px 8px;font-weight:700;color:var(--le-success);">23,5x</td></tr><tr class="nao-total"><td style="padding:7px 8px;font-size:12px;">[GGD][VENDAS][CATALOGO][2026]</td><td style="text-align:right;padding:7px 8px;">R$ 4.989</td><td style="text-align:right;padding:7px 8px;">156</td><td style="text-align:right;padding:7px 8px;">R$ 138.654</td><td style="text-align:right;padding:7px 8px;">R$ 31,98</td><td style="text-align:right;padding:7px 8px;font-weight:700;color:var(--le-success);">27,8x</td></tr><tr class="nao-total"><td style="padding:7px 8px;font-size:12px;">GGD_VENDAS_BLACK_MATERIAL_2611_ABO</td><td style="text-align:right;padding:7px 8px;">R$ 1.581</td><td style="text-align:right;padding:7px 8px;">33</td><td style="text-align:right;padding:7px 8px;">R$ 36.486</td><td style="text-align:right;padding:7px 8px;">R$ 47,90</td><td style="text-align:right;padding:7px 8px;font-weight:700;color:var(--le-success);">23,1x</td></tr><tr class="nao-total"><td style="padding:7px 8px;font-size:12px;">[GGD][VENDAS][ADV][CATALOGO]_01</td><td style="text-align:right;padding:7px 8px;">R$ 1.334</td><td style="text-align:right;padding:7px 8px;">39</td><td style="text-align:right;padding:7px 8px;">R$ 32.780</td><td style="text-align:right;padding:7px 8px;">R$ 34,21</td><td style="text-align:right;padding:7px 8px;font-weight:700;color:var(--le-success);">24,6x</td></tr><tr class="nao-total"><td style="padding:7px 8px;font-size:12px;">[GGD][VENDAS][ESTÁTICOS][SITE]_RMKT</td><td style="text-align:right;padding:7px 8px;">R$ 955</td><td style="text-align:right;padding:7px 8px;">24</td><td style="text-align:right;padding:7px 8px;">R$ 23.999</td><td style="text-align:right;padding:7px 8px;">R$ 39,79</td><td style="text-align:right;padding:7px 8px;font-weight:700;color:var(--le-success);">25,1x</td></tr>
+        <tr style="border-top:2px solid var(--le-blue);font-weight:700;"><td style="padding:8px;">TOTAL META</td><td style="text-align:right;padding:8px;">R$ 33.933</td><td style="text-align:right;padding:8px;">918</td><td style="text-align:right;padding:8px;">R$ 782.680</td><td style="text-align:right;padding:8px;">R$ 36,96</td><td style="text-align:right;padding:8px;">23,07x</td></tr>
+      </tbody>
+    </table>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px;">
+      <div class="info-box"><b>A Black levou 75% da mídia.</b> As quatro campanhas de Black (material novo, teste, esquenta e material de 26/11)
+      somaram R$ 25.610 e R$ 586.424 de receita informada, a 22,9x. O catálogo seguiu como a campanha mais eficiente do mês
+      (27,8x, R$ 31,98 por compra), com a verba concentrada nas peças de Black.</div>
+      <div class="info-box"><b>A verba de exploração foi 3,1% da mídia.</b> Seguidores, visualização e a live de 10/11
+      somaram R$ 1.045. O remarketing de estáticos rodou pouco (R$ 955), porque a Black assumiu o público quente.
+      Lembrando: o ROAS do Meta de novembro está na nova régua (contagem no aparelho desde 12/11) e não se compara com outubro.</div>
+    </div>
+  </div>
+  <div class="slide-footer">
+    <img src="Manual da Marca/logo-le-medical.png" class="footer-logo" alt="">
+    <span>5 / 14 · GGD — Gio Growth Digital · Novembro 2026</span>
+  </div>
+</div>
+
+<!-- SLIDE 6 — CRIATIVOS -->
+<div class="slide" id="s6">
+  <div class="slide-header"><h2>Meta Ads — Os 10 anúncios que mais venderam</h2><p>Ordenados por investimento · novembro/2026</p></div>
+  <div class="slide-body">
+    <table style="width:100%;border-collapse:collapse;font-size:12px;">
+      <thead><tr style="border-bottom:2px solid var(--le-blue);">
+        <th style="text-align:left;padding:8px;">Anúncio</th><th style="text-align:right;padding:8px;">Investido</th>
+        <th style="text-align:right;padding:8px;">Compras</th><th style="text-align:right;padding:8px;">Receita</th><th style="text-align:right;padding:8px;">ROAS</th>
+      </tr></thead>
+      <tbody><tr class="nao-total"><td style="padding:2px 8px;font-size:12px;"><div style="display:flex;align-items:center;gap:8px"><img src="img/feed_esquenta_black.jpg" alt="" style="width:34px;height:34px;object-fit:cover;border-radius:5px;flex:0 0 auto;border:1px solid var(--le-border,#dde5ee)"><span><a href="https://fb.me/2adA8oMgL1ml2bh" target="_blank" rel="noopener" style="color:var(--le-blue);text-decoration:none;border-bottom:1px solid rgba(74,144,217,.45)"><b>FEED ESQUENTA BLACK</b> &#8599;</a></span></div></td><td style="text-align:right;padding:2px 8px;">R$ 4.186</td><td style="text-align:right;padding:2px 8px;">121</td><td style="text-align:right;padding:2px 8px;">R$ 104.504</td><td style="text-align:right;padding:2px 8px;font-weight:700;color:var(--le-success);">25,0x</td></tr><tr class="nao-total"><td style="padding:2px 8px;font-size:12px;"><div style="display:flex;align-items:center;gap:8px"><span style="width:34px;height:34px;border-radius:5px;flex:0 0 auto;background:var(--le-blue-ice);display:flex;align-items:center;justify-content:center;font-size:7px;line-height:1.1;text-align:center;color:var(--le-muted)">vitrine<br>do site</span><span><a href="https://fb.me/qBnbry8Oa1SrpEH" target="_blank" rel="noopener" style="color:var(--le-blue);text-decoration:none;border-bottom:1px solid rgba(74,144,217,.45)"><b>AD00_CONJUNTO_ACADEMICO</b> &#8599;</a></span></div></td><td style="text-align:right;padding:2px 8px;">R$ 4.041</td><td style="text-align:right;padding:2px 8px;">120</td><td style="text-align:right;padding:2px 8px;">R$ 104.559</td><td style="text-align:right;padding:2px 8px;font-weight:700;color:var(--le-success);">25,9x</td></tr><tr class="nao-total"><td style="padding:2px 8px;font-size:12px;"><div style="display:flex;align-items:center;gap:8px"><img src="img/ad01_kit_academico.jpg" alt="" style="width:34px;height:34px;object-fit:cover;border-radius:5px;flex:0 0 auto;border:1px solid var(--le-border,#dde5ee)"><span><a href="https://fb.me/2cF09OLSNSUha58" target="_blank" rel="noopener" style="color:var(--le-blue);text-decoration:none;border-bottom:1px solid rgba(74,144,217,.45)"><b>AD01_KIT_ACADEMICO</b> &#8599;</a></span></div></td><td style="text-align:right;padding:2px 8px;">R$ 2.391</td><td style="text-align:right;padding:2px 8px;">69</td><td style="text-align:right;padding:2px 8px;">R$ 65.841</td><td style="text-align:right;padding:2px 8px;font-weight:700;color:var(--le-success);">27,5x</td></tr><tr class="nao-total"><td style="padding:2px 8px;font-size:12px;"><div style="display:flex;align-items:center;gap:8px"><img src="img/nov26_bf_a05_video_milhares_1.jpg" alt="" style="width:34px;height:34px;object-fit:cover;border-radius:5px;flex:0 0 auto;border:1px solid var(--le-border,#dde5ee)"><span><a href="https://fb.me/2kqliNI7FBpdjFw" target="_blank" rel="noopener" style="color:var(--le-blue);text-decoration:none;border-bottom:1px solid rgba(74,144,217,.45)"><b>[NOV26]_BF_A05_VIDEO_MILHARES_1</b> &#8599;</a></span></div></td><td style="text-align:right;padding:2px 8px;">R$ 2.164</td><td style="text-align:right;padding:2px 8px;">67</td><td style="text-align:right;padding:2px 8px;">R$ 49.108</td><td style="text-align:right;padding:2px 8px;font-weight:700;color:var(--le-success);">22,7x</td></tr><tr class="nao-total"><td style="padding:2px 8px;font-size:12px;"><div style="display:flex;align-items:center;gap:8px"><img src="img/ad08_kit_50off.jpg" alt="" style="width:34px;height:34px;object-fit:cover;border-radius:5px;flex:0 0 auto;border:1px solid var(--le-border,#dde5ee)"><span><a href="https://fb.me/1XN8VlJITGg1Lsr" target="_blank" rel="noopener" style="color:var(--le-blue);text-decoration:none;border-bottom:1px solid rgba(74,144,217,.45)"><b>AD08_KIT_50OFF</b> &#8599;</a></span></div></td><td style="text-align:right;padding:2px 8px;">R$ 2.068</td><td style="text-align:right;padding:2px 8px;">58</td><td style="text-align:right;padding:2px 8px;">R$ 49.769</td><td style="text-align:right;padding:2px 8px;font-weight:700;color:var(--le-success);">24,1x</td></tr><tr class="nao-total"><td style="padding:2px 8px;font-size:12px;"><div style="display:flex;align-items:center;gap:8px"><img src="img/nov26_bf_a02_black_friday.jpg" alt="" style="width:34px;height:34px;object-fit:cover;border-radius:5px;flex:0 0 auto;border:1px solid var(--le-border,#dde5ee)"><span><a href="https://fb.me/2eJpyvUma9iUYGv" target="_blank" rel="noopener" style="color:var(--le-blue);text-decoration:none;border-bottom:1px solid rgba(74,144,217,.45)"><b>[NOV26]_BF_A02_BLACK_FRIDAY</b> &#8599;</a></span></div></td><td style="text-align:right;padding:2px 8px;">R$ 1.599</td><td style="text-align:right;padding:2px 8px;">47</td><td style="text-align:right;padding:2px 8px;">R$ 36.363</td><td style="text-align:right;padding:2px 8px;font-weight:700;color:var(--le-success);">22,7x</td></tr><tr class="nao-total"><td style="padding:2px 8px;font-size:12px;"><div style="display:flex;align-items:center;gap:8px"><img src="img/nov26_bf_b06_video_rosa_perola.jpg" alt="" style="width:34px;height:34px;object-fit:cover;border-radius:5px;flex:0 0 auto;border:1px solid var(--le-border,#dde5ee)"><span><a href="https://fb.me/2mnoK59VszB0pEr" target="_blank" rel="noopener" style="color:var(--le-blue);text-decoration:none;border-bottom:1px solid rgba(74,144,217,.45)"><b>[NOV26]_BF_B06_VIDEO_ROSA_PEROLA</b> &#8599;</a></span></div></td><td style="text-align:right;padding:2px 8px;">R$ 1.458</td><td style="text-align:right;padding:2px 8px;">36</td><td style="text-align:right;padding:2px 8px;">R$ 32.215</td><td style="text-align:right;padding:2px 8px;font-weight:700;color:var(--le-success);">22,1x</td></tr><tr class="nao-total"><td style="padding:2px 8px;font-size:12px;"><div style="display:flex;align-items:center;gap:8px"><img src="img/nov26_bf_a06_video_milhares_2.jpg" alt="" style="width:34px;height:34px;object-fit:cover;border-radius:5px;flex:0 0 auto;border:1px solid var(--le-border,#dde5ee)"><span><a href="https://fb.me/2HSWmonO1BheRFd" target="_blank" rel="noopener" style="color:var(--le-blue);text-decoration:none;border-bottom:1px solid rgba(74,144,217,.45)"><b>[NOV26]_BF_A06_VIDEO_MILHARES_2</b> &#8599;</a></span></div></td><td style="text-align:right;padding:2px 8px;">R$ 1.324</td><td style="text-align:right;padding:2px 8px;">32</td><td style="text-align:right;padding:2px 8px;">R$ 23.681</td><td style="text-align:right;padding:2px 8px;font-weight:700;color:var(--le-success);">17,9x</td></tr><tr class="nao-total"><td style="padding:2px 8px;font-size:12px;"><div style="display:flex;align-items:center;gap:8px"><img src="img/ad09_video_black_mix.jpg" alt="" style="width:34px;height:34px;object-fit:cover;border-radius:5px;flex:0 0 auto;border:1px solid var(--le-border,#dde5ee)"><span><a href="https://fb.me/1WOaHjfzrQ4ezXS" target="_blank" rel="noopener" style="color:var(--le-blue);text-decoration:none;border-bottom:1px solid rgba(74,144,217,.45)"><b>AD09_VIDEO_BLACK_MIX</b> &#8599;</a></span></div></td><td style="text-align:right;padding:2px 8px;">R$ 1.258</td><td style="text-align:right;padding:2px 8px;">39</td><td style="text-align:right;padding:2px 8px;">R$ 33.749</td><td style="text-align:right;padding:2px 8px;font-weight:700;color:var(--le-success);">26,8x</td></tr><tr class="nao-total"><td style="padding:2px 8px;font-size:12px;"><div style="display:flex;align-items:center;gap:8px"><img src="img/nov26_bf_b01_kit_black_edition.jpg" alt="" style="width:34px;height:34px;object-fit:cover;border-radius:5px;flex:0 0 auto;border:1px solid var(--le-border,#dde5ee)"><span><a href="https://fb.me/1TbEg9D36yCTdMG" target="_blank" rel="noopener" style="color:var(--le-blue);text-decoration:none;border-bottom:1px solid rgba(74,144,217,.45)"><b>[NOV26]_BF_B01_KIT_BLACK_EDITION</b> &#8599;</a></span></div></td><td style="text-align:right;padding:2px 8px;">R$ 1.196</td><td style="text-align:right;padding:2px 8px;">33</td><td style="text-align:right;padding:2px 8px;">R$ 27.650</td><td style="text-align:right;padding:2px 8px;font-weight:700;color:var(--le-success);">23,1x</td></tr>
+    </table>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px;">
+      <div class="info-box"><b>A peça da Esquenta virou a principal do mês.</b> FEED ESQUENTA BLACK, AD00_CONJUNTO_ACADEMICO e AD01_KIT_ACADEMICO
+      somam R$ 10.619 de investimento e R$ 274.903 de receita — 35% de tudo que o Meta trouxe, a 25,9x.
+      Saíram do topo as peças antigas: a arte de volta às aulas, 2ª de outubro, quase não rodou em novembro.</div>
+      <div class="info-box"><b>O material novo da Black entrou com escala.</b> Cinco peças [NOV26]_BF estão entre as dez:
+      R$ 7.740 investidos e R$ 169.017 de receita, a 21,8x — o vídeo MILHARES_1 e a peça BF_A02_BLACK_FRIDAY foram os que mais venderam.
+      O kit com 50% (AD08) e o vídeo mix (AD09) passaram de 24x.</div>
+    </div>
+  </div>
+  <div class="slide-footer">
+    <img src="Manual da Marca/logo-le-medical.png" class="footer-logo" alt="">
+    <span>6 / 14 · GGD — Gio Growth Digital · Novembro 2026</span>
+  </div>
+</div>
+
+<!-- SLIDE 7 — GOOGLE -->
+<div class="slide" id="s7">
+  <div class="slide-header"><h2>Google Ads — Performance por Campanha</h2><p>Conta 966-316-8147 · R$ 23.074 investidos · novembro/2026</p></div>
+  <div class="slide-body">
+    <table style="width:100%;border-collapse:collapse;font-size:12.5px;">
+      <thead><tr style="border-bottom:2px solid var(--le-blue);">
+        <th style="text-align:left;padding:8px;">Campanha</th><th style="text-align:left;padding:8px;">Tipo</th>
+        <th style="text-align:right;padding:8px;">Investido</th><th style="text-align:right;padding:8px;">Conversões</th>
+        <th style="text-align:right;padding:8px;">Receita</th><th style="text-align:right;padding:8px;">CPA</th><th style="text-align:right;padding:8px;">ROAS</th>
+      </tr></thead>
+      <tbody><tr><td style="padding:8px;font-size:12px;">[GGD][VENDAS][PMAX][2025]_EH</td><td style="padding:8px;">PMax</td><td style="text-align:right;padding:8px;">R$ 7.758</td><td style="text-align:right;padding:8px;">125</td><td style="text-align:right;padding:8px;">R$ 97.083</td><td style="text-align:right;padding:8px;">R$ 61,94</td><td style="text-align:right;padding:8px;font-weight:700;color:var(--le-warning);">12,5x</td></tr><tr><td style="padding:8px;font-size:12px;">[GGD][VENDAS][SEARCH][LITTMANN]02</td><td style="padding:8px;">Busca</td><td style="text-align:right;padding:8px;">R$ 6.058</td><td style="text-align:right;padding:8px;">73</td><td style="text-align:right;padding:8px;">R$ 62.582</td><td style="text-align:right;padding:8px;">R$ 82,67</td><td style="text-align:right;padding:8px;font-weight:700;color:var(--le-warning);">10,3x</td></tr><tr><td style="padding:8px;font-size:12px;">[GGD][VENDAS][SEARCH][BLACK_NOV_26]</td><td style="padding:8px;">Busca</td><td style="text-align:right;padding:8px;">R$ 4.227</td><td style="text-align:right;padding:8px;">55</td><td style="text-align:right;padding:8px;">R$ 51.938</td><td style="text-align:right;padding:8px;">R$ 76,92</td><td style="text-align:right;padding:8px;font-weight:700;color:var(--le-warning);">12,3x</td></tr><tr><td style="padding:8px;font-size:12px;">[GGD][VENDAS][SHOPPING][CURVA-A]</td><td style="padding:8px;">Shopping</td><td style="text-align:right;padding:8px;">R$ 3.749</td><td style="text-align:right;padding:8px;">35</td><td style="text-align:right;padding:8px;">R$ 28.133</td><td style="text-align:right;padding:8px;">R$ 107,23</td><td style="text-align:right;padding:8px;font-weight:700;color:var(--le-danger);">7,5x</td></tr><tr><td style="padding:8px;font-size:12px;">[GGD][VENDAS][SEARCH][INSTITUCIONAL][2025]</td><td style="padding:8px;">Busca</td><td style="text-align:right;padding:8px;">R$ 1.282</td><td style="text-align:right;padding:8px;">257</td><td style="text-align:right;padding:8px;">R$ 206.390</td><td style="text-align:right;padding:8px;">R$ 5,00</td><td style="text-align:right;padding:8px;font-weight:700;color:var(--le-success);">161,0x</td></tr>
+        <tr style="border-top:2px solid var(--le-blue);font-weight:700;"><td style="padding:8px;">TOTAL GOOGLE</td><td></td><td style="text-align:right;padding:8px;">R$ 23.074</td><td style="text-align:right;padding:8px;">545</td><td style="text-align:right;padding:8px;">R$ 446.126</td><td style="text-align:right;padding:8px;">R$ 42,33</td><td style="text-align:right;padding:8px;">19,33x</td></tr>
+      </tbody>
+    </table>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px;">
+      <div class="info-box"><b>INSTITUCIONAL segue sendo a campanha mais rentável da conta:</b> R$ 1.282 devolveram R$ 206.390 —
+      <b>161,0x</b>, com 5,6% da verba do Google, sem perder nenhuma impressão por orçamento (parcela de 99,9%).
+      Quem busca a loja pelo nome na Black encontrou a LE em primeiro.</div>
+      <div class="info-box" style="background:#fff8e6;border-left-color:var(--le-warning);"><b>O Shopping caiu e saiu do ar em 22/11.</b>
+      Recebeu só 16% do Google (R$ 3.749) e rendeu 7,5x, contra 14,2x em outubro: na Black o preço do Mercado Livre e o leilão mais caro
+      tiraram a vantagem. A verba foi para PMax (12,5x), Littmann (10,3x) e a busca de Black, criada em 19/11 (12,3x).</div>
+    </div>
+    <div class="info-box" style="margin-top:10px;">
+      <b>Contra outubro:</b> −26,2% de verba e −15,2% de receita da plataforma, com o ROAS subindo de 16,84x para <b>19,33x</b> —
+      puxado pela marca. O clique ficou mais caro (R$ 1,80 contra R$ 1,61) e a perda por orçamento seguiu alta: PMax 85,1%, Shopping 85,2%,
+      busca de Black 72,5%, Littmann 49,2%.
+    </div>
+  </div>
+  <div class="slide-footer">
+    <img src="Manual da Marca/logo-le-medical.png" class="footer-logo" alt="">
+    <span>7 / 14 · GGD — Gio Growth Digital · Novembro 2026</span>
+  </div>
+</div>
+
+<!-- SLIDE — LEILÃO DO GOOGLE POR CAMPANHA -->
+<div class="slide" id="s7-leilao">
+  <div class="slide-header"><h2>Leilão do Google — contra quem disputamos</h2><p>Informações do leilão por campanha · novembro/2026 · o relatório de concorrentes não foi lido neste mês</p></div>
+  <div class="slide-body">
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:12px;">
+      <div class="kpi-card" style="padding:11px 16px;"><div class="label" style="font-size:10px;">BUSCA PELA MARCA “LE MEDICAL”</div><div class="value" style="color:var(--le-text-secondary);">—</div><div class="r-sub">não lido em novembro</div></div>
+      <div class="kpi-card" style="padding:11px 16px;"><div class="label" style="font-size:10px;">LITTMANN — QUEM MAIS APARECE</div><div class="value" style="color:var(--le-text-secondary);">—</div><div class="r-sub">não lido em novembro</div></div>
+      <div class="kpi-card" style="padding:11px 16px;"><div class="label" style="font-size:10px;">SHOPPING — MERCADO LIVRE</div><div class="value" style="color:var(--le-text-secondary);">—</div><div class="r-sub">não lido em novembro</div></div>
+      <div class="kpi-card" style="padding:11px 16px;"><div class="label" style="font-size:10px;">BUSCAS GENÉRICAS — ML ACIMA</div><div class="value" style="color:var(--le-text-secondary);">—</div><div class="r-sub">sem campanha genérica no ar em novembro</div></div>
+    </div>
+    <table style="width:100%;border-collapse:collapse;font-size:11.5px;">
+      <thead><tr style="border-bottom:2px solid var(--le-blue);"><th style="text-align:left;padding:6px 8px;">Campanha</th><th style="text-align:left;padding:6px 8px;">Tipo</th><th style="text-align:right;padding:6px 8px;">Investido</th><th style="text-align:right;padding:6px 8px;">Parcela da LE</th><th style="text-align:left;padding:6px 8px;">1º concorrente</th><th style="text-align:left;padding:6px 8px;">2º</th><th style="text-align:left;padding:6px 8px;">3º</th><th style="text-align:right;padding:6px 8px;">LE à frente do 1º</th></tr></thead>
+      <tbody><tr class="nao-total"><td style="text-align:left;padding:6px 8px;font-size:11px;">[SHOPPING][CURVA-A]</td><td style="text-align:left;padding:6px 8px;">Shopping</td><td style="text-align:right;padding:6px 8px;">R$ 3.749</td><td style="text-align:right;padding:6px 8px;"><span style="color:var(--le-text-secondary)">não lido</span></td><td style="text-align:left;padding:6px 8px;"><span style="color:var(--le-text-secondary)">não lido</span></td><td style="text-align:left;padding:6px 8px;"><span style="color:var(--le-text-secondary)">não lido</span></td><td style="text-align:left;padding:6px 8px;"><span style="color:var(--le-text-secondary)">não lido</span></td><td style="text-align:right;padding:6px 8px;"><span style="color:var(--le-text-secondary)">não lido</span></td></tr><tr class="nao-total"><td style="text-align:left;padding:6px 8px;font-size:11px;">[SEARCH][LITTMANN]02</td><td style="text-align:left;padding:6px 8px;">Pesquisa</td><td style="text-align:right;padding:6px 8px;">R$ 6.058</td><td style="text-align:right;padding:6px 8px;"><span style="color:var(--le-text-secondary)">não lido</span></td><td style="text-align:left;padding:6px 8px;"><span style="color:var(--le-text-secondary)">não lido</span></td><td style="text-align:left;padding:6px 8px;"><span style="color:var(--le-text-secondary)">não lido</span></td><td style="text-align:left;padding:6px 8px;"><span style="color:var(--le-text-secondary)">não lido</span></td><td style="text-align:right;padding:6px 8px;"><span style="color:var(--le-text-secondary)">não lido</span></td></tr><tr class="nao-total"><td style="text-align:left;padding:6px 8px;font-size:11px;">[SEARCH][BLACK_NOV_26]</td><td style="text-align:left;padding:6px 8px;">Pesquisa</td><td style="text-align:right;padding:6px 8px;">R$ 4.227</td><td style="text-align:right;padding:6px 8px;"><span style="color:var(--le-text-secondary)">não lido</span></td><td style="text-align:left;padding:6px 8px;"><span style="color:var(--le-text-secondary)">não lido</span></td><td style="text-align:left;padding:6px 8px;"><span style="color:var(--le-text-secondary)">não lido</span></td><td style="text-align:left;padding:6px 8px;"><span style="color:var(--le-text-secondary)">não lido</span></td><td style="text-align:right;padding:6px 8px;"><span style="color:var(--le-text-secondary)">não lido</span></td></tr><tr class="nao-total"><td style="text-align:left;padding:6px 8px;font-size:11px;">[SEARCH][INSTITUCIONAL] · busca “le medical”</td><td style="text-align:left;padding:6px 8px;">Pesquisa</td><td style="text-align:right;padding:6px 8px;">R$ 623</td><td style="text-align:right;padding:6px 8px;"><span style="color:var(--le-text-secondary)">não lido</span></td><td style="text-align:left;padding:6px 8px;"><span style="color:var(--le-text-secondary)">não lido</span></td><td style="text-align:left;padding:6px 8px;"><span style="color:var(--le-text-secondary)">não lido</span></td><td style="text-align:left;padding:6px 8px;"><span style="color:var(--le-text-secondary)">não lido</span></td><td style="text-align:right;padding:6px 8px;"><span style="color:var(--le-text-secondary)">não lido</span></td></tr><tr class="nao-total"><td style="text-align:left;padding:6px 8px;font-size:11px;">[PMAX][2025]_EH</td><td style="text-align:left;padding:6px 8px;">PMax</td><td style="text-align:right;padding:6px 8px;">R$ 7.758</td><td style="text-align:right;padding:6px 8px;"><span style="color:var(--le-text-secondary)">não lido</span></td><td style="text-align:left;padding:6px 8px;"><span style="color:var(--le-text-secondary)">não lido</span></td><td style="text-align:left;padding:6px 8px;"><span style="color:var(--le-text-secondary)">não lido</span></td><td style="text-align:left;padding:6px 8px;"><span style="color:var(--le-text-secondary)">não lido</span></td><td style="text-align:right;padding:6px 8px;"><span style="color:var(--le-text-secondary)">não lido</span></td></tr></tbody>
+    </table>
+    <div style="margin-top:12px;font-size:11px;font-weight:700;color:var(--le-ink);">Shopping semana a semana — parcela de impressões da LE × Mercado Livre</div>
+    <div style="display:flex;gap:8px;margin-top:6px;"><div style="flex:1;background:var(--le-warm-gray);border-radius:10px;padding:7px 10px;"><div style="font-size:10px;color:var(--le-text-secondary);">semana de 26/10</div><div style="font-size:13px;"><b style="color:var(--le-blue)">LE —</b> · ML —</div></div><div style="flex:1;background:var(--le-warm-gray);border-radius:10px;padding:7px 10px;"><div style="font-size:10px;color:var(--le-text-secondary);">semana de 02/11</div><div style="font-size:13px;"><b style="color:var(--le-blue)">LE —</b> · ML —</div></div><div style="flex:1;background:var(--le-warm-gray);border-radius:10px;padding:7px 10px;"><div style="font-size:10px;color:var(--le-text-secondary);">semana de 09/11</div><div style="font-size:13px;"><b style="color:var(--le-blue)">LE —</b> · ML —</div></div><div style="flex:1;background:var(--le-warm-gray);border-radius:10px;padding:7px 10px;"><div style="font-size:10px;color:var(--le-text-secondary);">semana de 16/11</div><div style="font-size:13px;"><b style="color:var(--le-blue)">LE —</b> · ML —</div></div><div style="flex:1;background:var(--le-warm-gray);border-radius:10px;padding:7px 10px;"><div style="font-size:10px;color:var(--le-text-secondary);">semana de 23/11</div><div style="font-size:13px;"><b style="color:var(--le-blue)">LE —</b> · ML —</div></div></div>
+    <div style="font-size:9px;color:var(--le-text-secondary);margin-top:8px;line-height:1.42;">Não houve leitura das Informações do leilão de novembro: esse relatório só abre no painel do Google Ads, e a leitura automática (Windsor) traz o nome dos concorrentes sem as porcentagens — no Shopping, a parcela que ela devolve fica travada em “menos de 10%” e não bate com o painel. Investido = Google Ads, 1 a 30/11/2026; a linha da Institucional mostra só a palavra [le medical]. As campanhas genéricas (Equipamentos e Estetoscópio) ficaram pausadas o mês todo. No Shopping, 85,2% das impressões de novembro foram perdidas por orçamento.</div>
+  </div>
+  <div class="slide-footer">
+    <img src="Manual da Marca/logo-le-medical.png" class="footer-logo" alt="">
+    <span>8 / 14 · GGD — Gio Growth Digital · Novembro 2026</span>
+  </div>
+</div>
+
+<!-- SLIDE — LEILÃO DO GOOGLE POR PALAVRA-CHAVE -->
+<div class="slide" id="s7-leilao-kw">
+  <div class="slide-header"><h2>Leilão do Google — por palavra-chave</h2><p>As 5 palavras com mais verba em novembro/2026 · concorrentes por palavra não lidos neste mês</p></div>
+  <div class="slide-body">
+    <table style="width:100%;border-collapse:collapse;font-size:11.5px;">
+      <thead><tr style="border-bottom:2px solid var(--le-blue);"><th style="text-align:left;padding:6px 8px;">Palavra-chave</th><th style="text-align:left;padding:6px 8px;">Campanha</th><th style="text-align:right;padding:6px 8px;">Investido</th><th style="text-align:right;padding:6px 8px;">ROAS</th><th style="text-align:right;padding:6px 8px;">Parcela da LE</th><th style="text-align:right;padding:6px 8px;">LE na 1ª posição</th><th style="text-align:left;padding:6px 8px;">1º concorrente</th><th style="text-align:left;padding:6px 8px;">2º concorrente</th></tr></thead>
+      <tbody><tr class="nao-total"><td style="text-align:left;padding:6px 8px;"><b>“littmann”</b></td><td style="text-align:left;padding:6px 8px;font-size:10.5px;color:var(--le-text-secondary);">LITTMANN02</td><td style="text-align:right;padding:6px 8px;">R$ 3.248</td><td style="text-align:right;padding:6px 8px;">10,8x</td><td style="text-align:right;padding:6px 8px;"><span style="color:var(--le-text-secondary)">não lido</span></td><td style="text-align:right;padding:6px 8px;"><span style="color:var(--le-text-secondary)">não lido</span></td><td style="text-align:left;padding:6px 8px;font-size:11px;"><span style="color:var(--le-text-secondary)">não lido</span></td><td style="text-align:left;padding:6px 8px;font-size:11px;"><span style="color:var(--le-text-secondary)">não lido</span></td></tr><tr class="nao-total"><td style="text-align:left;padding:6px 8px;"><b>“estetoscópio littmann”</b></td><td style="text-align:left;padding:6px 8px;font-size:10.5px;color:var(--le-text-secondary);">LITTMANN02</td><td style="text-align:right;padding:6px 8px;">R$ 2.733</td><td style="text-align:right;padding:6px 8px;">10,0x</td><td style="text-align:right;padding:6px 8px;"><span style="color:var(--le-text-secondary)">não lido</span></td><td style="text-align:right;padding:6px 8px;"><span style="color:var(--le-text-secondary)">não lido</span></td><td style="text-align:left;padding:6px 8px;font-size:11px;"><span style="color:var(--le-text-secondary)">não lido</span></td><td style="text-align:left;padding:6px 8px;font-size:11px;"><span style="color:var(--le-text-secondary)">não lido</span></td></tr><tr class="nao-total"><td style="text-align:left;padding:6px 8px;"><b>“estetoscópio littmann”</b></td><td style="text-align:left;padding:6px 8px;font-size:10.5px;color:var(--le-text-secondary);">BLACK_NOV_26</td><td style="text-align:right;padding:6px 8px;">R$ 1.913</td><td style="text-align:right;padding:6px 8px;">12,6x</td><td style="text-align:right;padding:6px 8px;"><span style="color:var(--le-text-secondary)">não lido</span></td><td style="text-align:right;padding:6px 8px;"><span style="color:var(--le-text-secondary)">não lido</span></td><td style="text-align:left;padding:6px 8px;font-size:11px;"><span style="color:var(--le-text-secondary)">não lido</span></td><td style="text-align:left;padding:6px 8px;font-size:11px;"><span style="color:var(--le-text-secondary)">não lido</span></td></tr><tr class="nao-total"><td style="text-align:left;padding:6px 8px;"><b>“littman”</b></td><td style="text-align:left;padding:6px 8px;font-size:10.5px;color:var(--le-text-secondary);">BLACK_NOV_26</td><td style="text-align:right;padding:6px 8px;">R$ 1.194</td><td style="text-align:right;padding:6px 8px;">17,0x</td><td style="text-align:right;padding:6px 8px;"><span style="color:var(--le-text-secondary)">não lido</span></td><td style="text-align:right;padding:6px 8px;"><span style="color:var(--le-text-secondary)">não lido</span></td><td style="text-align:left;padding:6px 8px;font-size:11px;"><span style="color:var(--le-text-secondary)">não lido</span></td><td style="text-align:left;padding:6px 8px;font-size:11px;"><span style="color:var(--le-text-secondary)">não lido</span></td></tr><tr class="nao-total"><td style="text-align:left;padding:6px 8px;"><b>[le medical]</b></td><td style="text-align:left;padding:6px 8px;font-size:10.5px;color:var(--le-text-secondary);">INSTITUCIONAL</td><td style="text-align:right;padding:6px 8px;">R$ 623</td><td style="text-align:right;padding:6px 8px;">187,0x</td><td style="text-align:right;padding:6px 8px;"><span style="color:var(--le-text-secondary)">não lido</span></td><td style="text-align:right;padding:6px 8px;"><span style="color:var(--le-text-secondary)">não lido</span></td><td style="text-align:left;padding:6px 8px;font-size:11px;"><span style="color:var(--le-text-secondary)">não lido</span></td><td style="text-align:left;padding:6px 8px;font-size:11px;"><span style="color:var(--le-text-secondary)">não lido</span></td></tr></tbody>
+    </table>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px;">
+      <div class="kpi-card" style="padding:12px 16px;"><div class="label" style="font-size:10px;">ONDE GANHAMOS</div><div style="font-size:12.5px;line-height:1.5;margin-top:4px;">Marca: [le medical] rendeu 187x com R$ 623. Na Black, “littman” (escrito errado) foi a palavra de Littmann mais rentável, a 17,0x na campanha de Black.</div></div>
+      <div class="kpi-card" style="padding:12px 16px;"><div class="label" style="font-size:10px;">ONDE PERDEMOS</div><div style="font-size:12.5px;line-height:1.5;margin-top:4px;">“littmann” e “estetoscópio littmann” somaram R$ 7.894 entre as duas campanhas e ficaram entre 10x e 12,6x, abaixo da conta. Contra quem perdemos nessas buscas sai da leitura do painel, que não foi feita neste mês.</div></div>
+    </div>
+    <div style="font-size:9px;color:var(--le-text-secondary);margin-top:8px;line-height:1.42;">Fonte: Google Ads, 1 a 30/11/2026 (investido e ROAS da plataforma por palavra-chave). Parcela, 1ª posição e concorrentes saem de Palavras-chave › Informações do leilão, que só abre no painel e não foi lido em novembro.</div>
+  </div>
+  <div class="slide-footer">
+    <img src="Manual da Marca/logo-le-medical.png" class="footer-logo" alt="">
+    <span>9 / 14 · GGD — Gio Growth Digital · Novembro 2026</span>
+  </div>
+</div>
+
+<!-- SLIDE — GOOGLE: CAMPANHA DE EQUIPAMENTOS -->
+<div class="slide" id="s7-equip">
+  <div class="slide-header"><h2>Google Ads — campanha de Equipamentos</h2><p>[GGD][VENDAS][SEARCH][EQUIPAMENTOS][SET26] · pausada desde 16/10/2026 · sem gasto em novembro</p></div>
+  <div class="slide-body">
+    <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:10px;">
+      <div class="kpi-card" style="padding:9px 14px;"><div class="label" style="font-size:10px;">INVESTIDO</div><div class="value" style="font-size:24px;color:var(--le-ink);">R$ 0</div><div class="r-sub" style="font-size:11px;">set R$ 680 · out R$ 616 · nov R$ 0</div></div>
+      <div class="kpi-card" style="padding:9px 14px;"><div class="label" style="font-size:10px;">VENDAS</div><div class="value" style="font-size:24px;color:var(--le-ink);">0</div><div class="r-sub" style="font-size:11px;">sem cliques em novembro</div></div>
+      <div class="kpi-card" style="padding:9px 14px;"><div class="label" style="font-size:10px;">RECEITA</div><div class="value" style="font-size:24px;color:var(--le-ink);">R$ 0</div><div class="r-sub" style="font-size:11px;">set R$ 5.690 · out R$ 4.124</div></div>
+      <div class="kpi-card" style="padding:9px 14px;"><div class="label" style="font-size:10px;">ROAS</div><div class="value" style="font-size:24px;color:var(--le-text-secondary);">—</div><div class="r-sub" style="font-size:11px;">set 8,4x · out 6,7x · conta 19,3x</div></div>
+      <div class="kpi-card" style="padding:9px 14px;"><div class="label" style="font-size:10px;">CUSTO POR VENDA</div><div class="value" style="font-size:24px;color:var(--le-text-secondary);">—</div><div class="r-sub" style="font-size:11px;">sem venda no mês</div></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1.35fr 1fr;gap:14px;">
+      <div>
+        <div style="font-size:11px;font-weight:700;margin-bottom:3px;">Palavras-chave usadas (todas em correspondência ampla)</div>
+        <table style="width:100%;border-collapse:collapse;font-size:10.5px;">
+          <thead><tr style="border-bottom:2px solid var(--le-blue);"><th style="text-align:left;padding:4px 7px;white-space:nowrap;">Palavra-chave</th><th style="text-align:right;padding:4px 7px;white-space:nowrap;">Investido</th><th style="text-align:right;padding:4px 7px;white-space:nowrap;">Cliques</th><th style="text-align:right;padding:4px 7px;white-space:nowrap;">Vendas</th><th style="text-align:right;padding:4px 7px;white-space:nowrap;">Receita</th><th style="text-align:right;padding:4px 7px;white-space:nowrap;">ROAS</th><th style="text-align:right;padding:4px 7px;white-space:nowrap;">Custo/venda</th></tr></thead>
+          <tbody><tr class="nao-total"><td colspan="7" style="text-align:left;padding:6px 7px;color:var(--le-text-secondary);">Sem gasto em novembro — campanha pausada desde 16/10.</td></tr></tbody>
+        </table>
+      </div>
+      <div>
+        <div style="font-size:11px;font-weight:700;margin-bottom:3px;">O que as pessoas pesquisaram (termos de pesquisa)</div>
+        <table style="width:100%;border-collapse:collapse;font-size:10.5px;">
+          <thead><tr style="border-bottom:2px solid var(--le-blue);"><th style="text-align:left;padding:4px 7px;white-space:nowrap;">Assunto da busca</th><th style="text-align:right;padding:4px 7px;white-space:nowrap;">Investido</th><th style="text-align:right;padding:4px 7px;white-space:nowrap;">Vendas</th><th style="text-align:right;padding:4px 7px;white-space:nowrap;">Receita</th><th style="text-align:right;padding:4px 7px;white-space:nowrap;">ROAS</th></tr></thead>
+          <tbody><tr class="nao-total"><td colspan="5" style="text-align:left;padding:6px 7px;color:var(--le-text-secondary);">Sem termos de pesquisa em novembro — campanha pausada.</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;">
+      <div class="kpi-card" style="padding:10px 14px;"><div class="label" style="font-size:10px;">PERFORMOU</div><div style="font-size:12px;line-height:1.45;margin-top:3px;">Não houve dado em novembro. No acumulado de setembro e outubro (já entregue), o kit de sutura e o otoscópio para estudante foram os destaques.</div></div>
+      <div class="kpi-card" style="padding:10px 14px;"><div class="label" style="font-size:10px;">NÃO PERFORMOU</div><div style="font-size:12px;line-height:1.45;margin-top:3px;">Não houve dado em novembro. A campanha ficou fora da Black de propósito: a verba foi para marca, Littmann e PMax, que rendem mais.</div></div>
+    </div>
+    <div style="font-size:9px;color:var(--le-text-secondary);margin-top:7px;line-height:1.4;">Fonte: Google Ads, 1 a 30/11/2026 — a campanha não teve impressão nem gasto no mês. Os números de setembro e outubro são os já entregues no relatório de outubro.</div>
+  </div>
+  <div class="slide-footer">
+    <img src="Manual da Marca/logo-le-medical.png" class="footer-logo" alt="">
+    <span>10 / 14 · GGD — Gio Growth Digital · Novembro 2026</span>
+  </div>
+</div>
+
+<!-- SLIDE 8 — COMPORTAMENTO NO SITE (3 MESES) -->
+<div class="slide" id="s8">
+  <div class="slide-header"><h2>Comportamento no site (últimos 3 meses)</h2><p>Setembro · Outubro · Novembro de 2026 — leitura de 3 meses móveis</p></div>
+  <div class="slide-body">
+    <div style="display:grid;grid-template-columns:1.35fr 1fr;gap:16px;align-items:start;">
+    <table style="width:100%;border-collapse:collapse;font-size:11.5px;">
+      <thead><tr style="border-bottom:2px solid var(--le-blue);">
+        <th style="text-align:left;padding:6px 8px;">Etapa do caminho até a compra</th>
+        <th style="text-align:right;padding:6px 8px;">Setembro</th>
+        <th style="text-align:right;padding:6px 8px;">Outubro</th>
+        <th style="text-align:right;padding:6px 8px;">Novembro</th>
+        <th style="text-align:right;padding:6px 8px;">Conversão da etapa</th>
+        <th style="text-align:right;padding:6px 8px;"></th>
+      </tr></thead>
+      <tbody><tr class="nao-total"><td style="padding:7px 8px;">Cliques no anúncio</td><td style="text-align:right;padding:7px 8px;">65.936</td><td style="text-align:right;padding:7px 8px;">41.024</td><td style="text-align:right;padding:7px 8px;font-weight:700;">46.233</td><td style="text-align:right;padding:7px 8px;color:var(--le-text-secondary);font-size:11px;"></td><td style="text-align:right;padding:7px 8px;"></td></tr><tr class="nao-total"><td style="padding:7px 8px;">Chegaram a carregar a página</td><td style="text-align:right;padding:7px 8px;">40.938</td><td style="text-align:right;padding:7px 8px;">23.504</td><td style="text-align:right;padding:7px 8px;font-weight:700;">31.753</td><td style="text-align:right;padding:7px 8px;color:var(--le-text-secondary);font-size:11px;">62,1% · 57,3% · 68,7%</td><td style="text-align:right;padding:7px 8px;"><span class="tag tag-green">subiu</span></td></tr><tr class="nao-total"><td style="padding:7px 8px;">Adicionaram ao carrinho</td><td style="text-align:right;padding:7px 8px;">9.352</td><td style="text-align:right;padding:7px 8px;">4.000</td><td style="text-align:right;padding:7px 8px;font-weight:700;">6.640</td><td style="text-align:right;padding:7px 8px;color:var(--le-text-secondary);font-size:11px;">22,8% · 17,0% · 20,9%</td><td style="text-align:right;padding:7px 8px;"><span class="tag tag-green">subiu</span></td></tr><tr class="nao-total"><td style="padding:7px 8px;">Iniciaram o checkout</td><td style="text-align:right;padding:7px 8px;">2.259</td><td style="text-align:right;padding:7px 8px;">832</td><td style="text-align:right;padding:7px 8px;font-weight:700;">1.725</td><td style="text-align:right;padding:7px 8px;color:var(--le-text-secondary);font-size:11px;">24,2% · 20,8% · 26,0%</td><td style="text-align:right;padding:7px 8px;"><span class="tag tag-green">subiu</span></td></tr><tr class="nao-total"><td style="padding:7px 8px;">Compraram</td><td style="text-align:right;padding:7px 8px;">1.007</td><td style="text-align:right;padding:7px 8px;">449</td><td style="text-align:right;padding:7px 8px;font-weight:700;">918</td><td style="text-align:right;padding:7px 8px;color:var(--le-text-secondary);font-size:11px;">44,6% · 54,0% · 53,2%</td><td style="text-align:right;padding:7px 8px;"><span class="tag">nova régua*</span></td></tr></tbody>
+    </table>
+    <div>
+      <div class="section-pill" style="font-size:11px;padding:3px 12px;margin-bottom:8px;">Clarity · novembro (1º a 30/11) — não lido</div>
+      <table style="width:100%;border-collapse:collapse;font-size:11px;">
+        <tbody>
+          <tr class="nao-total"><td style="padding:4px 6px;">Sessões no site</td><td style="text-align:right;padding:4px 6px;color:var(--le-text-secondary);"><b>—</b></td></tr><tr class="nao-total"><td style="padding:4px 6px;">Clique morto (dead click), site todo</td><td style="text-align:right;padding:4px 6px;color:var(--le-text-secondary);"><b>—</b></td></tr><tr class="nao-total"><td style="padding:4px 6px;">Clique morto no checkout</td><td style="text-align:right;padding:4px 6px;color:var(--le-text-secondary);"><b>—</b></td></tr><tr class="nao-total"><td style="padding:4px 6px;">Clique de raiva (rage click)</td><td style="text-align:right;padding:4px 6px;color:var(--le-text-secondary);"><b>—</b></td></tr><tr class="nao-total"><td style="padding:4px 6px;">Retorno rápido (sai em segundos)</td><td style="text-align:right;padding:4px 6px;color:var(--le-text-secondary);"><b>—</b></td></tr><tr class="nao-total"><td style="padding:4px 6px;">Rolagem média da página</td><td style="text-align:right;padding:4px 6px;color:var(--le-text-secondary);"><b>—</b></td></tr><tr class="nao-total"><td style="padding:4px 6px;">Carregamento (LCP) · resposta ao toque (INP)</td><td style="text-align:right;padding:4px 6px;color:var(--le-text-secondary);"><b>—</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:10px;font-size:11px;line-height:1.42;">
+      <div class="info-box"><b>Onde o caminho quebra, nos três meses:</b> ainda na entrada. Mesmo com a melhora para 68,7%,
+      quase 1 em cada 3 cliques pagos não chega a carregar a página. Pelo Google Analytics, o Instagram e o Facebook levaram
+      <b>43.132 sessões</b> ao site em novembro (31.138 em outubro) e <b>564 compras</b> (239 em outubro).</div>
+      <div class="info-box" style="background:#E8F5EF;border-left-color:var(--le-success);"><b>O que melhorou:</b>
+      página → carrinho voltou a 20,9% e carrinho → checkout foi a 26,0%, o melhor dos três meses.
+      Pelo GA4, a receita vinda do Instagram/Facebook foi de R$ 189 mil em outubro para <b>R$ 462 mil</b> em novembro — o crescimento
+      aparece fora do Meta também, não é efeito da régua nova.</div>
+    </div>
+    <div class="info-box" style="margin-top:8px;background:#fff8e6;border-left-color:var(--le-warning);font-size:10.5px;line-height:1.4;">
+      <b>O que ficou de fora desta seção neste mês, e por quê.</b>
+      <b>(1) Clarity</b> — o painel de novembro não foi lido: ele só abre com login no navegador, e a leitura deste relatório foi automática.
+      Clique morto, clique de raiva, rolagem e as <b>gravações</b> de sessão (que já tinham ficado para este mês) entram na revisão deste relatório.
+      <b>(2) GA4</b> — passou a ser lido em novembro (canais acima); páginas de entrada e saída e quebra por dispositivo ainda não.
+      * A etapa da compra usa o pixel do Meta, que mudou de régua em 12/11.
+    </div>
+  </div>
+  <div class="slide-footer">
+    <img src="Manual da Marca/logo-le-medical.png" class="footer-logo" alt="">
+    <span>11 / 14 · GGD — Gio Growth Digital · Novembro 2026</span>
+  </div>
+</div>
+
+<!-- SLIDE — CLARITY (OUTUBRO FECHADO) -->
+<div class="slide" id="s-clarity">
+  <div class="slide-header"><h2>Clarity — como o site foi usado em novembro</h2><p>Microsoft Clarity · projeto r20a87dzlh · 1º a 30/11/2026 · painel não lido neste mês</p></div>
+  <div class="slide-body">
+    <div class="kpi-grid" style="grid-template-columns:repeat(4,1fr);">
+      <div class="kpi-card"><div class="label">Sessões</div><div class="value" style="color:var(--le-text-secondary);">—</div><div class="sub">não lido em novembro</div></div>
+      <div class="kpi-card"><div class="label">Tempo ativo</div><div class="value" style="color:var(--le-text-secondary);">—</div><div class="sub">não lido em novembro</div></div>
+      <div class="kpi-card blue"><div class="label">Desempenho</div><div class="value" style="color:var(--le-text-secondary);">—</div><div class="sub">não lido em novembro</div></div>
+      <div class="kpi-card"><div class="label">Público que volta</div><div class="value" style="color:var(--le-text-secondary);">—</div><div class="sub">não lido em novembro</div></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:12px;">
+      <div>
+        <div class="section-pill" style="font-size:11px;padding:3px 12px;margin-bottom:6px;">Sinais de atrito</div>
+        <table style="width:100%;border-collapse:collapse;font-size:11px;"><tbody><tr class="nao-total"><td style="padding:5px 8px;">Retorno rápido</td><td style="text-align:right;padding:5px 8px;color:var(--le-text-secondary);">—</td></tr><tr class="nao-total"><td style="padding:5px 8px;">Clique morto</td><td style="text-align:right;padding:5px 8px;color:var(--le-text-secondary);">—</td></tr><tr class="nao-total"><td style="padding:5px 8px;">Erro de JavaScript</td><td style="text-align:right;padding:5px 8px;color:var(--le-text-secondary);">—</td></tr><tr class="nao-total"><td style="padding:5px 8px;">Clique de raiva</td><td style="text-align:right;padding:5px 8px;color:var(--le-text-secondary);">—</td></tr><tr class="nao-total"><td style="padding:5px 8px;">Rolagem excessiva</td><td style="text-align:right;padding:5px 8px;color:var(--le-text-secondary);">—</td></tr></tbody></table>
+      </div>
+      <div>
+        <div class="section-pill" style="font-size:11px;padding:3px 12px;margin-bottom:6px;">Por onde as pessoas abrem o site</div>
+        <table style="width:100%;border-collapse:collapse;font-size:11px;"><tbody><tr class="nao-total"><td style="padding:5px 8px;">App do Instagram</td><td style="text-align:right;padding:5px 8px;color:var(--le-text-secondary);">—</td></tr><tr class="nao-total"><td style="padding:5px 8px;">Safari (iPhone)</td><td style="text-align:right;padding:5px 8px;color:var(--le-text-secondary);">—</td></tr><tr class="nao-total"><td style="padding:5px 8px;">Chrome no celular</td><td style="text-align:right;padding:5px 8px;color:var(--le-text-secondary);">—</td></tr><tr class="nao-total"><td style="padding:5px 8px;">Chrome no computador</td><td style="text-align:right;padding:5px 8px;color:var(--le-text-secondary);">—</td></tr><tr class="nao-total"><td style="padding:5px 8px;">App do Google</td><td style="text-align:right;padding:5px 8px;color:var(--le-text-secondary);">—</td></tr></tbody></table>
+      </div>
+      <div>
+        <div class="section-pill" style="font-size:11px;padding:3px 12px;margin-bottom:6px;">Páginas mais vistas</div>
+        <table style="width:100%;border-collapse:collapse;font-size:11px;"><tbody><tr class="nao-total"><td style="padding:5px 8px;">1ª</td><td style="text-align:right;padding:5px 8px;color:var(--le-text-secondary);">—</td></tr><tr class="nao-total"><td style="padding:5px 8px;">2ª</td><td style="text-align:right;padding:5px 8px;color:var(--le-text-secondary);">—</td></tr><tr class="nao-total"><td style="padding:5px 8px;">3ª</td><td style="text-align:right;padding:5px 8px;color:var(--le-text-secondary);">—</td></tr><tr class="nao-total"><td style="padding:5px 8px;">4ª</td><td style="text-align:right;padding:5px 8px;color:var(--le-text-secondary);">—</td></tr><tr class="nao-total"><td style="padding:5px 8px;">5ª</td><td style="text-align:right;padding:5px 8px;color:var(--le-text-secondary);">—</td></tr></tbody></table>
+      </div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:12px;font-size:10.5px;line-height:1.42;">
+      <div class="info-box"><b>Por que não há dado.</b> O Clarity segue instalado e coletando desde 29/09; o que faltou foi a leitura.
+      O painel só abre com login no navegador, e este relatório foi montado pela leitura automática das contas.</div>
+      <div class="info-box" style="background:#fff8e6;border-left-color:var(--le-warning);"><b>O que entra na revisão.</b>
+      Sessões, retorno rápido, clique morto no checkout (20,1% na leitura de outubro) e as gravações da semana da Black,
+      para ver se o travamento no "Pagamento" continuou com o pico de 27/11.</div>
+      <div class="info-box" style="background:#E8F5EF;border-left-color:var(--le-success);"><b>Os 3 meses fecham em dezembro.</b>
+      Com outubro e novembro coletados, a leitura de 3 meses móveis do Clarity fecha no relatório de dezembro/26, como previsto.</div>
+    </div>
+  </div>
+  <div class="slide-footer">
+    <img src="Manual da Marca/logo-le-medical.png" class="footer-logo" alt="">
+    <span>12 / 14 · GGD — Gio Growth Digital · Novembro 2026</span>
+  </div>
+</div>
+
+<!-- SLIDE 13 — ATENÇÃO -->
+<div class="slide" id="s13">
+  <div class="slide-header"><h2>Pontos de Atenção</h2><p>O que monitorar em dezembro</p></div>
+  <div class="slide-body">
+    <div class="info-box" style="margin-bottom:14px;background:#fdecec;border-left-color:var(--le-danger);">
+      <span style="display:inline-block;background:var(--le-danger);color:#fff;font-weight:700;font-size:11px;letter-spacing:.6px;padding:2px 9px;border-radius:999px;margin-right:6px;">URGENTE</span>
+      <b>Imagens dos produtos precisam ter no mínimo 500 × 500 pixels até 31/01/2027</b><br>
+      O Google Merchant Center (ID 102329359) avisou que parte das imagens da loja está abaixo desse tamanho. A partir de 31/01/2027,
+      produto com imagem menor <b>é reprovado e deixa de aparecer no Google</b> — Shopping e PMax, que somaram 50% da verba do Google em novembro,
+      perdem esses itens. Ação do time da LE: trocar na Nuvemshop as fotos sinalizadas como <i>"Imagem menor que o mínimo exigido em breve"</i>
+      por versões de pelo menos 500 × 500 (o ideal é 1000 × 1000 ou mais). Faltam dois meses.
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+      <div class="info-box" style="background:#fff8e6;border-left-color:var(--le-warning);">
+        <b>O ROAS real subiu para 20,50x — mas a loja de 13 a 30/11 não foi lida</b><br>
+        Pelo Google Analytics, novembro fechou com R$ 1.264.817 em 1.657 pedidos. A loja (Nuvemshop) foi lida só até 12/11
+        (R$ 395.831 em 473 pedidos; no mesmo período o GA4 marcou 7% a menos). Para o caixa sair direto da loja todo mês,
+        falta o time da LE instalar o aplicativo de integração da Nuvemshop que a GGD enviou.
+      </div>
+      <div class="info-box">
+        <b>O clique do Google subiu de novo</b><br>
+        R$ 1,80 em novembro contra R$ 1,61 em outubro. PMax e Shopping perderam 85% das impressões por orçamento.
+        Em dezembro a busca de Black vira busca de Natal e a verba se concentra até 17/12, prazo de entrega antes do Natal.
+      </div>
+    </div>
+  </div>
+  <div class="slide-footer">
+    <img src="Manual da Marca/logo-le-medical.png" class="footer-logo" alt="">
+    <span>13 / 14 · GGD — Gio Growth Digital · Novembro 2026</span>
+  </div>
+</div>
+
+<!-- SLIDE 14 — ENCERRAMENTO -->
+<div class="slide" id="s14" style="background:var(--le-blue-ice); align-items:center; justify-content:center;">
+  <div style="width:300px; height:300px; background:var(--le-blue-soft); border-radius:50%; position:absolute; top:-80px; right:-80px; opacity:0.35;"></div>
+  <div style="width:180px; height:180px; background:var(--le-blue-soft); border-radius:50%; position:absolute; bottom:-50px; left:-50px; opacity:0.25;"></div>
+  <img src="Manual da Marca/logo-le-medical.png" alt="LE Medical" style="height:120px; object-fit:contain; position:relative; z-index:1;">
+  <div style="position:absolute;bottom:26px;left:0;right:0;text-align:center;font-size:10.5px;color:var(--le-muted);line-height:1.7;">
+    Fontes: Meta Ads (1033454737672761, API de insights) e Google Ads (966-316-8147), lidos pelo Windsor em 01/12/2026 · Google Analytics 4 (propriedade 394218702), 01 a 30/11/2026 e novembro/2025.<br>
+    Receita do site = compras do GA4, já sem os pedidos Pix/cartão recusados até ~25/11 · Nuvemshop (lista de pedidos do painel) só de 01 a 12/11/2026 — 13 a 30/11 não lidos.<br>
+    Imposto de 13,83% aplicado sobre a mídia do Meta (COFINS + PIS + ISS). A partir de 12/11/2026 o Meta conta conversões também no aparelho do cliente: compras e ROAS do Meta não se comparam com meses anteriores.<br>
+    Clarity (projeto r20a87dzlh) e Informações do leilão do Google não lidos em novembro. Investimento de 2025 sem imposto (a Meta passou a tributar no Brasil em 06/01/2026).<br>
+    Outubro/26 como entregue (loja, Meta e Google lidos em 03/11), sem recálculo.
+  </div>
+</div>
+
+</div><!-- /stage -->
+
+
+<div id="nav">
+  <button id="prev-btn">← Anterior</button>
+  <span id="counter">1 / 14</span>
+  <button id="next-btn">Próximo →</button>
+</div>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  const counter = document.getElementById('counter');
+  let current = 0;
+
+  function scale() {
+    const stage = document.getElementById('stage');
+    const sw = window.innerWidth, sh = window.innerHeight;
+    if (!sw || !sh) { requestAnimationFrame(scale); return; }  // janela ainda sem dimensao: tenta de novo
+    const ratio = Math.min(sw / 1280, sh / 720);
+    stage.style.transform = `scale(${ratio})`;
+    stage.style.left = ((sw - 1280 * ratio) / 2) + 'px';
+    stage.style.top  = ((sh - 720  * ratio) / 2) + 'px';
+    stage.style.position = 'fixed';
+  }
+
+  function show(n) {
+    slides[current].classList.remove('active');
+    current = (n + slides.length) % slides.length;
+    slides[current].classList.add('active');
+    counter.textContent = (current + 1) + ' / ' + slides.length;
+  }
+
+  document.getElementById('next-btn').addEventListener('click', () => show(current + 1));
+  document.getElementById('prev-btn').addEventListener('click', () => show(current - 1));
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') show(current + 1);
+    if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp')   show(current - 1);
+  });
+
+  window.addEventListener('resize', scale);
+  window.addEventListener('load', scale);
+  window.addEventListener('pageshow', scale);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) scale(); });
+  if (window.ResizeObserver) new ResizeObserver(() => scale()).observe(document.documentElement);
+  if (!document.querySelector('.slide.active')) slides[0].classList.add('active');
+  scale();
+</script>
+</body>
+</html>
