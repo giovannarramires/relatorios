@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Dr. Giácomo Trojan — Relatório de Novembro de 2026</title>
+<style>
+  :root{
+    --paper:#f4f6f5; --card:#ffffff; --ink:#12211f; --ink-soft:#46574f;
+    --line:#dfe5e2; --line-soft:#eaefec; --meta:#2f6df0; --meta-soft:#e7effd;
+    --google:#cf861a; --google-soft:#faf0dd; --accent:#127a63; --accent-soft:#e3f1ec;
+    --shadow:0 1px 2px rgba(18,33,31,.05), 0 12px 34px -18px rgba(18,33,31,.22);
+    --radius:14px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#0d1512; --card:#14201d; --ink:#e9efec; --ink-soft:#9bada6;
+      --line:#253430; --line-soft:#1c2925; --meta:#6f9dff; --meta-soft:#17263f;
+      --google:#e6a54a; --google-soft:#33260f; --accent:#48c3a0; --accent-soft:#123027;
+      --shadow:0 1px 2px rgba(0,0,0,.3), 0 16px 40px -20px rgba(0,0,0,.6);
+    }
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--paper);color:var(--ink);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:860px;margin:0 auto;padding:clamp(22px,4vw,52px) clamp(16px,4vw,36px) 60px}
+  .eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:10px}
+  h1{font-size:clamp(26px,4.4vw,38px);letter-spacing:-.02em;line-height:1.08;margin-bottom:10px;font-weight:720}
+  .lede{font-size:15.5px;color:var(--ink-soft);max-width:62ch}
+  .periodo{font-size:12.5px;color:var(--ink-soft);margin-top:12px;font-variant-numeric:tabular-nums}
+
+  /* barra de meses */
+  .meses{display:flex;flex-wrap:wrap;gap:7px;margin:22px 0 4px}
+  .mes{display:inline-flex;align-items:center;font-size:12.5px;font-weight:700;padding:6px 13px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink-soft);text-decoration:none}
+  .mes:hover{border-color:var(--accent);color:var(--accent)}
+  .mes.on{background:var(--accent);border-color:var(--accent);color:#fff}
+  .meses-nota{font-size:11.5px;color:var(--ink-soft);opacity:.8;margin-bottom:26px}
+
+  h2{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);font-weight:700;margin:0 0 14px}
+  section{margin-bottom:38px}
+  .sub{font-size:11px;letter-spacing:.07em;text-transform:uppercase;font-weight:700;margin:22px 0 10px;display:flex;align-items:center;gap:7px}
+  .sub .dot{width:9px;height:9px;border-radius:3px;display:inline-block}
+  .dot.m{background:var(--meta)} .dot.g{background:var(--google)}
+  .sub.m{color:var(--meta)} .sub.g{color:var(--google)}
+
+  /* bloco 1 */
+  .headline{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .hl{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;box-shadow:var(--shadow)}
+  .hl.g{border-color:color-mix(in srgb,var(--google) 32%,var(--line));background:linear-gradient(180deg,var(--google-soft),var(--card) 62%)}
+  .hl.m{border-color:color-mix(in srgb,var(--meta) 32%,var(--line));background:linear-gradient(180deg,var(--meta-soft),var(--card) 62%)}
+  .hl .tag{font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft)}
+  .hl .big{font-size:clamp(34px,6vw,46px);font-weight:720;letter-spacing:-.03em;line-height:1.02;margin:8px 0 2px;font-variant-numeric:tabular-nums}
+  .hl .what{font-size:14.5px;font-weight:600}
+  .hl .cost{font-size:13px;color:var(--ink-soft);margin-top:7px}
+  .hl .cost b{color:var(--ink);font-variant-numeric:tabular-nums}
+  @media (max-width:640px){.headline{grid-template-columns:1fr}}
+  .frase{font-size:15px;margin-top:14px;color:var(--ink-soft)}
+
+  /* tabelas */
+  .tw{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow-x:auto}
+  table{border-collapse:collapse;width:100%;min-width:520px;font-size:14px}
+  th,td{text-align:left;padding:11px 16px;border-bottom:1px solid var(--line-soft);vertical-align:top}
+  thead th{font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-soft);font-weight:700;white-space:nowrap}
+  tbody tr:last-child td{border-bottom:none}
+  td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  tr.tot td{border-top:2px solid var(--line);font-weight:700;background:var(--line-soft)}
+  tr.sub-row td{background:var(--line-soft);font-size:11px;letter-spacing:.07em;text-transform:uppercase;font-weight:700;color:var(--ink-soft);padding:8px 16px}
+  .muted{color:var(--ink-soft);font-size:12.5px;display:block;margin-top:2px;text-transform:none;letter-spacing:0;font-weight:400}
+  .up{color:#0c7a54;font-weight:700} .down{color:#b4541a;font-weight:700} .flat{color:var(--ink-soft);font-weight:700}
+  @media (prefers-color-scheme: dark){.up{color:#7ff0c2}.down{color:#e8955c}}
+  .st{font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:2px 8px;border-radius:999px;white-space:nowrap}
+  .st.on{color:#0c7a54;background:#d6f2e5} .st.off{color:#8a6d3b;background:var(--line-soft)}
+  @media (prefers-color-scheme: dark){.st.on{color:#7ff0c2;background:#12362a}.st.off{color:#c9b68c;background:#2a2317}}
+  td a{color:var(--accent);text-decoration:none;font-weight:700;font-size:12.5px;white-space:nowrap}
+  td a:hover{text-decoration:underline}
+
+  .nota{font-size:12.5px;color:var(--ink-soft);background:var(--card);border:1px solid var(--line);border-left:3px solid var(--google);border-radius:0 12px 12px 0;padding:13px 16px;box-shadow:var(--shadow);margin-top:12px}
+  .nota b{color:var(--ink)}
+  .nota+.nota{margin-top:9px}
+
+  /* plano */
+  .plano{display:flex;flex-direction:column;gap:11px}
+  .acao{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow);display:grid;grid-template-columns:auto 1fr;gap:0 14px}
+  .acao .num{font-size:12px;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums;padding-top:2px}
+  .acao h3{font-size:15px;font-weight:700;margin-bottom:5px}
+  .acao p{font-size:13.5px;color:var(--ink-soft)}
+  .acao .muda{margin-top:8px;font-size:12px;font-weight:700;color:var(--accent);background:var(--accent-soft);display:inline-block;padding:3px 10px;border-radius:999px}
+
+  footer{margin-top:34px;border-top:1px solid var(--line);padding-top:14px;font-size:11.5px;color:var(--ink-soft);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+  footer a{color:var(--accent);text-decoration:none;font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <p class="eyebrow">GGD · Dr. Giácomo Trojan</p>
+  <h1>Novembro de 2026</h1>
+  <p class="lede">Relatório mensal da mídia no <b>Meta</b> — lipo de papada em Balneário Camboriú. Não há site: o destino do anúncio é o <b>perfil do Instagram</b> e a <b>conversa no WhatsApp</b>.</p>
+  <p class="periodo">Período: 1 a 30 de novembro de 2026 · comparado com outubro de 2026</p>
+
+  <nav class="meses" aria-label="Meses">
+    <a class="mes" href="../relatorio-setembro-2026/">Setembro 2026</a>
+    <a class="mes" href="../relatorio-outubro-2026/">Outubro 2026</a>
+    <span class="mes on" aria-current="page">Novembro 2026</span>
+  </nav>
+  <p class="meses-nota">Mês de novembro fechado. Setembro e outubro continuam como foram publicados — é só tocar nas abas ao lado.</p>
+
+  <!-- 1 -->
+  <section>
+    <h2>1 · O mês em um número</h2>
+    <div class="headline">
+      <div class="hl m">
+        <span class="tag">Meta · perfil no Instagram</span>
+        <p class="big">2.795</p>
+        <p class="what">visitas ao seu perfil</p>
+        <p class="cost">a <b>R$ 1,05</b> cada — <b>R$ 0,35</b> contando só a campanha de perfil da papada (outubro: R$ 0,47)</p>
+      </div>
+      <div class="hl g">
+        <span class="tag">Meta · WhatsApp</span>
+        <p class="big">150</p>
+        <p class="what">conversas abertas</p>
+        <p class="cost">a <b>R$ 11,93</b> cada (outubro: R$ 16,83) — <b>R$ 10,06</b> no remarketing</p>
+      </div>
+    </div>
+    <p class="frase">Novembro custou 23% a mais que outubro e trouxe <b>33% mais visitas ao perfil</b> e <b>o dobro de conversas</b>: foram de 74 para 150. Com R$ 2.923,38 em verba, o anúncio chegou a <b>114.313 pessoas diferentes</b>. O <b>público quente</b> — gente que já viu seu vídeo ou mexeu no seu perfil — diminuiu: de 3.600 a 4.300 para <b>2.900 a 3.400 mulheres de 38 a 64 anos</b> em Balneário, porque a campanha de perfil saiu do ar em 19/11.</p>
+  </section>
+
+  <!-- 2 -->
+  <section>
+    <h2>2 · Quanto foi investido</h2>
+    <div class="tw">
+      <table>
+        <thead>
+          <tr><th>Investimento</th><th class="n">Novembro</th><th class="n">Outubro</th><th class="n">Variação</th></tr>
+        </thead>
+        <tbody>
+          <tr class="sub-row"><td colspan="4">Meta Ads — CA_Giacomo_Lipo_papada</td></tr>
+          <tr><td>Verba em campanha<span class="muted">o que foi para o anúncio</span></td><td class="n">R$ 2.923,38</td><td class="n">R$ 2.372,34</td><td class="n flat">+23%</td></tr>
+          <tr><td>Impostos (ISS + IOF)<span class="muted">13,83% sobre a verba</span></td><td class="n">R$ 404,30</td><td class="n">R$ 328,09</td><td class="n flat">+23%</td></tr>
+          <tr class="tot"><td>Total pago no Meta</td><td class="n">R$ 3.327,68</td><td class="n">R$ 2.700,43</td><td class="n flat">+23%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="nota"><b>Como o mês andou:</b> de 1 a 5/11 a conta rodou entre R$ 86 e R$ 112 por dia. De 6 a 17/11 entraram os vídeos novos e a <b>correção de orelha (otomodelação)</b>, e a conta subiu para R$ 111 a R$ 221 por dia. A correção de orelha teve verba própria — <b>R$ 488,92</b> dos R$ 2.923,38 —, rodou de 11 a 18/11 e foi encerrada. Em 19/11 a estratégia mudou: a campanha de perfil e o topo de funil saíram do ar, e a verba foi concentrada em quem já conhece você, nas cidades de maior renda da região. De 19 a 30/11 a conta rodou entre R$ 24 e R$ 64 por dia. Só a lipo de papada ficou com R$ 2.434,46.</div>
+    <div class="nota"><b>Só Meta neste relatório:</b> não há Google Ads nesta conta. Tudo que está aqui é Meta (Instagram e Facebook).</div>
+  </section>
+
+  <!-- 3 -->
+  <section>
+    <h2>3 · O que isso deu</h2>
+    <div class="tw">
+      <table>
+        <thead>
+          <tr><th>Resultado</th><th class="n">Novembro</th><th class="n">Custo por resultado</th><th class="n">vs. outubro</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Visitas ao perfil<span class="muted">quem saiu do anúncio e foi até o @drgiacomogtrojan</span></td><td class="n"><b>2.795</b></td><td class="n">R$ 1,05</td><td class="n up">7% mais barato<span class="muted">outubro: 2.106 a R$ 1,13</span></td></tr>
+          <tr><td>Conversas no WhatsApp<span class="muted">conversa iniciada pelo anúncio</span></td><td class="n"><b>150</b></td><td class="n">R$ 11,93</td><td class="n up">29% mais barato<span class="muted">outubro: 74 a R$ 16,83</span></td></tr>
+          <tr><td>Público quente — remarketing<span class="muted">mulheres de 38 a 64 que já viram seu conteúdo</span></td><td class="n">2.900 a 3.400</td><td class="n">—</td><td class="n down">cerca de 20% menor<span class="muted">outubro: 3.600 a 4.300</span></td></tr>
+          <tr><td>Toques no link do anúncio<span class="muted">quem clicou para ir ao perfil ou ao WhatsApp</span></td><td class="n">3.516</td><td class="n">R$ 0,83</td><td class="n up">7% mais barato<span class="muted">outubro: 2.653 a R$ 0,89</span></td></tr>
+          <tr><td>Vídeos assistidos até o fim<span class="muted">ThruPlay — quem ficou do começo ao fim</span></td><td class="n">10.254</td><td class="n">R$ 0,29</td><td class="n up">24% mais barato<span class="muted">outubro: 6.303 a R$ 0,38</span></td></tr>
+          <tr><td>Plays de 3 segundos<span class="muted">quem parou para assistir</span></td><td class="n">243.607</td><td class="n">R$ 0,01</td><td class="n flat">mesmo custo<span class="muted">outubro: 225.358 a R$ 0,01</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="nota"><b>Os dois custos que importam, lidos com honestidade:</b> o <b>R$ 1,05 por visita ao perfil</b> divide toda a verba do mês pelas 2.795 visitas das campanhas de perfil. Dessas visitas, 1.720 vieram da campanha de perfil da papada, que saiu a <b>R$ 0,35</b> cada (25% abaixo de outubro), 929 da correção de orelha e 146 da campanha de seguidores nas cidades de maior renda. O <b>R$ 11,93 por conversa</b> divide a verba das campanhas de mensagem (R$ 1.765,21) pelas 148 conversas que elas abriram; outras 2 vieram dos vídeos de perfil e completam as 150. Dividindo a conta inteira pelas 150, daria R$ 19,49 (em outubro, R$ 32,06). Dentro das conversas, o remarketing continuou sendo a melhor fonte: <b>R$ 10,06</b> por conversa, contra R$ 11,32 em outubro.</div>
+    <div class="nota"><b>Onde as conversas aconteceram:</b> das 150, <b>84 foram pelo Direct</b> do Instagram, <b>64 pelo WhatsApp</b> e 2 vieram dos vídeos de perfil. Da correção de orelha vieram 18 conversas; as outras 132 foram de lipo de papada. O Meta conta tudo como conversa iniciada pelo anúncio, então a linha da tabela soma os dois canais.</div>
+    <div class="nota"><b>O público quente diminuiu — e o motivo é conhecido:</b> os cinco públicos de remarketing fecharam outubro em 3.600 a 4.300 mulheres de 38 a 64 anos e estavam em <b>2.900 a 3.400</b> em 30/11. O ponto mais alto do mês foi 3.600 a 4.200, em 1º/11, e o mais baixo, 2.500 a 3.000, em 22 e 29/11. Sem recorte de idade, o tamanho também caiu: de 4.300 a 5.100 para 3.600 a 4.200. Esses públicos guardam quem viu ou interagiu nos últimos 90 dias. Com a campanha de perfil e o topo de funil fora do ar desde 19/11, entrou menos gente nova do que saiu. A medição considera só Balneário Camboriú, e o Meta só entrega esse tamanho em faixa estimada, nunca um número exato — por isso o intervalo.</div>
+    <div class="nota"><b>O que ficou de fora e por quê:</b> (1) <b>Venda não está medida.</b> O registro de pacientes por anúncio tem <b>69 pacientes de novembro</b>, com a primeira mensagem entre 1º e 24/11: 4 agendaram avaliação, 1 está marcada como cirurgia fechada (veio do anúncio do pós-operatório no Direct), 36 estão em conversa e 28 não seguiram. Essa cirurgia está sem valor anotado, e a observação do registro fala em agendamento — por isso ainda não calculamos custo por cirurgia nem retorno. De 25 a 30/11 não há paciente registrada, e o registro não cobre as 150 conversas. (2) <b>Seguidores novos do @drgiacomogtrojan:</b> o perfil ganhou <b>355 seguidores novos de 1º a 29/11</b>, praticamente o mesmo de outubro (359 em 29 dias). O dia 30 ainda aparece zerado no painel. O total era de 33.600 seguidores em 1º/12, contra 33.585 em 1º/11 — o Instagram desconta quem deixou de seguir, por isso o saldo é menor que os seguidores novos. (3) <b>Clique no botão de WhatsApp dentro do perfil</b> não é medido — só a conversa aberta direto pelo anúncio. (4) As <b>114.313 pessoas alcançadas</b> são o número da conta inteira; não somamos o alcance de cada campanha, porque quem viu duas campanhas seria contado duas vezes. (5) As visitas contadas são as das campanhas que buscam visita ao perfil; as visitas que as campanhas de mensagem também geram não entram no cálculo.</div>
+  </section>
+
+  <!-- 4 -->
+  <section>
+    <h2>4 · O que funcionou e o que saiu</h2>
+
+    <p class="sub m"><span class="dot m"></span>Os vídeos que levaram gente ao seu perfil</p>
+    <div class="tw">
+      <table>
+        <thead>
+          <tr><th>Vídeo</th><th class="n">Gasto</th><th class="n">Plays 3s</th><th class="n">Visitas ao perfil</th><th class="n">Custo por visita</th><th>Status</th><th>Post</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><b>Pós-operatório falado por você</b><span class="muted">vídeo novo, tela dividida com o pós de 7 dias, desde 11/11</span></td><td class="n">R$ 49,02</td><td class="n">4.871</td><td class="n"><b>254</b></td><td class="n"><b>R$ 0,19</b></td><td><span class="st off">Pausado</span></td><td><a href="https://www.instagram.com/p/DfmdPFzsro8/" target="_blank" rel="noopener">ver ↗</a></td></tr>
+          <tr><td>Karina — “a melhor decisão”<span class="muted">depoimento, 49s</span></td><td class="n">R$ 123,21</td><td class="n">15.347</td><td class="n">350</td><td class="n">R$ 0,35</td><td><span class="st off">Pausado</span></td><td><a href="https://www.instagram.com/p/DdCp-LnMd_E/" target="_blank" rel="noopener">ver ↗</a></td></tr>
+          <tr><td>Caixinha — cicatriz<span class="muted">resposta de caixinha, 22s</span></td><td class="n">R$ 82,59</td><td class="n">9.944</td><td class="n">219</td><td class="n">R$ 0,38</td><td><span class="st off">Pausado</span></td><td><a href="https://www.instagram.com/p/DdbaJovsQ6K/" target="_blank" rel="noopener">ver ↗</a></td></tr>
+          <tr><td>“Só papada?”<span class="muted">as 3 etapas do Método Papada 3D</span></td><td class="n">R$ 72,13</td><td class="n">7.344</td><td class="n">226</td><td class="n">R$ 0,32</td><td><span class="st off">Pausado</span></td><td><a href="https://www.instagram.com/p/De2CccaszzR/" target="_blank" rel="noopener">ver ↗</a></td></tr>
+          <tr><td>Gordura + contorno<span class="muted">teste do espelho</span></td><td class="n">R$ 72,49</td><td class="n">6.718</td><td class="n">188</td><td class="n">R$ 0,39</td><td><span class="st off">Pausado</span></td><td><a href="https://www.instagram.com/p/De2CIVhMBfI/" target="_blank" rel="noopener">ver ↗</a></td></tr>
+          <tr><td>“A papada te envelhece”<span class="muted">reel do perfil, desde 05/11</span></td><td class="n">R$ 54,13</td><td class="n">5.879</td><td class="n">127</td><td class="n">R$ 0,43</td><td><span class="st off">Pausado</span></td><td><a href="https://www.instagram.com/p/DdMNuZLscCY/" target="_blank" rel="noopener">ver ↗</a></td></tr>
+          <tr><td>Contorno — antes e depois<span class="muted">vídeo novo, desde 05/11</span></td><td class="n">R$ 53,92</td><td class="n">4.401</td><td class="n">126</td><td class="n">R$ 0,43</td><td><span class="st off">Pausado</span></td><td><a href="https://www.instagram.com/p/DfYSyAzswyx/" target="_blank" rel="noopener">ver ↗</a></td></tr>
+          <tr><td>Pós-operatório da Célia, 7 dias<span class="muted">vídeo novo, retirada das fitas, desde 05/11</span></td><td class="n">R$ 52,72</td><td class="n">4.193</td><td class="n">121</td><td class="n">R$ 0,44</td><td><span class="st off">Pausado</span></td><td><a href="https://www.instagram.com/p/DfYTicxsTba/" target="_blank" rel="noopener">ver ↗</a></td></tr>
+          <tr><td>“Eu tenho contorno”<span class="muted">vídeo novo, pós imediato, desde 11/11</span></td><td class="n">R$ 48,68</td><td class="n">3.868</td><td class="n">109</td><td class="n">R$ 0,45</td><td><span class="st off">Pausado</span></td><td><a href="https://www.instagram.com/p/Dfmdw1hMNyK/" target="_blank" rel="noopener">ver ↗</a></td></tr>
+          <tr><td>Correção de orelha — “vergonha, cabelo solto”<span class="muted">otomodelação, 11 a 16/11</span></td><td class="n">R$ 101,60</td><td class="n">14.010</td><td class="n">336</td><td class="n">R$ 0,30</td><td><span class="st off">Pausado</span></td><td><a href="https://www.instagram.com/p/DfnMZu0M4dj/" target="_blank" rel="noopener">ver ↗</a></td></tr>
+          <tr><td>Correção de orelha — “40 minutos”<span class="muted">otomodelação, 11 a 16/11</span></td><td class="n">R$ 107,17</td><td class="n">12.586</td><td class="n">317</td><td class="n">R$ 0,34</td><td><span class="st off">Pausado</span></td><td><a href="https://www.instagram.com/p/DfnMk5gs3Ng/" target="_blank" rel="noopener">ver ↗</a></td></tr>
+          <tr><td>Correção de orelha — “bullying”<span class="muted">otomodelação, 11 a 16/11</span></td><td class="n">R$ 103,69</td><td class="n">12.822</td><td class="n">276</td><td class="n">R$ 0,38</td><td><span class="st off">Pausado</span></td><td><a href="https://www.instagram.com/p/DfnMwXsMAXc/" target="_blank" rel="noopener">ver ↗</a></td></tr>
+          <tr><td><b>“Quanto tempo pra voltar a trabalhar?”</b><span class="muted">seguidores nas cidades de maior renda, desde 23/11</span></td><td class="n">R$ 47,79</td><td class="n">3.265</td><td class="n">140</td><td class="n">R$ 0,34</td><td><span class="st on">No ar</span></td><td><a href="https://www.instagram.com/p/DgGMb04MbxZ/" target="_blank" rel="noopener">ver ↗</a></td></tr>
+          <tr><td>Pós-operatório falado por você — servidoras e professoras<span class="muted">seguidores, teste de 1 dia em 23/11</span></td><td class="n">R$ 2,45</td><td class="n">189</td><td class="n">6</td><td class="n">R$ 0,41</td><td><span class="st off">Pausado</span></td><td><a href="https://www.instagram.com/p/Df7jHLCMoMb/" target="_blank" rel="noopener">ver ↗</a></td></tr>
+          <tr class="tot"><td>Campanhas de perfil — 14 peças</td><td class="n">R$ 971,59</td><td class="n">105.437</td><td class="n">2.795</td><td class="n">R$ 0,35</td><td></td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="nota"><b>A leitura:</b> as campanhas de perfil levaram <b>33% da verba</b> e trouxeram as 2.795 visitas. A descoberta do mês foi o <b>pós-operatório falado por você</b>: 254 visitas a <b>R$ 0,19</b>, metade do custo dos depoimentos que puxavam o perfil em outubro. A <b>Karina — “a melhor decisão”</b> continuou firme (R$ 0,35, contra R$ 0,40 em outubro). A <b>correção de orelha</b> trouxe 929 visitas a R$ 0,34 em seis dias e foi encerrada. A campanha de perfil da papada saiu do ar em 19/11, na mudança de estratégia; desde 23/11, só o vídeo “Quanto tempo pra voltar a trabalhar?” leva gente ao perfil, nas cidades de maior renda. Visita não é conversa: estas campanhas abriram só 2 das 150.</div>
+
+    <p class="sub g"><span class="dot g"></span>WhatsApp e topo de funil</p>
+    <div class="tw">
+      <table>
+        <thead>
+          <tr><th>Anúncio</th><th class="n">Gasto</th><th class="n">Alcance</th><th class="n">Conversas</th><th class="n">Custo por conversa</th><th>Status</th><th>Post</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><b>Pós-operatório da Célia, 7 dias</b><span class="muted">Direct — público quente, desde 05/11</span></td><td class="n">R$ 214,86</td><td class="n">4.160</td><td class="n"><b>29</b></td><td class="n"><b>R$ 7,41</b></td><td><span class="st on">No ar</span></td><td><a href="https://www.instagram.com/p/DfYTM_tsQXt/" target="_blank" rel="noopener">ver ↗</a></td></tr>
+          <tr><td><b>“A papada te envelhece”</b><span class="muted">reel, Direct — público quente, desde 05/11 · reprovado pelo Meta no fim do mês</span></td><td class="n">R$ 147,90</td><td class="n">5.612</td><td class="n"><b>24</b></td><td class="n"><b>R$ 6,16</b></td><td><span class="st off">Pausado</span></td><td><a href="https://www.instagram.com/p/DfYTt7YsBfB/" target="_blank" rel="noopener">ver ↗</a></td></tr>
+          <tr><td>Gordura + contorno<span class="muted">vídeo, WhatsApp — público novo</span></td><td class="n">R$ 228,96</td><td class="n">4.092</td><td class="n">17</td><td class="n">R$ 13,47</td><td><span class="st on">No ar</span></td><td><a href="https://www.instagram.com/p/DgJOoq3s6DQ/" target="_blank" rel="noopener">ver ↗</a></td></tr>
+          <tr><td>“Emagreci e a papada não saiu”<span class="muted">Direct — público quente</span></td><td class="n">R$ 200,80</td><td class="n">5.129</td><td class="n">16</td><td class="n">R$ 12,55</td><td><span class="st off">Pausado</span></td><td><a href="https://www.instagram.com/p/De2BblCM_2g/" target="_blank" rel="noopener">ver ↗</a></td></tr>
+          <tr><td>“A papada te envelhece”<span class="muted">reel, WhatsApp — público novo, desde 05/11</span></td><td class="n">R$ 134,89</td><td class="n">4.030</td><td class="n">15</td><td class="n">R$ 8,99</td><td><span class="st off">Pausado</span></td><td><a href="https://www.instagram.com/p/DfYT5LUMy0P/" target="_blank" rel="noopener">ver ↗</a></td></tr>
+          <tr><td><b>Pós-operatório falado por você</b><span class="muted">WhatsApp — público novo, mulheres 30 a 60, desde 11/11</span></td><td class="n">R$ 22,31</td><td class="n">692</td><td class="n"><b>9</b></td><td class="n"><b>R$ 2,48</b></td><td><span class="st off">Pausado</span></td><td><a href="https://www.instagram.com/p/DfmdlV9sCpF/" target="_blank" rel="noopener">ver ↗</a></td></tr>
+          <tr><td>Correção de orelha — remarketing<span class="muted">3 vídeos, WhatsApp — quem assistiu até o fim, 11 a 18/11</span></td><td class="n">R$ 85,81</td><td class="n">—</td><td class="n">14</td><td class="n">R$ 6,13</td><td><span class="st off">3 pausados</span></td><td><a href="https://www.instagram.com/p/DfrlZIpM1Qm/" target="_blank" rel="noopener">ver ↗</a></td></tr>
+          <tr><td>Correção de orelha — público novo<span class="muted">3 vídeos, WhatsApp — mulheres 30 a 55, 16 a 18/11</span></td><td class="n">R$ 90,65</td><td class="n">—</td><td class="n">3</td><td class="n">R$ 30,22</td><td><span class="st off">8 pausados</span></td><td><a href="https://www.instagram.com/p/DfnNNzqspF4/" target="_blank" rel="noopener">ver ↗</a></td></tr>
+          <tr><td>Pós-operatório — só seguidores<span class="muted">Direct — quem já segue você</span></td><td class="n">R$ 132,05</td><td class="n">948</td><td class="n">5</td><td class="n">R$ 26,41</td><td><span class="st off">Pausado</span></td><td><a href="https://www.instagram.com/p/De2BldXsr6c/" target="_blank" rel="noopener">ver ↗</a></td></tr>
+          <tr><td>Cidades de maior renda — mensagem<span class="muted">5 vídeos, Direct — público quente, 19 a 23/11</span></td><td class="n">R$ 161,53</td><td class="n">—</td><td class="n">2</td><td class="n">R$ 80,77</td><td><span class="st off">5 pausados</span></td><td><a href="https://www.instagram.com/p/DesK1_qMimj/" target="_blank" rel="noopener">ver ↗</a></td></tr>
+          <tr><td>Caixinha — caneta e gordura<span class="muted">topo de funil, alcance — até 19/11</span></td><td class="n">R$ 124,41</td><td class="n">31.970</td><td class="n">0</td><td class="n">—</td><td><span class="st off">Pausado</span></td><td><a href="https://www.instagram.com/p/DdbaSPDMn8s/" target="_blank" rel="noopener">ver ↗</a></td></tr>
+          <tr><td>Cidades de maior renda — vídeo<span class="muted">2 vídeos para assistir até o fim, 19 a 23/11</span></td><td class="n">R$ 62,17</td><td class="n">—</td><td class="n">0</td><td class="n">—</td><td><span class="st off">2 pausados</span></td><td><a href="https://www.instagram.com/p/Df7jHLCMoMb/" target="_blank" rel="noopener">ver ↗</a></td></tr>
+          <tr><td>Demais 7 peças de mensagem<span class="muted">arte Noir, contorno antes e depois, pós da Célia no público novo e outras — 3 reprovadas pelo Meta</span></td><td class="n">R$ 345,45</td><td class="n">—</td><td class="n">14</td><td class="n">R$ 24,68</td><td><span class="st off">7 pausadas</span></td><td></td></tr>
+          <tr class="tot"><td>Mensagens + alcance — 39 peças</td><td class="n">R$ 1.951,79</td><td class="n">—</td><td class="n">148</td><td class="n">R$ 11,93</td><td></td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="nota"><b>A leitura:</b> a regra de outubro se confirmou: <b>vídeo de pós-operatório e vídeo falado para quem já conhece você</b> trazem as conversas mais baratas. O <b>pós-operatório da Célia</b> no Direct trouxe 29 conversas a R$ 7,41 e segue no ar; o reel <b>“A papada te envelhece”</b> trouxe 24 a R$ 6,16 — juntos, 35% de todas as conversas do mês. No registro de pacientes, esses dois anúncios também lideram: 15 e 14 pacientes registradas, e a cirurgia marcada como fechada veio do pós-operatório. O <b>pós-operatório falado por você</b> no público novo deu 9 conversas a R$ 2,48, mas com só R$ 22 de verba. O teste nas <b>cidades de maior renda</b> (19 a 23/11) gastou R$ 223,70 e abriu só 2 conversas — saiu do ar. O topo de funil levou R$ 124,41 (4% da verba) e não abriu conversa: ele serve para alimentar o público quente. Cinco peças foram reprovadas pelo Meta no mês e estão fora do ar. O alcance não é somado na linha final porque quem viu mais de uma peça seria contado duas vezes.</div>
+    <div class="nota"><b>Sobre o termo de imagem:</b> nada a pedir — você já tem o termo das pacientes que aparecem nos vídeos.</div>
+  </section>
+
+  <!-- 5 -->
+  <section>
+    <h2>5 · O que vem em dezembro</h2>
+    <div class="plano">
+
+      <div class="acao">
+        <span class="num">01</span>
+        <div>
+          <h3>Manter a verba nos vídeos de pós-operatório para quem já conhece você</h3>
+          <p>O pós-operatório da Célia no Direct (R$ 7,41 por conversa) continua no ar e é a base do mês. Ele lidera também no registro de pacientes. A verba de dezembro ainda será fechada com você.</p>
+          <span class="muda">Verba: a maior parte em mensagem para o público quente, com o valor a confirmar</span>
+        </div>
+      </div>
+
+      <div class="acao">
+        <span class="num">02</span>
+        <div>
+          <h3>Voltar a encher o público quente</h3>
+          <p>O público quente caiu cerca de 20% depois que a campanha de perfil saiu do ar. Para ele voltar a crescer, a campanha de perfil volta com o vídeo de pós-operatório falado por você, que trouxe visita a R$ 0,19.</p>
+          <span class="muda">Estrutura: religar a campanha de perfil com 1 a 2 vídeos e verba pequena</span>
+        </div>
+      </div>
+
+      <div class="acao">
+        <span class="num">03</span>
+        <div>
+          <h3>Repor as peças reprovadas pelo Meta</h3>
+          <p>O reel “A papada te envelhece” (R$ 6,16 por conversa) e outras quatro peças foram reprovados. Vamos ajustar texto e corte e reenviar, começando pelo reel, que era o segundo melhor do mês.</p>
+          <span class="muda">Estrutura: reenviar 1 a 2 peças corrigidas no remarketing</span>
+        </div>
+      </div>
+
+      <div class="acao">
+        <span class="num">04</span>
+        <div>
+          <h3>Testar mais o pós-operatório falado por você no público novo</h3>
+          <p>As 9 conversas a R$ 2,48 vieram com só R$ 22 de verba. Antes de colocar mais dinheiro nele, vamos ver se o custo se sustenta com alguns dias a mais no ar.</p>
+          <span class="muda">Estrutura: 1 conjunto no público novo, verba pequena por 7 dias</span>
+        </div>
+      </div>
+
+      <div class="acao">
+        <span class="num">05</span>
+        <div>
+          <h3>Fechar a medição que falta</h3>
+          <p>O registro trouxe 69 pacientes em novembro, mas parou em 24/11, e a cirurgia fechada está sem valor. Com o registro em dia e com comparecimento e valor anotados, o relatório passa a mostrar quanto cada anúncio rende em consulta e cirurgia.</p>
+          <span class="muda">Depende de você: registrar as pacientes de 25/11 em diante e anotar comparecimento e valor</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer>
+    <span>Preparado por GGD Growth Digital · dados fechados em 30 de novembro de 2026 · status conferido em 1º de dezembro</span>
+  </footer>
+
+</div>
+</body>
+</html>
