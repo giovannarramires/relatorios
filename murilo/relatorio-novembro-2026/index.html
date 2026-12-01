@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Prof. Murilo Soares — Perpétuo Low Ticket — Relatório de Novembro de 2026</title>
+<style>
+  :root{
+    --paper:#f4f6f5; --card:#ffffff; --ink:#12211f; --ink-soft:#46574f;
+    --line:#dfe5e2; --line-soft:#eaefec; --meta:#2f6df0; --meta-soft:#e7effd;
+    --google:#cf861a; --google-soft:#faf0dd; --accent:#127a63; --accent-soft:#e3f1ec;
+    --shadow:0 1px 2px rgba(18,33,31,.05), 0 12px 34px -18px rgba(18,33,31,.22);
+    --radius:14px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#0d1512; --card:#14201d; --ink:#e9efec; --ink-soft:#9bada6;
+      --line:#253430; --line-soft:#1c2925; --meta:#6f9dff; --meta-soft:#17263f;
+      --google:#e6a54a; --google-soft:#33260f; --accent:#48c3a0; --accent-soft:#123027;
+      --shadow:0 1px 2px rgba(0,0,0,.3), 0 16px 40px -20px rgba(0,0,0,.6);
+    }
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--paper);color:var(--ink);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:860px;margin:0 auto;padding:clamp(22px,4vw,52px) clamp(16px,4vw,36px) 60px}
+  .eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:10px}
+  h1{font-size:clamp(26px,4.4vw,38px);letter-spacing:-.02em;line-height:1.08;margin-bottom:10px;font-weight:720}
+  .lede{font-size:15.5px;color:var(--ink-soft);max-width:62ch}
+  .periodo{font-size:12.5px;color:var(--ink-soft);margin-top:12px;font-variant-numeric:tabular-nums}
+
+  /* barra de meses */
+  .meses{display:flex;flex-wrap:wrap;gap:7px;margin:22px 0 4px}
+  .mes{display:inline-flex;align-items:center;font-size:12.5px;font-weight:700;padding:6px 13px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink-soft);text-decoration:none}
+  .mes:hover{border-color:var(--accent);color:var(--accent)}
+  .mes.on{background:var(--accent);border-color:var(--accent);color:#fff}
+  .meses-nota{font-size:11.5px;color:var(--ink-soft);opacity:.8;margin-bottom:26px}
+
+  h2{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);font-weight:700;margin:0 0 14px}
+  section{margin-bottom:38px}
+  .sub{font-size:11px;letter-spacing:.07em;text-transform:uppercase;font-weight:700;margin:22px 0 10px;display:flex;align-items:center;gap:7px}
+  .sub .dot{width:9px;height:9px;border-radius:3px;display:inline-block}
+  .dot.m{background:var(--meta)} .dot.g{background:var(--google)}
+  .sub.m{color:var(--meta)} .sub.g{color:var(--google)}
+
+  /* bloco 1 */
+  .headline{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .hl{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;box-shadow:var(--shadow)}
+  .hl.g{border-color:color-mix(in srgb,var(--google) 32%,var(--line));background:linear-gradient(180deg,var(--google-soft),var(--card) 62%)}
+  .hl.m{border-color:color-mix(in srgb,var(--meta) 32%,var(--line));background:linear-gradient(180deg,var(--meta-soft),var(--card) 62%)}
+  .hl .tag{font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft)}
+  .hl .big{font-size:clamp(34px,6vw,46px);font-weight:720;letter-spacing:-.03em;line-height:1.02;margin:8px 0 2px;font-variant-numeric:tabular-nums}
+  .hl .what{font-size:14.5px;font-weight:600}
+  .hl .cost{font-size:13px;color:var(--ink-soft);margin-top:7px}
+  .hl .cost b{color:var(--ink);font-variant-numeric:tabular-nums}
+  @media (max-width:640px){.headline{grid-template-columns:1fr}}
+  .frase{font-size:15px;margin-top:14px;color:var(--ink-soft)}
+
+  /* tabelas */
+  .tw{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow-x:auto}
+  table{border-collapse:collapse;width:100%;min-width:520px;font-size:14px}
+  th,td{text-align:left;padding:11px 16px;border-bottom:1px solid var(--line-soft);vertical-align:top}
+  thead th{font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-soft);font-weight:700;white-space:nowrap}
+  tbody tr:last-child td{border-bottom:none}
+  td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  tr.tot td{border-top:2px solid var(--line);font-weight:700;background:var(--line-soft)}
+  tr.sub-row td{background:var(--line-soft);font-size:11px;letter-spacing:.07em;text-transform:uppercase;font-weight:700;color:var(--ink-soft);padding:8px 16px}
+  .muted{color:var(--ink-soft);font-size:12.5px;display:block;margin-top:2px;text-transform:none;letter-spacing:0;font-weight:400}
+  .up{color:#0c7a54;font-weight:700} .down{color:#b4541a;font-weight:700} .flat{color:var(--ink-soft);font-weight:700}
+  @media (prefers-color-scheme: dark){.up{color:#7ff0c2}.down{color:#e8955c}}
+  .st{font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:2px 8px;border-radius:999px;white-space:nowrap}
+  .st.on{color:#0c7a54;background:#d6f2e5} .st.off{color:#8a6d3b;background:var(--line-soft)}
+  @media (prefers-color-scheme: dark){.st.on{color:#7ff0c2;background:#12362a}.st.off{color:#c9b68c;background:#2a2317}}
+  td a{color:var(--accent);text-decoration:none;font-weight:700;font-size:12.5px;white-space:nowrap}
+  td a:hover{text-decoration:underline}
+
+  .nota{font-size:12.5px;color:var(--ink-soft);background:var(--card);border:1px solid var(--line);border-left:3px solid var(--google);border-radius:0 12px 12px 0;padding:13px 16px;box-shadow:var(--shadow);margin-top:12px}
+  .nota b{color:var(--ink)}
+  .nota+.nota{margin-top:9px}
+
+  /* plano */
+  .plano{display:flex;flex-direction:column;gap:11px}
+  .acao{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow);display:grid;grid-template-columns:auto 1fr;gap:0 14px}
+  .acao .num{font-size:12px;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums;padding-top:2px}
+  .acao h3{font-size:15px;font-weight:700;margin-bottom:5px}
+  .acao p{font-size:13.5px;color:var(--ink-soft)}
+  .acao .muda{margin-top:8px;font-size:12px;font-weight:700;color:var(--accent);background:var(--accent-soft);display:inline-block;padding:3px 10px;border-radius:999px}
+
+  footer{margin-top:34px;border-top:1px solid var(--line);padding-top:14px;font-size:11.5px;color:var(--ink-soft);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+  footer a{color:var(--accent);text-decoration:none;font-weight:600}
+</style></head>
+</head>
+<body>
+<div class="wrap">
+
+  <p class="eyebrow">GGD · Prof. Murilo Soares</p>
+  <h1>Novembro de 2026</h1>
+  <p class="lede">Relatório mensal da mídia do <b>Prof. Murilo Soares</b>, conta de Meta Ads do <b>perpétuo low ticket</b>: o Manual do Prequestionamento (R$ 19,90), com checkout na Ticto. Novembro foi o <b>mês do lançamento</b>. A conta inteira trabalhou para a <b>Imersão RR na Prática</b>: captação até 13/11, lembrete, a imersão em <b>14/11</b> e o carrinho da turma de <b>14 a 24/11</b>. O <b>perpétuo ficou parado o mês todo</b>. Por isso as vendas abaixo são, quase todas, da turma do lançamento. O que cada fase gastou e entregou está no bloco 2 e no bloco 3.</p>
+  <p class="periodo">Período: 1 a 30 de novembro de 2026 · 24 dias com anúncio no ar (01 a 24/11) · 19 campanhas com entrega · perpétuo sem verba · dados lidos em 01/12/2026</p>
+
+  <nav class="meses" aria-label="Meses">
+    <a class="mes" href="../relatorio-setembro-2026/">Setembro 2026</a>
+    <a class="mes" href="../relatorio-outubro-2026/">Outubro 2026</a>
+    <span class="mes on" aria-current="page">Novembro 2026</span>
+  </nav>
+  <p class="meses-nota">Clique no mês para abrir o relatório dele. Os meses anteriores ficam como foram publicados.</p>
+
+  <!-- 1 -->
+  <section>
+    <h2>1 · O mês em um número</h2>
+    <div class="headline">
+      <div class="hl m">
+        <span class="tag">Novembro · Meta Ads</span>
+        <p class="big">15</p>
+        <p class="what">vendas registradas pelo pixel: 14 da turma do lançamento e 1 do Manual</p>
+        <p class="cost">a <b>R$ 1.298,22</b> cada (todo o investimento do mês, com imposto), para um ticket médio de <b>R$ 1.240,39</b></p>
+      </div>
+      <div class="hl g">
+        <span class="tag">Novembro · retorno</span>
+        <p class="big">0,96x</p>
+        <p class="what">de retorno sobre a mídia do mês</p>
+        <p class="cost"><b>R$ 19.473,24</b> investidos viraram <b>R$ 18.605,90</b> de vendas, <b>R$ 867,34</b> abaixo do que saiu</p>
+      </div>
+    </div>
+    <p class="frase">Novembro foi o lançamento, e ele fechou o mês <b>quase empatado</b> com o que custou. A <b>captação</b> levou <b>77,2% da verba</b> e trouxe <b>582 inscrições</b> para a imersão, a <b>R$ 25,83</b> cada (com imposto). O <b>carrinho</b>, aberto de 14 a 24/11, custou <b>R$ 2.167,61</b> e trouxe <b>12 vendas e R$ 15.592,00</b>, ou <b>7,19x</b> o que se gastou só nessa fase. Outras <b>2 vendas da turma</b> (R$ 2.994,00) apareceram em anúncios da captação e <b>1 venda do Manual</b> (R$ 19,90) também. Somando outubro e novembro, o lançamento inteiro custou <b>R$ 24.495,49</b> com imposto e o pixel registrou <b>R$ 18.586,00</b> em vendas da turma: <b>0,76x</b>, antes de descontar qualquer reembolso. O <b>perpétuo não rodou</b> em novembro, e a conta está <b>sem entrega desde 24/11</b>.</p>
+    <div class="nota"><b>A partir de 12/11 o Meta passou a contar mais conversões pelo próprio aparelho do cliente.</b> Por isso o resultado informado pelo Meta sobe sem que as vendas reais mudem. Todas as vendas da turma aconteceram depois dessa data, então elas não se comparam com as vendas de outubro. Para isso precisamos do extrato da Ticto, que ainda não temos (bloco 5). As inscrições foram comparadas com outubro só até 11/11, antes da mudança.</div>
+  </section>
+
+  <!-- 2 -->
+  <section>
+    <h2>2 · Quanto foi investido</h2>
+    <div class="tw">
+      <table>
+        <thead>
+          <tr><th>Investimento</th><th class="n">Novembro</th><th class="n">Outubro</th><th class="n">Variação</th></tr>
+        </thead>
+        <tbody>
+          <tr class="sub-row"><td colspan="4">Meta Ads — conta 1498770914317901 (CA - Murilo Soares)</td></tr>
+          <tr><td>Verba em anúncio<span class="muted">o que virou entrega · 24 dias no ar, média de R$ 712,80 por dia</span></td><td class="n">R$ 17.107,30</td><td class="n">R$ 12.944,02</td><td class="n up">+32,2%</td></tr>
+          <tr><td>Imposto da plataforma<span class="muted">13,83% cobrados pelo Meta por fora da verba</span></td><td class="n">R$ 2.365,94</td><td class="n">R$ 1.790,16</td><td class="n up">+32,2%</td></tr>
+          <tr class="tot"><td>Total pago no mês</td><td class="n">R$ 19.473,24</td><td class="n">R$ 14.734,18</td><td class="n up">+32,2%</td></tr>
+          <tr class="sub-row"><td colspan="4">Como a verba se dividiu — por frente (com imposto)</td></tr>
+          <tr><td>Perpétuo low ticket<span class="muted">a campanha do Manual · pausada desde 28/10, sem entrega em novembro · 0,0% do total</span></td><td class="n">R$ 0,00</td><td class="n">R$ 4.391,95</td><td class="n down">−100%</td></tr>
+          <tr><td>Teste de página V2 × V3<span class="muted">o teste do perpétuo · pausado desde outubro · 0,0% do total</span></td><td class="n">R$ 0,00</td><td class="n">R$ 543,70</td><td class="n down">−100%</td></tr>
+          <tr><td>Seguidores<span class="muted">sem campanha no ar em novembro · 0,0% do total</span></td><td class="n">R$ 0,00</td><td class="n">R$ 4.776,28</td><td class="n down">−100%</td></tr>
+          <tr><td>Captação da Imersão RR na Prática<span class="muted">12 campanhas de inscrição, incluindo os testes de página da inscrição · 01 a 13/11 · 77,2% do total</span></td><td class="n">R$ 15.035,51</td><td class="n">R$ 4.170,33</td><td class="n up">+260,5%</td></tr>
+          <tr><td>Distribuição de conteúdo no quente<span class="muted">vídeos para quem já conhece o professor e para os inscritos · 01 a 13/11 · 5,2% do total</span></td><td class="n">R$ 1.021,70</td><td class="n">R$ 851,92</td><td class="n up">+19,9%</td></tr>
+          <tr><td>Lembrete da imersão<span class="muted">avisos para os inscritos chegarem no dia 14 · 07 a 17/11 · 6,4% do total</span></td><td class="n">R$ 1.248,42</td><td class="n">—</td><td class="n flat">novo</td></tr>
+          <tr><td>Venda da turma (carrinho)<span class="muted">anúncios de venda para inscritos, compradores e quem já engajou · 14 a 24/11 · 11,1% do total</span></td><td class="n">R$ 2.167,61</td><td class="n">—</td><td class="n flat">novo</td></tr>
+          <tr class="sub-row"><td colspan="4">Como a verba de venda se dividiu — por público (com imposto)</td></tr>
+          <tr><td>Quente 180 dias — quem já interagiu<span class="muted">o público do perpétuo · sem verba em novembro</span></td><td class="n">R$ 0,00</td><td class="n">R$ 2.961,64</td><td class="n down">−100%</td></tr>
+          <tr><td>Frio — interesse em direito do trabalho<span class="muted">sem verba em novembro</span></td><td class="n">R$ 0,00</td><td class="n">R$ 853,45</td><td class="n down">−100%</td></tr>
+          <tr><td>Frio — semelhantes (LAL)<span class="muted">sem verba em novembro</span></td><td class="n">R$ 0,00</td><td class="n">R$ 352,21</td><td class="n down">−100%</td></tr>
+          <tr><td>Frio — aberto<span class="muted">sem verba em novembro</span></td><td class="n">R$ 0,00</td><td class="n">R$ 224,64</td><td class="n down">−100%</td></tr>
+          <tr><td>Teste de página V2 × V3<span class="muted">sem verba em novembro</span></td><td class="n">R$ 0,00</td><td class="n">R$ 543,70</td><td class="n down">−100%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="nota"><b>Como ler a comparação com outubro:</b> o total subiu <b>32,2%</b>, mas o dinheiro mudou de lugar. Em outubro, <b>65,9%</b> da conta foi para perpétuo, teste de página e seguidores; em novembro, <b>nada</b> foi para essas frentes, e <b>100%</b> foi para o lançamento. A verba de venda do perpétuo, separada por público acima, ficou <b>zerada</b> o mês inteiro. A venda da turma rodou num público próprio do lançamento (inscritos dos últimos 30 dias, compradores dos últimos 60 dias e quem engajou ou viu vídeo em 90 dias), e o resultado dela está no bloco 4.</div>
+    <div class="nota"><b>Sobre o imposto:</b> esta é uma conta brasileira e o Meta cobra <b>13,83%</b> por fora da verba de mídia. Todos os custos e o retorno desta página estão calculados <b>sobre a verba com imposto</b>, que é o que sai de fato do caixa, e não sobre o valor que aparece no Gerenciador. É por isso que o retorno aqui é 0,96x e no painel do Meta aparece 1,09x.</div>
+    <div class="nota"><b>O mês teve 30 dias, mas a conta entregou em 24.</b> A captação rodou de <b>01 a 13/11</b>, a distribuição também, o lembrete de <b>07 a 17/11</b> e a venda de <b>14 a 24/11</b>. De <b>25 a 30 de novembro</b> a conta <b>não gastou nada</b>. O perpétuo do Manual seguiu pausado, como previsto em outubro.</div>
+    <div class="nota"><b>A segunda conta de anúncio seguiu fora.</b> A conta <b>753748845940767 (CA-03)</b> não veiculou nada em novembro, <b>R$ 0,00 em todos os dias do período</b>, e não entra em nenhum número deste relatório. Toda a operação aconteceu na <b>1498770914317901</b>.</div>
+  </section>
+
+  <!-- 3 -->
+  <section>
+    <h2>3 · O que isso deu</h2>
+    <div class="tw">
+      <table>
+        <thead>
+          <tr><th>Resultado</th><th class="n">Novembro</th><th class="n">Custo por resultado</th><th class="n">vs. outubro</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Vendas<span class="muted">compras registradas pelo pixel 975791790814595 · 12 da venda da turma + 2 da turma em anúncios de captação + 1 do Manual</span></td><td class="n"><b>15</b></td><td class="n"><b>R$ 1.298,22</b></td><td class="n flat">não comparável</td></tr>
+          <tr><td>Faturamento<span class="muted">valor das vendas vindas de anúncio · ticket médio R$ 1.240,39</span></td><td class="n">R$ 18.605,90</td><td class="n">retorno 0,96x</td><td class="n flat">não comparável</td></tr>
+          <tr><td>Checkouts iniciados<span class="muted">"adicionar ao carrinho", a régua da conta · o perpétuo não rodou, veja a nota abaixo</span></td><td class="n">3</td><td class="n">—</td><td class="n flat">não comparável</td></tr>
+          <tr><td>Visitas à página<span class="muted">páginas de inscrição e de venda da turma · 69,1% dos cliques chegaram a carregar a página</span></td><td class="n">3.335</td><td class="n">R$ 5,84</td><td class="n up">+175,2%</td></tr>
+          <tr><td>Cliques no link<span class="muted">sem as campanhas de seguidores, que em outubro somaram muitos cliques no perfil</span></td><td class="n">4.827</td><td class="n">R$ 4,03</td><td class="n down">−85,3%</td></tr>
+          <tr><td>Exibições e alcance<span class="muted">a mesma pessoa viu 2,28 vezes, em média</span></td><td class="n">1.182.274 · 518.933 pessoas</td><td class="n">R$ 16,47 por mil</td><td class="n down">−6,0%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="nota"><b>Quem mede checkout nesta conta é o "adicionar ao carrinho", e isso é de propósito.</b> O evento de início de checkout está <b>desligado na Ticto</b> do Manual, então o sinal que marca "esta pessoa clicou para comprar" no perpétuo é o <b>AddToCart</b>, e é ele que está na linha <i>Checkouts iniciados</i>. Em novembro o perpétuo não rodou, por isso foram só <b>3</b>. Esses 3 <b>não são carrinhos abandonados</b>. O checkout da turma registrou outro sinal, o <b>início de checkout: 114</b> no mês, sendo <b>98</b> na campanha de venda, que terminou em <b>12 compras</b> (12,2%). Eles aparecem aqui só como informação da plataforma e não entram na linha da tabela, porque a régua da conta é o AddToCart.</div>
+    <div class="nota"><b>As visitas voltaram a ser medidas, mas não nas páginas do Manual.</b> Em novembro os anúncios levaram para as páginas da imersão e do carrinho, que medem normalmente: <b>69,1% dos cliques</b> viraram visita, contra 26,0% no perpétuo em outubro, quando a medição das páginas do Manual falhou. As 3 páginas de venda do Manual (<b>lp.profmurilosoares.com.br</b>, <b>/v2-sb/</b> e <b>/v3/</b>) <b>continuam</b>, na conferência de <b>01/12</b>, carregando o código de medição por um endereço que não funciona. Isso não afetou novembro, porque o perpétuo estava parado, mas afeta a volta dele. A correção está no bloco 5.</div>
+    <div class="nota"><b>A leitura em uma frase:</b> <b>a captação trouxe volume e o carrinho pagou a própria fase, mas não o lançamento inteiro.</b> A inscrição saiu a <b>R$ 25,83</b> com imposto, acima dos <b>R$ 23,70</b> de outubro e longe da meta de R$ 11,50 sem imposto (R$ 13,09 com imposto). Das pessoas que chegaram à página de inscrição, <b>20,4%</b> se inscreveram. Na venda, cada R$ 1 investido no carrinho voltou R$ 7,19, mas o carrinho fechou com <b>14 vendas da turma para 758 inscritos</b> no lançamento inteiro (1,8%).</div>
+    <div class="nota"><b>A frequência virou assunto, agora no carrinho.</b> A venda falou com um público pequeno, de <b>8.044 pessoas</b>, que viram o anúncio <b>4,92 vezes</b> em 11 dias. Metade das vendas (<b>6 de 12</b>) veio nos <b>3 primeiros dias</b> (14 a 16/11), com <b>R$ 8,46 de volta para cada R$ 1</b>. Nos 8 dias seguintes vieram as outras 6, com <b>R$ 5,98 para cada R$ 1</b>. O lembrete chegou a <b>4,88 exibições por pessoa</b> no público de inscritos.</div>
+    <div class="nota"><b>O que as outras frentes entregaram.</b> A tabela acima é a conta inteira. <b>Captação (R$ 15.035,51, 01 a 13/11):</b> <b>582 inscrições</b> pelo pixel, a <b>R$ 25,83</b> com imposto. Até 11/11, antes da mudança de medição do Meta, foram <b>525 a R$ 25,93</b>, contra <b>176 a R$ 23,70</b> em outubro. A inscrição ficou <b>9,4% mais cara</b>. Somando outubro e novembro, o lançamento teve <b>758 inscrições</b>. <b>Lembrete (R$ 1.248,42):</b> avisos de 07 a 14/11 e um alcance extra de R$ 113,09 em 16 e 17/11, depois da imersão; não tem venda própria para medir. <b>Distribuição (R$ 1.021,70):</b> <b>129.190 exibições</b> e <b>89.281 visualizações de vídeo</b> no público quente e nos inscritos. <b>Seguidores:</b> <b>sem verba</b> em novembro, então não há ganho por anúncio para medir.</div>
+    <div class="nota"><b>O que ficou de fora e por quê — o faturamento oficial é o da Ticto, e ele não está nesta página.</b> Todos os números de venda e de receita acima são <b>o que o pixel do Meta enxerga</b>, com a atribuição do Meta, e as 14 vendas da turma são <b>posteriores a 12/11</b>, quando o Meta passou a contar mais conversões. A <b>Ticto segue sem conexão com o nosso leitor de dados</b>, então não há como conferir venda a venda nem descontar reembolso, chargeback, parcela ou Pix/boleto não pago. Trate <b>15 vendas e R$ 18.605,90</b> como a medida da mídia, não como o extrato da Ticto. As inscrições têm uma conferência parcial: a <b>planilha de leads com UTM</b>, que começou a gravar em <b>09/11</b>, guardou <b>284 inscrições</b>; o pixel contou <b>307</b> de 09 a 13/11. A diferença é pequena e não muda a leitura.</div>
+    <div class="nota"><b>Uma comparação com o ano passado não existe:</b> a leitura desta conta no nosso sistema começa em <b>fevereiro de 2026</b> e a gestão da GGD começou em <b>26 de setembro de 2026</b>. Não há novembro de 2025 medido para colocar lado a lado. A partir de 2027 esta linha passa a ter o mesmo mês do ano anterior.</div>
+  </section>
+
+  <!-- 4 -->
+  <section>
+    <h2>4 · O que funcionou e o que saiu</h2>
+
+    <p class="sub m"><span class="dot m"></span>Os 4 públicos do mês e o teste de página</p>
+    <div class="tw">
+      <table>
+        <thead>
+          <tr><th>Público</th><th class="n">Verba c/ imposto</th><th class="n">Vendas</th><th class="n">Custo por venda</th><th class="n">Retorno</th><th>Status hoje</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><b>Quente 180 dias · quem já interagiu</b><span class="muted">sem verba do perpétuo em novembro</span></td><td class="n">R$ 0,00</td><td class="n">0</td><td class="n">—</td><td class="n">—</td><td><span class="st off">Pausado</span></td></tr>
+          <tr><td>Frio · interesse em direito do trabalho<span class="muted">sem verba do perpétuo em novembro</span></td><td class="n">R$ 0,00</td><td class="n">0</td><td class="n">—</td><td class="n">—</td><td><span class="st off">Pausado</span></td></tr>
+          <tr><td>Frio · semelhantes (LAL)<span class="muted">sem verba do perpétuo em novembro</span></td><td class="n">R$ 0,00</td><td class="n">0</td><td class="n">—</td><td class="n">—</td><td><span class="st off">Pausado</span></td></tr>
+          <tr><td>Frio · aberto<span class="muted">sem verba do perpétuo em novembro</span></td><td class="n">R$ 0,00</td><td class="n">0</td><td class="n">—</td><td class="n">—</td><td><span class="st off">Pausado</span></td></tr>
+          <tr><td>Teste de página V2 × V3<span class="muted">sem verba em novembro</span></td><td class="n">R$ 0,00</td><td class="n">0</td><td class="n">—</td><td class="n">—</td><td><span class="st off">Pausado</span></td></tr>
+          <tr class="tot"><td>Os públicos e o teste — novembro</td><td class="n">R$ 0,00</td><td class="n">0</td><td class="n">—</td><td class="n">—</td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="nota"><b>Não houve dado do perpétuo em novembro.</b> A campanha do Manual está <b>pausada desde 28/10</b> e não gastou nada no mês, então os públicos do perpétuo ficaram sem venda para medir. Na <b>captação</b>, a mesma divisão de quente e frio repetiu o que outubro mostrou no perpétuo. O <b>quente</b> (quem já interagiu com o perfil, assistiu aos vídeos ou está nas listas de leads, compradores e visitantes do site) ficou com <b>40,3% da verba</b> e fez <b>274 inscrições a R$ 22,10</b>. O <b>frio</b> (semelhantes, Advantage+ aberto e Advantage+ com interesse trabalhista) ficou com <b>59,7%</b> e fez <b>308 a R$ 29,16</b>. O mais barato foi o <b>quente de 180 dias</b>, com <b>149 a R$ 20,24</b>; o mais caro, os <b>semelhantes de compradores do Manual</b>, com <b>22 a R$ 43,91</b>. Todos estão <b>pausados</b>.</div>
+    <div class="nota"><b>O teste de página do perpétuo não rodou, mas a captação testou páginas.</b> Com os mesmos melhores criativos, a página de inscrição principal fez <b>120 inscrições a R$ 23,40</b>, a <b>V3</b> fez <b>69 a R$ 25,46</b>, a versão <b>TRT</b> fez <b>47 a R$ 29,36</b> e a <b>V2</b> fez <b>32 a R$ 36,95</b> (todos com imposto). A página principal ganhou, e a V2 ficou como a mais cara. Todas estão <b>pausadas</b>.</div>
+
+    <p class="sub g"><span class="dot g"></span>Os 5 criativos que mais venderam</p>
+    <div class="tw">
+      <table>
+        <thead>
+          <tr><th>Criativo</th><th class="n">Verba c/ imposto</th><th class="n">Vendas</th><th class="n">Custo por venda</th><th class="n">Retorno</th><th>Status hoje</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><b>AD01 · Black turma especial</b><span class="muted">vídeo · o que mais vendeu no carrinho · 27,2% da verba de venda e 5 das 12 vendas</span></td><td class="n">R$ 588,90</td><td class="n"><b>5</b></td><td class="n"><b>R$ 117,78</b></td><td class="n"><b>11,19x</b></td><td><span class="st off">Pausado</span></td></tr>
+          <tr><td><b>AD03 · Antes de elaborar o RR</b><span class="muted">vídeo · a maior verba da venda, com 3 vendas</span></td><td class="n">R$ 606,90</td><td class="n"><b>3</b></td><td class="n">R$ 202,30</td><td class="n">5,34x</td><td><span class="st off">Pausado</span></td></tr>
+          <tr><td>EST03 · remarketing<span class="muted">estático · o melhor retorno do carrinho, com pouca verba</span></td><td class="n">R$ 225,75</td><td class="n">2</td><td class="n">R$ 112,87</td><td class="n">12,27x</td><td><span class="st off">Pausado</span></td></tr>
+          <tr><td>AD04 · Antes e depois<span class="muted">vídeo · 1 venda</span></td><td class="n">R$ 306,29</td><td class="n">1</td><td class="n">R$ 306,29</td><td class="n">4,89x</td><td><span class="st off">Pausado</span></td></tr>
+          <tr><td>AD02 · Muito mais que um curso<span class="muted">vídeo · 1 venda</span></td><td class="n">R$ 263,22</td><td class="n">1</td><td class="n">R$ 263,22</td><td class="n">5,69x</td><td><span class="st off">Pausado</span></td></tr>
+          <tr class="tot"><td>Os 5 — 91,9% da verba de venda e as 12 vendas do carrinho</td><td class="n">R$ 1.991,06</td><td class="n">12</td><td class="n">R$ 165,92</td><td class="n">7,83x</td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="nota"><b>No carrinho, vídeo e imagem empataram no retorno.</b> Os vídeos ficaram com <b>81,4% do dinheiro</b> da venda (R$ 1.765,31) e fizeram <b>10 das 12 vendas</b>, com retorno de <b>7,26x</b>. Os estáticos de remarketing ficaram com <b>16,3%</b> (R$ 353,33), fizeram <b>2 vendas</b> e devolveram <b>7,84x</b>. Com 2 vendas de um lado, uma venda muda o resultado; a leitura é que <b>as duas peças servem</b> para o carrinho. Os criativos do perpétuo (VIDEO_AD03, VIDEO_AD01 e os estáticos) <b>não receberam verba</b> em novembro e seguem <b>pausados</b>.</div>
+    <div class="nota"><b>O que saiu, e por quê.</b> No carrinho, os estáticos <b>EST02</b>, <b>EST04</b> e <b>EST01 (vagas abertas)</b> e a peça de <b>penúltimo dia</b> somaram <b>R$ 176,55</b> com imposto <b>sem nenhuma venda</b> (todos pausados). Na captação, as peças que ficaram caras foram cortadas no caminho: o <b>AD7</b> (27 inscrições a R$ 35,45), o <b>AD9</b> e os carrosséis <b>CVAL9</b> e <b>CVAL10</b> (4 e 0 inscrições). Todas as campanhas do lançamento estão <b>pausadas</b> desde 24/11.</div>
+    <div class="nota"><b>Na captação, as duas peças de outubro se confirmaram, e entrou uma melhor.</b> O <b>vídeo AD15</b>, de Súmula 126 com a legenda de honorários, fez <b>148 inscrições a R$ 18,27</b> com imposto e ainda foi o anúncio de <b>1 venda da turma</b> (pausado). O <b>vídeo AD12</b> fez <b>92 a R$ 22,13</b> (pausado) e o <b>carrossel CVAL2</b>, <b>81 a R$ 26,31</b> (pausado). O <b>carrossel CARR13</b> fez <b>58 a R$ 24,11</b> (pausado). Súmula 126 foi o assunto que mais trouxe inscrição no lançamento inteiro.</div>
+
+    <p class="sub m"><span class="dot m"></span>Novembro teve desgaste no público quente</p>
+    <div class="nota"><b>O desgaste apareceu no público pequeno do carrinho e do lembrete</b>, mais do que numa peça específica. A venda chegou a <b>4,92 exibições por pessoa</b> e o lembrete a <b>4,88</b>, e o retorno do carrinho caiu de <b>8,46x nos 3 primeiros dias para 5,98x nos 8 seguintes</b>. Na captação, a inscrição foi de cerca de <b>R$ 20 com imposto</b> nos primeiros dias para <b>R$ 39</b> em 12/11, conforme a verba diária subiu. Nenhum criativo foi desligado só por isso: as campanhas foram encerradas no fim de cada fase. Hoje todas as peças da conta estão <b>pausadas</b> ou <b>sem entrega</b>.</div>
+  </section>
+
+  <!-- 5 -->
+  <section>
+    <h2>5 · O que vem em dezembro</h2>
+    <div class="plano">
+
+      <div class="acao">
+        <span class="num">01</span>
+        <div>
+          <h3>Religar o perpétuo só no quente, com vídeo novo</h3>
+          <p>O carrinho fechou em <b>24/11</b> e a conta está <b>sem entrega</b> desde então. O plano de outubro continua de pé: o perpétuo volta <b>só no público quente de 180 dias</b>, o único acima de 1x em setembro e outubro, e com <b>2 a 3 vídeos novos</b>, porque os dois vídeos que venderam são os mesmos desde setembro. O <b>frio</b> só volta com novo teste. Os vídeos de Súmula 126, que foram os mais fortes do lançamento, são o ponto de partida para os novos.</p>
+          <span class="muda">Verba: de R$ 0/dia para cerca de R$ 105/dia com imposto, o ritmo do quente em outubro</span>
+        </div>
+      </div>
+
+      <div class="acao">
+        <span class="num">02</span>
+        <div>
+          <h3>Fechar a conta do lançamento com a Ticto</h3>
+          <p>As <b>15 vendas</b> e os <b>R$ 18.605,90</b> desta página são o que o <b>pixel do Meta</b> enxerga, e as da turma são todas posteriores a 12/11, quando o Meta passou a contar mais conversões. Só o <b>relatório de vendas da Ticto</b> diz quanto do lançamento entrou de fato, descontando reembolso, chargeback, parcela e Pix/boleto não pago. Esse é o número que decide se o próximo lançamento repete o formato. O pedido está aberto desde setembro.</p>
+          <span class="muda">Depende de você: liberar o acesso de leitura da Ticto · sem mudança de verba</span>
+        </div>
+      </div>
+
+      <div class="acao">
+        <span class="num">03</span>
+        <div>
+          <h3>Consertar a medição das 3 páginas de venda antes de o perpétuo voltar</h3>
+          <p>Na conferência de <b>01/12</b>, as páginas <b>lp.profmurilosoares.com.br</b>, <b>/v2-sb/</b> e <b>/v3/</b> continuam carregando o código de medição por um endereço com problema. Sem o conserto, não dá para saber quantas pessoas chegam à página nem onde elas desistem. As vendas seguem medidas pela Ticto. A <a href="../correcao-gtm-lp/" style="color:var(--accent)">página com o passo a passo</a> já está pronta para quem cuida do site.</p>
+          <span class="muda">Depende de você: passar a correção a quem cuida do site · sem mudança de verba</span>
+        </div>
+      </div>
+
+      <div class="acao">
+        <span class="num">04</span>
+        <div>
+          <h3>Preparar o próximo lançamento com o que novembro ensinou</h3>
+          <p>O próximo ciclo começa pelo que funcionou: <b>Súmula 126</b> como tema, a legenda de <b>honorários</b>, o <b>quente de 180 dias</b> e as <b>listas</b> como base, e a <b>página de inscrição principal</b>. A melhora prioritária é a página: hoje <b>1 em cada 5</b> visitantes se inscreve, e cada ponto a mais de conversão vale cerca de <b>37 inscrições</b> com a mesma verba. A <b>lista de inscritos com UTM</b> fica guardada para o remarketing do próximo carrinho.</p>
+          <span class="muda">Estrutura: plano do próximo lançamento em dezembro · sem verba nova de captação até a data ser definida</span>
+        </div>
+      </div>
+
+      <div class="acao">
+        <span class="num">05</span>
+        <div>
+          <h3>Seguidores e distribuição seguem parados</h3>
+          <p>Seguidores levou <b>R$ 4.776,28</b> em outubro sem ganho medido por anúncio e ficou parado em novembro. A distribuição cumpriu o papel de aquecer o público do lançamento e também está sem entrega. Nossa recomendação é <b>não religar nenhuma das duas</b> até haver data para o próximo lançamento. Até lá, o perfil cresce pelo conteúdo orgânico, e os públicos de quem assistiu aos vídeos do Instagram ficam prontos para a próxima captação.</p>
+          <span class="muda">Verba: R$ 0/dia em seguidores e distribuição em dezembro</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer>
+    <span>Preparado por GGD Growth Digital · investimento e resultados pelo Meta Ads (conta 1498770914317901, pixel 975791790814595) · dados fechados em 30 de novembro de 2026</span>
+  </footer>
+
+</div>
+</body>
+</html>
