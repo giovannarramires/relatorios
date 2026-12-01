@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Alarcon — Relatório de Novembro de 2026</title>
+<style>
+  :root{
+    --paper:#f4f6f5; --card:#ffffff; --ink:#12211f; --ink-soft:#46574f;
+    --line:#dfe5e2; --line-soft:#eaefec; --meta:#2f6df0; --meta-soft:#e7effd;
+    --google:#cf861a; --google-soft:#faf0dd; --accent:#127a63; --accent-soft:#e3f1ec;
+    --shadow:0 1px 2px rgba(18,33,31,.05), 0 12px 34px -18px rgba(18,33,31,.22);
+    --radius:14px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#0d1512; --card:#14201d; --ink:#e9efec; --ink-soft:#9bada6;
+      --line:#253430; --line-soft:#1c2925; --meta:#6f9dff; --meta-soft:#17263f;
+      --google:#e6a54a; --google-soft:#33260f; --accent:#48c3a0; --accent-soft:#123027;
+      --shadow:0 1px 2px rgba(0,0,0,.3), 0 16px 40px -20px rgba(0,0,0,.6);
+    }
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--paper);color:var(--ink);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:860px;margin:0 auto;padding:clamp(22px,4vw,52px) clamp(16px,4vw,36px) 60px}
+  .eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:10px}
+  h1{font-size:clamp(26px,4.4vw,38px);letter-spacing:-.02em;line-height:1.08;margin-bottom:10px;font-weight:720}
+  .lede{font-size:15.5px;color:var(--ink-soft);max-width:62ch}
+  .periodo{font-size:12.5px;color:var(--ink-soft);margin-top:12px;font-variant-numeric:tabular-nums}
+
+  /* barra de meses */
+  .meses{display:flex;flex-wrap:wrap;gap:7px;margin:22px 0 4px}
+  .mes{display:inline-flex;align-items:center;font-size:12.5px;font-weight:700;padding:6px 13px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink-soft);text-decoration:none}
+  .mes:hover{border-color:var(--accent);color:var(--accent)}
+  .mes.on{background:var(--accent);border-color:var(--accent);color:#fff}
+  .meses-nota{font-size:11.5px;color:var(--ink-soft);opacity:.8;margin-bottom:26px}
+
+  h2{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);font-weight:700;margin:0 0 14px}
+  section{margin-bottom:38px}
+  .sub{font-size:11px;letter-spacing:.07em;text-transform:uppercase;font-weight:700;margin:22px 0 10px;display:flex;align-items:center;gap:7px}
+  .sub .dot{width:9px;height:9px;border-radius:3px;display:inline-block}
+  .dot.m{background:var(--meta)} .dot.g{background:var(--google)}
+  .sub.m{color:var(--meta)} .sub.g{color:var(--google)}
+
+  /* bloco 1 */
+  .headline{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .hl{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;box-shadow:var(--shadow)}
+  .hl.g{border-color:color-mix(in srgb,var(--google) 32%,var(--line));background:linear-gradient(180deg,var(--google-soft),var(--card) 62%)}
+  .hl.m{border-color:color-mix(in srgb,var(--meta) 32%,var(--line));background:linear-gradient(180deg,var(--meta-soft),var(--card) 62%)}
+  .hl .tag{font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft)}
+  .hl .big{font-size:clamp(34px,6vw,46px);font-weight:720;letter-spacing:-.03em;line-height:1.02;margin:8px 0 2px;font-variant-numeric:tabular-nums}
+  .hl .what{font-size:14.5px;font-weight:600}
+  .hl .cost{font-size:13px;color:var(--ink-soft);margin-top:7px}
+  .hl .cost b{color:var(--ink);font-variant-numeric:tabular-nums}
+  @media (max-width:640px){.headline{grid-template-columns:1fr}}
+  .frase{font-size:15px;margin-top:14px;color:var(--ink-soft)}
+
+  /* tabelas */
+  .tw{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow-x:auto}
+  table{border-collapse:collapse;width:100%;min-width:520px;font-size:14px}
+  th,td{text-align:left;padding:11px 16px;border-bottom:1px solid var(--line-soft);vertical-align:top}
+  thead th{font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-soft);font-weight:700;white-space:nowrap}
+  tbody tr:last-child td{border-bottom:none}
+  td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  tr.tot td{border-top:2px solid var(--line);font-weight:700;background:var(--line-soft)}
+  tr.sub-row td{background:var(--line-soft);font-size:11px;letter-spacing:.07em;text-transform:uppercase;font-weight:700;color:var(--ink-soft);padding:8px 16px}
+  .muted{color:var(--ink-soft);font-size:12.5px;display:block;margin-top:2px;text-transform:none;letter-spacing:0;font-weight:400}
+  .up{color:#0c7a54;font-weight:700} .down{color:#b4541a;font-weight:700} .flat{color:var(--ink-soft);font-weight:700}
+  @media (prefers-color-scheme: dark){.up{color:#7ff0c2}.down{color:#e8955c}}
+  .st{font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:2px 8px;border-radius:999px;white-space:nowrap}
+  .st.on{color:#0c7a54;background:#d6f2e5} .st.off{color:#8a6d3b;background:var(--line-soft)}
+  @media (prefers-color-scheme: dark){.st.on{color:#7ff0c2;background:#12362a}.st.off{color:#c9b68c;background:#2a2317}}
+  td a{color:var(--accent);text-decoration:none;font-weight:700;font-size:12.5px;white-space:nowrap}
+  td a:hover{text-decoration:underline}
+
+  .nota{font-size:12.5px;color:var(--ink-soft);background:var(--card);border:1px solid var(--line);border-left:3px solid var(--google);border-radius:0 12px 12px 0;padding:13px 16px;box-shadow:var(--shadow);margin-top:12px}
+  .nota b{color:var(--ink)}
+  .nota+.nota{margin-top:9px}
+
+  /* plano */
+  .plano{display:flex;flex-direction:column;gap:11px}
+  .acao{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow);display:grid;grid-template-columns:auto 1fr;gap:0 14px}
+  .acao .num{font-size:12px;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums;padding-top:2px}
+  .acao h3{font-size:15px;font-weight:700;margin-bottom:5px}
+  .acao p{font-size:13.5px;color:var(--ink-soft)}
+  .acao .muda{margin-top:8px;font-size:12px;font-weight:700;color:var(--accent);background:var(--accent-soft);display:inline-block;padding:3px 10px;border-radius:999px}
+
+  footer{margin-top:34px;border-top:1px solid var(--line);padding-top:14px;font-size:11.5px;color:var(--ink-soft);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+  footer a{color:var(--accent);text-decoration:none;font-weight:600}
+</style></head>
+<body>
+<div class="wrap">
+
+  <p class="eyebrow">GGD · Alarcon</p>
+  <h1>Novembro de 2026</h1>
+  <p class="lede">Relatório mensal da mídia da <b>Alarcon Preparação Física</b> — preparação física e consultoria esportiva, com as campanhas levando gente para conversar no <b>Direct do @alarconpreparacaofisica</b> e no WhatsApp. Em novembro só o <b>Meta</b> (Instagram e Facebook) entregou anúncio — a conta não tem Google Ads em gestão.</p>
+  <p class="periodo">Período: 1 a 30 de novembro de 2026 · 30 dias com anúncio no ar, sem nenhum dia parado · status das peças lido em 01/12/2026</p>
+
+  <nav class="meses" aria-label="Meses">
+    <a class="mes" href="../relatorio-setembro-2026/">Setembro 2026</a>
+    <a class="mes" href="../relatorio-outubro-2026/">Outubro 2026</a>
+    <span class="mes on" aria-current="page">Novembro 2026</span>
+  </nav>
+  <p class="meses-nota">Os meses anteriores ficam clicáveis aqui. O histórico mês a mês de 2025 e 2026 continua no <a class="mes" href="../" style="padding:2px 9px">dashboard de controle</a>.</p>
+
+  <!-- 1 -->
+  <section>
+    <h2>1 · O mês em um número</h2>
+    <div class="headline">
+      <div class="hl m">
+        <span class="tag">Meta · mensagem no Direct e WhatsApp</span>
+        <p class="big">53</p>
+        <p class="what">conversas iniciadas</p>
+        <p class="cost">a <b>R$ 12,82</b> cada em verba de anúncio — <b>R$ 14,60</b> contando o imposto</p>
+      </div>
+      <div class="hl g">
+        <span class="tag">Meta · frente de alcance</span>
+        <p class="big">19.780</p>
+        <p class="what">exibições para apresentar o trabalho</p>
+        <p class="cost">com <b>R$ 136,78</b> de verba — essa frente é medida por aparecer, não por conversa</p>
+      </div>
+    </div>
+    <p class="frase">Novembro saiu do caixa em <b>R$ 773,57</b>, tudo no Meta — praticamente o mesmo valor de outubro. Esse dinheiro abriu <b>53 conversas novas</b> com gente interessada, <b>59% menos que outubro</b> (128), e cada conversa ficou bem mais cara: <b>R$ 12,82</b> contra R$ 5,29. O mês teve dois tempos: a <b>Black da consultoria</b>, de 03 a 13/11, concentrou 76% da verba e <b>42 das 53 conversas</b>; depois dela a conta ficou só com um post de perfil, a cerca de R$ 5,70 por dia. Novembro é o mês mais caro da conta, e a comparação com o ano passado mostra isso: em <b>novembro de 2025</b> a conta investiu <b>R$ 1.603,50</b> em mídia para abrir <b>100 conversas</b> a <b>R$ 16,04</b> cada. Ou seja: com <b>58% menos verba</b>, novembro de 2026 entregou 47% menos conversas, com cada uma saindo <b>20% mais barata</b>. <b>Quantas dessas 53 conversas viraram aluno ou consultoria vendida, este relatório não afirma</b> — essa leitura acontece no seu Direct e no seu WhatsApp, e está explicada no bloco 3.</p>
+  </section>
+
+  <!-- 2 -->
+  <section>
+    <h2>2 · Quanto foi investido</h2>
+    <div class="tw">
+      <table>
+        <thead>
+          <tr><th>Investimento</th><th class="n">Novembro</th><th class="n">Outubro</th><th class="n">Variação</th></tr>
+        </thead>
+        <tbody>
+          <tr class="sub-row"><td colspan="4">Meta Ads — conta CA-Alarcon · 3553771504851630</td></tr>
+          <tr><td>Verba em anúncio<span class="muted">o que virou entrega</span></td><td class="n">R$ 679,58</td><td class="n">R$ 677,44</td><td class="n flat">+0,3%</td></tr>
+          <tr><td>Impostos da plataforma<span class="muted">13,83% cobrados por dentro</span></td><td class="n">R$ 93,99</td><td class="n">R$ 93,69</td><td class="n flat">+0,3%</td></tr>
+          <tr class="tot"><td>Total pago no Meta</td><td class="n">R$ 773,57</td><td class="n">R$ 771,13</td><td class="n flat">+0,3%</td></tr>
+          <tr class="sub-row"><td colspan="4">Como a verba se dividiu entre as duas frentes</td></tr>
+          <tr><td>Mensagem no Direct e WhatsApp<span class="muted">a frente que tem a responsabilidade de abrir conversa — em novembro, quase toda na Black</span></td><td class="n">R$ 542,80</td><td class="n">R$ 289,04</td><td class="n up">+87,8%</td></tr>
+          <tr><td>Alcance e distribuição<span class="muted">a frente que apresenta o trabalho a quem ainda não conhece — inclui o post de perfil que rodou a partir de 13/11</span></td><td class="n">R$ 136,78</td><td class="n">R$ 388,40</td><td class="n down">−64,8%</td></tr>
+          <tr class="tot"><td>Total do mês em verba de anúncio</td><td class="n">R$ 679,58</td><td class="n">R$ 677,44</td><td class="n flat">+0,3%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="nota"><b>Por que o mês fechou no mesmo valor de outubro, e não na base combinada:</b> a reunião de 08/10 combinou uma base de <b>R$ 1.200 no mês</b> a partir de novembro, com a conta subindo para R$ 40 por dia na Black. A Black abriu em 03/11 e chegou a <b>R$ 137,68 num só dia</b> (04/11), mas foi <b>pausada em 13/11</b>. Dali até o fim do mês, a conta rodou só com um post de perfil, a cerca de <b>R$ 5,70 por dia</b>. Por isso a verba de anúncio fechou em R$ 679,58, cerca de 57% da base. Se a Black foi pausada porque as vagas fecharam, essa informação não chegou aos nossos registros.</div>
+    <div class="nota"><b>O mês teve três tempos bem diferentes, e vale olhar separado:</b> em <b>01 e 02/11</b>, ainda na rotina de outubro, foram R$ 63,29 e 2 conversas; de <b>03 a 13/11</b>, com a Black no ar, R$ 519,19 e <b>42 conversas</b> (<b>R$ 12,36</b> cada); de <b>14 a 30/11</b>, só com o post de perfil, R$ 97,10 e 9 conversas (<b>R$ 10,79</b> cada). O resultado do mês é, na prática, o resultado da Black — o bloco 4 mostra o que funcionou nela.</div>
+    <div class="nota"><b>O imposto da plataforma:</b> o Meta cobra <b>13,83% por dentro</b> da verba (ISS + IOF) — de cada R$ 100 que saem do caixa, R$ 87,85 viram entrega de anúncio. É por isso que o investimento aparece sempre em duas linhas aqui, e é a mesma régua usada no dashboard de controle da conta.</div>
+    <div class="nota"><b>Não há Google Ads nesta conta.</b> Toda a verba de novembro foi no Meta. Esta seção continua na página todos os meses — se um dia entrar um segundo canal, ele aparece aqui lado a lado.</div>
+  </section>
+
+  <!-- 3 -->
+  <section>
+    <h2>3 · O que isso deu</h2>
+    <div class="tw">
+      <table>
+        <thead>
+          <tr><th>Resultado</th><th class="n">Novembro</th><th class="n">Custo por resultado</th><th class="n">vs. outubro</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Conversas iniciadas<span class="muted">a régua desta conta — conversa nova no Direct ou no WhatsApp, janela de 7 dias</span></td><td class="n"><b>53</b></td><td class="n"><b>R$ 12,82</b></td><td class="n down">−59% · custo +142%</td></tr>
+          <tr><td>Alunos e consultorias fechadas<span class="muted">o que a conversa vira depois</span></td><td class="n"><b>não medido</b></td><td class="n">—</td><td class="n flat">ver nota abaixo</td></tr>
+          <tr><td>Mensagens trocadas no total<span class="muted">todas as conexões por mensagem, não só as primeiras</span></td><td class="n">79</td><td class="n">R$ 8,60</td><td class="n down">−46% · custo +87%</td></tr>
+          <tr><td>Cliques no anúncio<span class="muted">quem tocou na peça</span></td><td class="n">782</td><td class="n">R$ 0,87</td><td class="n down">−6% · custo +6%</td></tr>
+          <tr><td>Cliques que abriram o destino<span class="muted">quem seguiu até o perfil ou a conversa</span></td><td class="n">292</td><td class="n">R$ 2,33</td><td class="n up">+29% · custo −22%</td></tr>
+          <tr><td>Exibições do anúncio<span class="muted">quantas vezes a peça apareceu · alcance aproximado de 30.579 pessoas</span></td><td class="n">61.207</td><td class="n">R$ 11,10 por mil</td><td class="n down">−65% · CPM +189%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="nota"><b>O que ficou de fora e por quê.</b> A régua combinada desta conta é <b>conversa iniciada</b> — e essa está medida, são as 53 acima. O que a mídia <b>não</b> consegue ver é o passo seguinte: quantas dessas conversas viraram <b>aluno matriculado ou consultoria paga</b>. Isso acontece dentro do seu Direct e do seu WhatsApp, em conversa humana, e não existe nenhuma ferramenta nossa ligada ali. O plano de outubro pedia o <b>número de vagas da Black</b> e o total de <b>consultorias fechadas por semana</b>, mas <b>nenhum desses números entrou nos nossos registros até o fechamento deste relatório</b>. <b>Por isso novembro também é publicado sem número de venda e sem custo por venda:</b> preferimos entregar o relatório sem esse número a entregá-lo com um número inventado. <b>O que falta para fechar:</b> passar quantas consultorias a Black fechou — com isso a gente calcula o custo por aluno da Black de 2026 e compara com as anteriores.</div>
+    <div class="nota"><b>O recado honesto dos números de novembro:</b> a conversa ficou <b>2,4 vezes mais cara</b> que em outubro, por dois motivos. Primeiro, novembro é o mês mais caro da conta — a Black disputa espaço com todo mundo anunciando, e o custo por mil exibições quase triplicou (de R$ 3,84 para <b>R$ 11,10</b>). Segundo, o anúncio flexível de 10 vídeos, que fazia conversa a R$ 3,04 em outubro, foi <b>pausado em 03/11</b>, quando a Black entrou. Mesmo assim, a Black de 2026 saiu bem mais barata que a de 2025: <b>R$ 12,40 por conversa</b> na campanha da Black, contra <b>R$ 19,80</b> na Black do ano passado.</div>
+    <div class="nota"><b>Uma linha que melhorou: a conversa andou mais.</b> Foram 53 conversas novas e 79 conexões por mensagem no total: <b>1,49 por conversa</b>, contra 1,15 em outubro e 1,19 em setembro. A melhora coincide com a oferta da Black escrita na saudação: a pessoa já chegava com um motivo para seguir conversando.</div>
+    <div class="nota"><b>A comparação com o ano passado, que é a mais importante aqui:</b> novembro de 2025 teve <b>R$ 1.603,50</b> de mídia, <b>184.015 exibições</b> e <b>100 conversas</b> a <b>R$ 16,04</b>. Novembro de 2026 teve <b>R$ 679,58</b>, <b>61.207 exibições</b> e <b>53 conversas</b> a <b>R$ 12,82</b>. Menos da metade da verba, 47 conversas a menos — e cada uma <b>20% mais barata</b>.</div>
+  </section>
+
+  <!-- 4 -->
+  <section>
+    <h2>4 · O que funcionou e o que saiu</h2>
+
+    <p class="sub m"><span class="dot m"></span>Mensagem no Direct e WhatsApp — a frente que traz a conversa</p>
+    <div class="tw">
+      <table>
+        <thead>
+          <tr><th>Peça</th><th class="n">Verba</th><th class="n">Exibições</th><th class="n">Cliques</th><th class="n">Conversas</th><th class="n">Custo por conversa</th><th>Status</th><th>Post</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><b>Black · Playoffs + Convite</b><span class="muted">o vídeo que mais trouxe conversa na Black — 2 públicos, entrou na segunda leva da Black</span></td><td class="n">R$ 121,09</td><td class="n">9.338</td><td class="n">184</td><td class="n"><b>19</b></td><td class="n"><b>R$ 6,37</b></td><td><span class="st off">Pausado</span></td><td><a href="https://www.instagram.com/p/DfgMR5ysBh_/" target="_blank" rel="noopener">ver ↗</a></td></tr>
+          <tr><td><b>Black · Seu esporte + Lesão</b><span class="muted">a conversa mais barata da Black — 2 públicos, entrou na segunda leva da Black</span></td><td class="n">R$ 38,49</td><td class="n">3.057</td><td class="n">65</td><td class="n"><b>8</b></td><td class="n"><b>R$ 4,81</b></td><td><span class="st off">Pausado</span></td><td><a href="https://www.instagram.com/p/DfgMIbcMfQn/" target="_blank" rel="noopener">ver ↗</a></td></tr>
+          <tr><td>Black · Especialidade de treino<span class="muted">da primeira leva da Black — 4 públicos</span></td><td class="n">R$ 95,51</td><td class="n">6.911</td><td class="n">22</td><td class="n">9</td><td class="n">R$ 10,61</td><td><span class="st off">Pausado</span></td><td><a href="https://www.instagram.com/p/DfSs0yxs1nc/" target="_blank" rel="noopener">ver ↗</a></td></tr>
+          <tr><td>Black · os outros 10 vídeos<span class="muted">"Autoridade", "Ainda dá tempo", "Desconto" e "Seu esporte + Ainda dá tempo" fizeram 1 ou 2 conversas cada; outros 6 não fizeram nenhuma</span></td><td class="n">R$ 253,16</td><td class="n">18.553</td><td class="n">114</td><td class="n">5</td><td class="n">R$ 50,63</td><td><span class="st off">Pausados</span></td><td></td></tr>
+          <tr><td>Flexível — 10 vídeos · versões Rugby e Futebol Americano<span class="muted">rodou só de 01 a 03/11 — pausado quando a Black entrou</span></td><td class="n">R$ 34,55</td><td class="n">3.568</td><td class="n">49</td><td class="n">2</td><td class="n">R$ 17,28</td><td><span class="st off">Pausado</span></td><td><a href="https://www.instagram.com/p/DdY4BcSsfMV/" target="_blank" rel="noopener">ver ↗</a><br><a href="https://www.instagram.com/p/DdY4C9Mswo7/" target="_blank" rel="noopener">ver ↗</a></td></tr>
+          <tr><td>Velocidade e as 6 peças do sprint final<span class="muted">não rodaram em novembro — sem dado neste mês</span></td><td class="n">R$ 0,00</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">—</td><td><span class="st off">Pausadas</span></td><td><a href="https://www.instagram.com/p/DayEog7MgxK/" target="_blank" rel="noopener">ver ↗</a></td></tr>
+          <tr class="tot"><td>Mensagem — 14 peças com verba</td><td class="n">R$ 542,80</td><td class="n">41.427</td><td class="n">434</td><td class="n">43</td><td class="n">R$ 12,62</td><td></td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="nota"><b>A leitura:</b> a Black testou <b>13 vídeos em 31 anúncios</b>, e <b>3 vídeos fizeram 36 das 41 conversas</b> dela. Os dois melhores vieram da segunda leva de variações, e a melhor sequência do mês veio junto com ela: de 09 a 11/11 foram <b>24 conversas</b> com R$ 184,07. Os dois são vídeos de jogo e de esporte, não de oferta: <b>"Playoffs + Convite"</b> (R$ 6,37 por conversa) e <b>"Seu esporte + Lesão"</b> (R$ 4,81). É o mesmo padrão das Blacks anteriores — vídeo de conteúdo puxa conversa, vídeo de desconto não. "Desconto" fez 1 conversa com R$ 27,94.</div>
+    <div class="nota"><b>O que foi cortado e por quê:</b> seis vídeos — "O que encaixa", "Menor risco de lesão", "Convite", "Playoffs + Ainda dá tempo", "Playoffs + Lesão" e "Campo" — <b>não fizeram nenhuma conversa</b> e saíram do ar, somando R$ 135,84. O plano previa abrir com 7 anúncios; a Black abriu com mais, e os que não trouxeram conversa foram saindo. A campanha inteira foi <b>pausada em 13/11</b>, com <b>R$ 508,25</b> e <b>41 conversas</b> a <b>R$ 12,40</b> — abaixo do limite de R$ 15 combinado.</div>
+    <div class="nota"><b>O anúncio flexível não seguiu como base, como estava previsto:</b> o plano de outubro mantinha ele com cerca de R$ 14,50 por dia durante a Black, mas ele foi <b>pausado em 03/11</b> e, depois que a Black parou, <b>não voltou</b>. De 14 a 30/11 a conta ficou sem nenhum anúncio de mensagem no ar. A "Velocidade" e as peças do sprint final seguem <span class="st off">Pausadas</span>, sem verba no mês.</div>
+
+    <p class="sub g"><span class="dot g"></span>Alcance e distribuição — a frente que apresenta o trabalho</p>
+    <div class="tw">
+      <table>
+        <thead>
+          <tr><th>Peça</th><th class="n">Verba</th><th class="n">Exibições</th><th class="n">Cliques</th><th class="n">Conversas</th><th class="n">Custo por conversa</th><th>Status</th><th>Post</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><b>Post "Atleta, aposto que você já vai…"</b><span class="muted">impulsionado para levar gente ao perfil — no ar desde 13/11, a única peça ativa no fim do mês</span></td><td class="n">R$ 97,36</td><td class="n">6.820</td><td class="n">329</td><td class="n"><b>9</b></td><td class="n"><b>R$ 10,82</b></td><td><span class="st on">No ar</span></td><td><a href="https://www.instagram.com/p/DfstgHjMN5P/" target="_blank" rel="noopener">ver ↗</a></td></tr>
+          <tr><td>Especialidades da casa<span class="muted">rodou de 01 a 03/11</span></td><td class="n">R$ 20,91</td><td class="n">6.857</td><td class="n">14</td><td class="n">0</td><td class="n">—</td><td><span class="st off">Pausado</span></td><td><a href="https://www.instagram.com/p/DerUo0uMxAv/" target="_blank" rel="noopener">ver ↗</a></td></tr>
+          <tr><td>Lances da rodada (Black)<span class="muted">rodou de 01 a 03/11</span></td><td class="n">R$ 18,50</td><td class="n">6.099</td><td class="n">5</td><td class="n">1</td><td class="n">R$ 18,50</td><td><span class="st off">Pausado</span></td><td><a href="https://www.instagram.com/p/DfCpAIjA6tw/" target="_blank" rel="noopener">ver ↗</a></td></tr>
+          <tr><td>Last Ride<span class="muted">praticamente não entregou (R$ 0,01)</span></td><td class="n">R$ 0,01</td><td class="n">4</td><td class="n">0</td><td class="n">0</td><td class="n">—</td><td><span class="st off">Pausado</span></td><td></td></tr>
+          <tr><td>"Uma hora, 200 metros" e "Ferramentas para atingir"<span class="muted">as melhores de outubro — não rodaram em novembro, sem dado neste mês</span></td><td class="n">R$ 0,00</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">—</td><td><span class="st off">Pausadas</span></td><td></td></tr>
+          <tr class="tot"><td>Alcance — 4 peças com verba</td><td class="n">R$ 136,78</td><td class="n">19.780</td><td class="n">348</td><td class="n">10</td><td class="n">R$ 13,68</td><td></td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="nota"><b>A leitura — e o cuidado para não cobrar a coisa errada:</b> a frente de alcance levou só <b>20% da verba</b> e gerou <b>19.780 exibições</b>, 32% da visibilidade do mês. <b>A meta de outubro, manter acima de 90 mil exibições, não foi cumprida:</b> a campanha de alcance foi pausada em 03/11, junto com a entrada da Black, e não voltou. O plano era usá-la para aquecer a Black, e isso não aconteceu.</div>
+    <div class="nota"><b>O que entrou no lugar:</b> desde 13/11 roda o post <b>"Atleta, aposto que você já vai…"</b>, impulsionado para levar gente ao perfil. Com cerca de R$ 5,70 por dia, ele teve <b>254 cliques que abriram o perfil</b> e ainda trouxe <b>9 conversas</b> a R$ 10,82 — mais barato que a média do mês. É a única peça <span class="st on">No ar</span> na virada para dezembro.</div>
+  </section>
+
+  <!-- 5 -->
+  <section>
+    <h2>5 · O que vem em dezembro</h2>
+    <div class="plano">
+
+      <div class="acao">
+        <span class="num">01</span>
+        <div>
+          <h3>Religar a frente de mensagem: dezembro é o mês mais barato do ano</h3>
+          <p>Nos últimos dois anos, dezembro foi o mês de conversa mais barata da conta: <b>R$ 3,77</b> em 2023 e <b>R$ 3,67</b> em 2025. Hoje a conta não tem nenhum anúncio de mensagem no ar. A proposta é religar o <b>anúncio flexível de 10 vídeos</b> (R$ 3,04 em outubro) junto com os dois vídeos que venceram a Black, <b>"Playoffs + Convite"</b> e <b>"Seu esporte + Lesão"</b>, agora sem falar de desconto. Se a média de 3 dias passar de R$ 8 por conversa, a verba não sobe.</p>
+          <span class="muda">Estrutura: 1 campanha de mensagem com 3 anúncios · Verba: de R$ 0 para cerca de R$ 20/dia na mensagem</span>
+        </div>
+      </div>
+
+      <div class="acao">
+        <span class="num">02</span>
+        <div>
+          <h3>Uma segunda onda de fim de ano, se houver vaga</h3>
+          <p>Em dezembro de 2024, a chamada <b>"última oportunidade do ano"</b> fez 43 conversas a R$ 9,38, para quem não tinha fechado na Black. Se ainda houver vaga na consultoria (ou se fizer sentido uma oferta de planilhas), essa onda roda na segunda quinzena, com a oferta <b>escrita na legenda e na saudação</b>, como na Black.</p>
+          <span class="muda">Depende de você: confirmar se há vaga e qual a oferta · Verba: + cerca de R$ 10/dia só enquanto ela estiver no ar</span>
+        </div>
+      </div>
+
+      <div class="acao">
+        <span class="num">03</span>
+        <div>
+          <h3>O post de perfil segue, e a frente de alcance volta com conteúdo</h3>
+          <p>O post "Atleta, aposto que você já vai…" está levando gente ao perfil a um custo baixo e ainda traz conversa: ele continua. A frente de alcance volta com os posts de dica técnica e resultado de aluno, que são os que apresentam o trabalho, sem passar de um terço da verba.</p>
+          <span class="muda">Verba: mantém cerca de R$ 5,70/dia no post de perfil · alcance volta com cerca de R$ 8/dia · o que cobramos dela: exibições e custo por mil, não conversa</span>
+        </div>
+      </div>
+
+      <div class="acao">
+        <span class="num">04</span>
+        <div>
+          <h3>Fechar a régua da venda — começando pelo resultado da Black</h3>
+          <p>Novembro também foi publicado sabendo quantas conversas abriram, mas <b>sem saber quantas viraram aluno</b>. A Black gerou 41 conversas; quantas fecharam é o número que diz se ela se pagou e quanto vale investir na próxima. Precisamos do <b>total de consultorias fechadas na Black</b> e, daqui em diante, de quantas fecharam por semana. Com isso, o relatório de dezembro passa a mostrar custo por venda.</p>
+          <span class="muda">Depende de você: passar o total da Black e o número de consultorias fechadas por semana</span>
+        </div>
+      </div>
+
+      <div class="acao">
+        <span class="num">05</span>
+        <div>
+          <h3>Manter o que fez a conversa andar mais</h3>
+          <p>Em novembro a proporção subiu para <b>1,49 conexões por conversa</b>, contra 1,15 em outubro. O que mudou foi a oferta clara na saudação: a pessoa já chegava sabendo o que perguntar. Em dezembro a ideia é manter isso fora da Black — uma <b>resposta rápida salva</b> no WhatsApp com a pergunta que qualifica (objetivo, rotina e prazo) e <b>responder dentro de 1 hora</b>.</p>
+          <span class="muda">Depende de você: manter a resposta rápida no WhatsApp · nada disso muda verba de anúncio</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer>
+    <span>Preparado por GGD Growth Digital · dados fechados em 30 de novembro de 2026 · venda não lida neste mês</span>
+    <a href="../">Dashboard de controle →</a>
+  </footer>
+
+</div>
+</body>
+</html>
