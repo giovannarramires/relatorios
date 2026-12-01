@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>HOF Germani — Relatório de Novembro de 2026</title>
+<style>
+  :root{
+    --paper:#f4f6f5; --card:#ffffff; --ink:#12211f; --ink-soft:#46574f;
+    --line:#dfe5e2; --line-soft:#eaefec; --meta:#2f6df0; --meta-soft:#e7effd;
+    --google:#cf861a; --google-soft:#faf0dd; --accent:#127a63; --accent-soft:#e3f1ec;
+    --shadow:0 1px 2px rgba(18,33,31,.05), 0 12px 34px -18px rgba(18,33,31,.22);
+    --radius:14px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#0d1512; --card:#14201d; --ink:#e9efec; --ink-soft:#9bada6;
+      --line:#253430; --line-soft:#1c2925; --meta:#6f9dff; --meta-soft:#17263f;
+      --google:#e6a54a; --google-soft:#33260f; --accent:#48c3a0; --accent-soft:#123027;
+      --shadow:0 1px 2px rgba(0,0,0,.3), 0 16px 40px -20px rgba(0,0,0,.6);
+    }
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--paper);color:var(--ink);font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:860px;margin:0 auto;padding:clamp(22px,4vw,52px) clamp(16px,4vw,36px) 60px}
+  .eyebrow{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:10px}
+  h1{font-size:clamp(26px,4.4vw,38px);letter-spacing:-.02em;line-height:1.08;margin-bottom:10px;font-weight:720}
+  .lede{font-size:15.5px;color:var(--ink-soft);max-width:62ch}
+  .periodo{font-size:12.5px;color:var(--ink-soft);margin-top:12px;font-variant-numeric:tabular-nums}
+
+  /* barra de meses */
+  .meses{display:flex;flex-wrap:wrap;gap:7px;margin:22px 0 4px}
+  .mes{display:inline-flex;align-items:center;font-size:12.5px;font-weight:700;padding:6px 13px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink-soft);text-decoration:none}
+  .mes:hover{border-color:var(--accent);color:var(--accent)}
+  .mes.on{background:var(--accent);border-color:var(--accent);color:#fff}
+  .meses-nota{font-size:11.5px;color:var(--ink-soft);opacity:.8;margin-bottom:26px}
+
+  h2{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);font-weight:700;margin:0 0 14px}
+  section{margin-bottom:38px}
+  .sub{font-size:11px;letter-spacing:.07em;text-transform:uppercase;font-weight:700;margin:22px 0 10px;display:flex;align-items:center;gap:7px}
+  .sub .dot{width:9px;height:9px;border-radius:3px;display:inline-block}
+  .dot.m{background:var(--meta)} .dot.g{background:var(--google)}
+  .sub.m{color:var(--meta)} .sub.g{color:var(--google)}
+
+  /* bloco 1 */
+  .headline{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .hl{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;box-shadow:var(--shadow)}
+  .hl.g{border-color:color-mix(in srgb,var(--google) 32%,var(--line));background:linear-gradient(180deg,var(--google-soft),var(--card) 62%)}
+  .hl.m{border-color:color-mix(in srgb,var(--meta) 32%,var(--line));background:linear-gradient(180deg,var(--meta-soft),var(--card) 62%)}
+  .hl .tag{font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft)}
+  .hl .big{font-size:clamp(34px,6vw,46px);font-weight:720;letter-spacing:-.03em;line-height:1.02;margin:8px 0 2px;font-variant-numeric:tabular-nums}
+  .hl .what{font-size:14.5px;font-weight:600}
+  .hl .cost{font-size:13px;color:var(--ink-soft);margin-top:7px}
+  .hl .cost b{color:var(--ink);font-variant-numeric:tabular-nums}
+  @media (max-width:640px){.headline{grid-template-columns:1fr}}
+  .frase{font-size:15px;margin-top:14px;color:var(--ink-soft)}
+
+  /* tabelas */
+  .tw{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow-x:auto}
+  table{border-collapse:collapse;width:100%;min-width:520px;font-size:14px}
+  th,td{text-align:left;padding:11px 16px;border-bottom:1px solid var(--line-soft);vertical-align:top}
+  thead th{font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-soft);font-weight:700;white-space:nowrap}
+  tbody tr:last-child td{border-bottom:none}
+  td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  tr.tot td{border-top:2px solid var(--line);font-weight:700;background:var(--line-soft)}
+  tr.sub-row td{background:var(--line-soft);font-size:11px;letter-spacing:.07em;text-transform:uppercase;font-weight:700;color:var(--ink-soft);padding:8px 16px}
+  .muted{color:var(--ink-soft);font-size:12.5px;display:block;margin-top:2px;text-transform:none;letter-spacing:0;font-weight:400}
+  .up{color:#0c7a54;font-weight:700} .down{color:#b4541a;font-weight:700} .flat{color:var(--ink-soft);font-weight:700}
+  @media (prefers-color-scheme: dark){.up{color:#7ff0c2}.down{color:#e8955c}}
+  .st{font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;padding:2px 8px;border-radius:999px;white-space:nowrap}
+  .st.on{color:#0c7a54;background:#d6f2e5} .st.off{color:#8a6d3b;background:var(--line-soft)}
+  @media (prefers-color-scheme: dark){.st.on{color:#7ff0c2;background:#12362a}.st.off{color:#c9b68c;background:#2a2317}}
+  td a{color:var(--accent);text-decoration:none;font-weight:700;font-size:12.5px;white-space:nowrap}
+  td a:hover{text-decoration:underline}
+
+  .nota{font-size:12.5px;color:var(--ink-soft);background:var(--card);border:1px solid var(--line);border-left:3px solid var(--google);border-radius:0 12px 12px 0;padding:13px 16px;box-shadow:var(--shadow);margin-top:12px}
+  .nota b{color:var(--ink)}
+  .nota+.nota{margin-top:9px}
+
+  /* plano */
+  .plano{display:flex;flex-direction:column;gap:11px}
+  .acao{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow);display:grid;grid-template-columns:auto 1fr;gap:0 14px}
+  .acao .num{font-size:12px;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums;padding-top:2px}
+  .acao h3{font-size:15px;font-weight:700;margin-bottom:5px}
+  .acao p{font-size:13.5px;color:var(--ink-soft)}
+  .acao .muda{margin-top:8px;font-size:12px;font-weight:700;color:var(--accent);background:var(--accent-soft);display:inline-block;padding:3px 10px;border-radius:999px}
+
+  footer{margin-top:34px;border-top:1px solid var(--line);padding-top:14px;font-size:11.5px;color:var(--ink-soft);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+  footer a{color:var(--accent);text-decoration:none;font-weight:600}
+</style></head>
+<body>
+<div class="wrap">
+
+  <p class="eyebrow">GGD · HOF Germani</p>
+  <h1>Novembro de 2026</h1>
+  <p class="lede">Relatório mensal da mídia da <b>HOF Germani</b> — Dr. Marcelo Germani. Novembro rodou nas mesmas <b>três frentes, uma por conta de anúncio</b>: <b>Paciente Modelo</b> (a clínica de Rio Preto, com o teste de São Paulo encerrado em 10/11), <b>Presenciais BR</b> (o EPIC de novembro, a Imersão ONE de dezembro e, a partir de 11/11, a <b>Black Germani</b>) e <b>Portugal</b> (o Elevate Porto). Tudo no <b>Meta</b> (Instagram e Facebook) — não há Google Ads em gestão nesta conta.</p>
+  <p class="periodo">Período: 1 a 30 de novembro de 2026 · 30 dias com anúncio no ar, sem nenhum dia parado · status das peças lido em 01/12/2026</p>
+
+  <nav class="meses" aria-label="Meses">
+    <a class="mes" href="../relatorio-setembro-2026/">Setembro 2026</a>
+    <a class="mes" href="../relatorio-outubro-2026/">Outubro 2026</a>
+    <span class="mes on" aria-current="page">Novembro 2026</span>
+  </nav>
+  <p class="meses-nota">Os meses anteriores ficam clicáveis aqui. O histórico de investimento mês a mês de 2026, conta por conta, continua no <a class="mes" href="../" style="padding:2px 9px">dashboard financeiro</a>.</p>
+
+  <!-- 1 -->
+  <section>
+    <h2>1 · O mês em um número</h2>
+    <div class="headline">
+      <div class="hl m">
+        <span class="tag">Brasil · conversa no WhatsApp e no Direct</span>
+        <p class="big">1.240</p>
+        <p class="what">conversas iniciadas</p>
+        <p class="cost">a <b>R$ 7,40</b> cada fora da Black — contra <b>R$ 10,42</b> em outubro</p>
+      </div>
+      <div class="hl g">
+        <span class="tag">Portugal · Elevate Porto</span>
+        <p class="big">122</p>
+        <p class="what">cadastros no formulário</p>
+        <p class="cost">a <b>R$ 40,99</b> cada — contra <b>R$ 29,39</b> em outubro</p>
+      </div>
+    </div>
+    <p class="frase">Novembro saiu do caixa em <b>R$ 34.243,49</b> nas três contas, uma média de <b>R$ 1.141,45 por dia</b> — <b>85,5% a mais que outubro</b>. Quase dois terços disso (<b>R$ 21.298,93</b>) foram da <b>Black Germani</b>, que rodou de 11 a 19/11 buscando <b>inscrição para a live</b>, e não conversa: pela planilha de inscritos, foram <b>943 inscritos, 792 deles vindos de anúncio</b>. Fora da Black, o Brasil abriu <b>1.074 conversas a R$ 7,40</b>, <b>29,0% mais barato</b> que outubro, puxado pelo Paciente Modelo de Rio Preto. Portugal foi para o outro lado: a verba caiu <b>33,5%</b>, mas os cadastros caíram mais (<b>−52,3%</b>) e cada um ficou <b>39,5% mais caro</b>. <b>Quantas dessas conversas, inscrições e cadastros viraram matrícula paga ou procedimento vendido, este relatório não afirma</b> — está explicado no bloco 3.</p>
+    <div class="nota"><b>A partir de 12/11 o Meta passou a contar mais conversões pelo próprio aparelho do cliente.</b> Por isso o resultado informado pelo Meta sobe sem que as inscrições reais mudem; a comparação com os meses anteriores foi feita pela planilha de inscritos e pelas conversas, que não mudaram. Isso pesa só na Black, que mediu inscrição na página: conversas no WhatsApp e no Direct e cadastros no formulário do Instagram não foram afetados.</div>
+  </section>
+
+  <!-- 2 -->
+  <section>
+    <h2>2 · Quanto foi investido</h2>
+    <div class="tw">
+      <table>
+        <thead>
+          <tr><th>Investimento</th><th class="n">Novembro</th><th class="n">Outubro</th><th class="n">Variação</th></tr>
+        </thead>
+        <tbody>
+          <tr class="sub-row"><td colspan="4">As três contas em operação — uma por frente</td></tr>
+          <tr><td>Paciente Modelo<span class="muted">conta 468510398381923 · paciente para a clínica de Rio Preto e teste em São Paulo até 10/11</span></td><td class="n">R$ 4.725,92</td><td class="n">R$ 4.222,36</td><td class="n up">+11,9%</td></tr>
+          <tr><td>Presenciais BR<span class="muted">conta 1734152494253982 · EPIC, Imersão ONE de dezembro e Black Germani</span></td><td class="n">R$ 24.516,74</td><td class="n">R$ 6.715,86</td><td class="n up">+265,1%</td></tr>
+          <tr><td>Portugal R$<span class="muted">conta 1084472680730401 · Elevate Porto</span></td><td class="n">R$ 5.000,83</td><td class="n">R$ 7.525,09</td><td class="n down">−33,5%</td></tr>
+          <tr class="tot"><td>Total das três contas em operação</td><td class="n">R$ 34.243,49</td><td class="n">R$ 18.463,31</td><td class="n up">+85,5%</td></tr>
+          <tr class="sub-row"><td colspan="4">Fora da comparação — conta antiga, já desligada</td></tr>
+          <tr><td>Presenciais (conta antiga)<span class="muted">conta 479768193433776 · frente PLAY · desligada na virada de agosto para setembro</span></td><td class="n">—</td><td class="n">—</td><td class="n flat">sem gasto</td></tr>
+          <tr class="tot"><td>Caixa total do mês, somando tudo que gastou</td><td class="n">R$ 34.243,49</td><td class="n">R$ 18.463,31</td><td class="n up">+85,5%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="nota"><b>Como ler as contas neste mês:</b> a <b>conta antiga de Presenciais</b> segue desligada e fora do nosso acesso de leitura, e não teve gasto nem em outubro nem em novembro. A comparação de desempenho e o caixa total usam as mesmas três contas, e os dois totais da tabela são iguais. A linha continua aqui para o formato do relatório não mudar de um mês para o outro.</div>
+    <div class="nota"><b>Os valores desta página são a verba de campanha</b> — a mesma régua do dashboard financeiro da HOF, para que os dois nunca divirjam. O <b>imposto da plataforma (ISS+IOF) não está somado aqui</b>, porque não é assim que a HOF acompanha o investimento. Por isso a Black aparece aqui com <b>R$ 21.298,93</b>, e no painel da Black, que mostra o valor com imposto, com R$ 24.245. Os valores de outubro são os publicados no mês passado e não foram recalculados.</div>
+    <div class="nota"><b>A Black virou a maior conta do mês:</b> foram <b>R$ 21.298,93</b>, ou <b>62,2% de todo o investimento</b>, em 9 dias: <b>R$ 16.677,03</b> na captação de inscritos (11 a 17/11), <b>R$ 2.286,96</b> em vídeos para quem já conhecia o Dr. Germani (13 a 17/11), <b>R$ 746,50</b> nos lembretes da live e <b>R$ 1.588,44</b> na venda (18 e 19/11). Fora da Black, a conta de Presenciais gastou <b>R$ 3.217,81</b>, todo ele entre 01 e 10/11.</div>
+    <div class="nota"><b>A grande troca de verba do mês:</b> Presenciais subiu <b>R$ 17.800,88</b> e o Paciente Modelo subiu <b>R$ 503,56</b>, enquanto Portugal caiu <b>R$ 2.524,26</b>. O investimento total cresceu <b>R$ 15.780,18</b>, e <b>a Black explica mais que todo esse aumento</b>: sem ela, as três contas gastaram R$ 12.944,56, <b>29,9% menos que outubro</b>.</div>
+    <div class="nota"><b>Uma parte da conta Paciente Modelo não é nossa:</b> as campanhas <b>"SSN"</b>, que rodam dentro dessa conta mas <b>não são gestão GGD</b>, <b>não tiveram gasto em novembro</b> (em outubro foram R$ 387,41). Elas seguem com linha própria no bloco 4 todos os meses, para não serem lidas como resultado nosso. A verba sob gestão GGD em novembro foi de <b>R$ 34.243,49</b>, igual ao total.</div>
+  </section>
+
+  <!-- 3 -->
+  <section>
+    <h2>3 · O que isso deu</h2>
+    <div class="tw">
+      <table>
+        <thead>
+          <tr><th>Resultado</th><th class="n">Novembro</th><th class="n">Custo por resultado</th><th class="n">vs. outubro</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Conversas iniciadas no Brasil<span class="muted">a régua das duas contas brasileiras — conversa nova no WhatsApp ou no Direct, janela de 7 dias · o custo divide toda a verba do Brasil, Black incluída; fora da Black: 1.074 a R$ 7,40</span></td><td class="n"><b>1.240</b></td><td class="n"><b>R$ 23,58</b></td><td class="n up">+18,1% · custo +126,3%</td></tr>
+          <tr><td>Cadastros no formulário em Portugal<span class="muted">a régua do Elevate Porto — formulário preenchido dentro do Instagram</span></td><td class="n"><b>122</b></td><td class="n"><b>R$ 40,99</b></td><td class="n down">−52,3% · custo +39,5%</td></tr>
+          <tr><td>Matrículas nos cursos e procedimentos vendidos<span class="muted">o que a conversa, a inscrição e o cadastro viram depois</span></td><td class="n"><b>não medido</b></td><td class="n">—</td><td class="n flat">ver nota abaixo</td></tr>
+          <tr><td>Mensagens trocadas no total, no Brasil<span class="muted">todas as conexões por mensagem, não só as primeiras</span></td><td class="n">1.222</td><td class="n">R$ 23,93</td><td class="n up">+3,6% · custo +157,9%</td></tr>
+          <tr><td>Cliques que abriram o destino, no Brasil<span class="muted">quem seguiu até o WhatsApp, o perfil ou a página</span></td><td class="n">10.045</td><td class="n">R$ 2,91</td><td class="n up">+121,1% · custo +20,8%</td></tr>
+          <tr><td>Exibições no Brasil<span class="muted">quantas vezes a peça apareceu · alcance somado das duas contas: 223.751 pessoas</span></td><td class="n">935.759</td><td class="n">R$ 31,25 por mil</td><td class="n up">+102,3% · CPM +32,1%</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="nota"><b>O que ficou de fora e por quê.</b> As réguas combinadas estão medidas: <b>conversa iniciada</b> no Brasil (1.240), <b>cadastro no formulário</b> em Portugal (122) e, na Black, <b>inscrito na planilha</b> (943, sendo 792 de anúncio). O que a mídia <b>não</b> consegue ver é o passo seguinte. <b>A venda da Black</b> foi de 18 a 22/11, mas o extrato da plataforma de pagamento <b>não chegou a nenhuma fonte que este relatório lê</b>. O Meta informa <b>11 compras e R$ 40.123,66</b> atribuídos às campanhas da Black, mas esse é um número da própria plataforma, contado depois da mudança de 12/11, e <b>não está confirmado pelas vendas reais</b>. Os <b>inscritos do EPIC e do Elevate</b> e as <b>conversas fechadas da clínica</b> também não chegaram. <b>Por isso novembro também é publicado sem número de matrícula e sem ROAS:</b> preferimos entregar o relatório sem esse número a entregá-lo com um número inventado.</div>
+    <div class="nota"><b>Por que o custo do Brasil "subiu" tanto na tabela:</b> a Black levou <b>R$ 21.298,93</b> da verba do Brasil e buscava <b>inscrição na página</b>, não conversa. Ela abriu só 166 conversas, por tabela. Dividida por todas as conversas, a verba dá R$ 23,58 — um número que não descreve nenhuma campanha. <b>Fora da Black</b>, o Brasil gastou <b>R$ 7.943,73</b> (27,4% menos que outubro) e fez <b>1.074 conversas a R$ 7,40</b>, contra R$ 10,42 em outubro. O mesmo vale para exibições e CPM: a Black tinha vídeos de distribuição e lembretes, feitos para aparecer muito para quem já conhecia o Dr. Germani.</div>
+    <div class="nota"><b>Quanto do mês é gestão GGD:</b> tudo. As campanhas <b>SSN</b>, que em outubro trouxeram 24 conversas por R$ 387,41, <b>não gastaram em novembro</b>. As 1.240 conversas do Brasil vieram todas das campanhas sob nossa gestão.</div>
+    <div class="nota"><b>Uma frente de agosto que também não existiu em novembro:</b> a campanha de <b>Paciente Modelo em Lins</b> levou R$ 760,68 e 46 conversas em agosto (R$ 16,54 cada) e <b>não teve verba nenhuma de setembro a novembro</b>. Ela segue nesta página todos os meses: quando voltar, aparece com número; enquanto não voltar, aparece dizendo que não houve.</div>
+    <div class="nota"><b>Portugal, separado como prometemos em outubro:</b> dos 122 cadastros, <b>117 vieram de pessoas alcançadas em Portugal</b>, a <b>R$ 42,45</b> cada (contra R$ 33,37 em outubro), e <b>5 de um conjunto voltado ao Brasil</b>, que rodou só em 30/11 (R$ 34,65). O público segue se repetindo: foram <b>12.974 pessoas alcançadas</b> para <b>86.636 exibições</b>, ou <b>6,7 vezes por pessoa no mês</b> — pior que as 6,1 de outubro e acima do limite de 5 que combinamos.</div>
+  </section>
+
+  <!-- 4 -->
+  <section>
+    <h2>4 · O que funcionou e o que saiu</h2>
+
+    <p class="sub m"><span class="dot m"></span>Paciente Modelo — a frente que traz paciente para a clínica</p>
+    <div class="tw">
+      <table>
+        <thead>
+          <tr><th>Peça</th><th class="n">Verba</th><th class="n">Exibições</th><th class="n">Cliques</th><th class="n">Conversas</th><th class="n">Custo por conversa</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><b>Vídeo "Curso" (versão 2)</b><span class="muted">a conversa mais barata de toda a HOF de novo — provou que sustenta o custo com mais verba</span></td><td class="n">R$ 761,13</td><td class="n">25.476</td><td class="n">404</td><td class="n"><b>263</b></td><td class="n"><b>R$ 2,89</b></td><td><span class="st on">No ar</span></td></tr>
+          <tr><td><b>Mix</b><span class="muted">a que levou mais verba e mais conversa — campanha dos pinos</span></td><td class="n">R$ 1.583,44</td><td class="n">64.893</td><td class="n">957</td><td class="n"><b>401</b></td><td class="n"><b>R$ 3,95</b></td><td><span class="st on">No ar</span></td></tr>
+          <tr><td>Vídeo "Fazer"<span class="muted">ao lado do "Curso", na mesma campanha</span></td><td class="n">R$ 559,35</td><td class="n">15.572</td><td class="n">312</td><td class="n">81</td><td class="n">R$ 6,91</td><td><span class="st on">No ar</span></td></tr>
+          <tr><td>Checklist SP<span class="muted">a maior verba do teste em São Paulo, encerrado em 10/11</span></td><td class="n">R$ 585,77</td><td class="n">10.336</td><td class="n">117</td><td class="n">37</td><td class="n">R$ 15,83</td><td><span class="st off">Pausado</span></td></tr>
+          <tr><td>Rostos de pacientes SP<span class="muted">a melhor peça do teste em São Paulo</span></td><td class="n">R$ 303,88</td><td class="n">3.772</td><td class="n">55</td><td class="n">26</td><td class="n">R$ 11,69</td><td><span class="st off">Pausado</span></td></tr>
+          <tr><td>As outras 16 peças GGD da conta<span class="muted">10 do teste em São Paulo e 6 vídeos novos de Rio Preto, que estrearam em 26 e 30/11</span></td><td class="n">R$ 932,35</td><td class="n">22.888</td><td class="n">229</td><td class="n">59</td><td class="n">R$ 15,80</td><td><span class="st on">1 no ar</span></td></tr>
+          <tr class="tot"><td>Paciente Modelo — gestão GGD</td><td class="n">R$ 4.725,92</td><td class="n">142.937</td><td class="n">2.074</td><td class="n">867</td><td class="n">R$ 5,45</td><td></td></tr>
+          <tr><td>Campanhas SSN — <b>não são gestão GGD</b><span class="muted">não houve verba nem entrega em novembro</span></td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td><span class="st off">Pausado</span></td></tr>
+          <tr class="tot"><td>Conta Paciente Modelo — total</td><td class="n">R$ 4.725,92</td><td class="n">142.937</td><td class="n">2.074</td><td class="n">867</td><td class="n">R$ 5,45</td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="nota"><b>A leitura:</b> foi o melhor mês da frente. Ela entregou <b>867 conversas a R$ 5,45</b> sob gestão GGD — contra <b>597 a R$ 6,42</b> em outubro: <b>45,2% mais conversas</b> com <b>23,2% mais verba</b>, e custo <b>15,1% menor</b>, bem abaixo da meta de R$ 7 que cobramos. Só Rio Preto fez <b>779 conversas a R$ 4,13</b>. As três peças de Rio Preto no ar levaram <b>R$ 2.903,92</b> e trouxeram <b>745 conversas, a R$ 3,90</b>. O vídeo <b>"Curso" (versão 2)</b>, que em outubro tinha só 13 dias, recebeu mais que o dobro da verba e ficou ainda mais barato: de R$ 3,55 para <b>R$ 2,89</b>.</div>
+    <div class="nota"><b>O que mudou em relação ao plano de outubro:</b> o plano era manter Rio Preto em R$ 102/dia e dar mais espaço ao vídeo "Curso". <b>Isso foi feito</b>: Rio Preto rodou com <b>R$ 3.220,41</b>, cerca de <b>R$ 107 por dia</b>, e o "Curso" foi a peça que mais cresceu. Em 26/11 entraram <b>vídeos novos</b> em campanha própria, que fizeram <b>33 conversas a R$ 8,96</b> em 5 dias — ainda cedo para julgar.</div>
+    <div class="nota"><b>O que saiu:</b> o <b>teste em São Paulo</b> (Vila Olímpia e arredores) rodou até <b>10/11</b> e fez <b>R$ 1.505,51 para 88 conversas, a R$ 17,11</b>. Melhorou muito em relação aos R$ 28,83 do fim de outubro, mas <b>não chegou aos R$ 15</b> que tínhamos colocado como condição, e segue <b>4 vezes o custo de Rio Preto</b>. A campanha foi encerrada antes do prazo de 15/11, e a verba de Rio Preto não foi reduzida para isso.</div>
+
+    <p class="sub g"><span class="dot g"></span>Presenciais BR — a frente dos cursos no Brasil</p>
+    <div class="tw">
+      <table>
+        <thead>
+          <tr><th>Frente</th><th class="n">Verba</th><th class="n">Exibições</th><th class="n">Cliques</th><th class="n">Conversas</th><th class="n">Custo por conversa</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Insiders<span class="muted">não houve verba nem entrega em novembro — campanhas pausadas desde setembro</span></td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td><span class="st off">Pausado</span></td></tr>
+          <tr><td>Imersão para Iniciantes (ONE)<span class="muted">turma de dezembro em São Paulo · 04 a 10/11 · formulário com 67 cadastros a R$ 22,00</span></td><td class="n">R$ 2.090,99</td><td class="n">42.234</td><td class="n">219</td><td class="n">63</td><td class="n">R$ 33,19</td><td><span class="st off">Pausado</span></td></tr>
+          <tr><td>Especialização HOF<span class="muted">não houve verba em novembro — pausada desde 20/10</span></td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td><span class="st off">Pausado</span></td></tr>
+          <tr><td>EPIC novembro<span class="muted">01 a 10/11 · formulário em São Paulo com 38 cadastros a R$ 29,65</span></td><td class="n">R$ 1.126,82</td><td class="n">36.294</td><td class="n">170</td><td class="n">144</td><td class="n">R$ 7,83</td><td><span class="st off">Pausado</span></td></tr>
+          <tr><td><b>Black Germani</b><span class="muted">11 a 19/11 · buscava inscrição para a live, não conversa — 943 inscritos na planilha, 792 de anúncio</span></td><td class="n">R$ 21.298,93</td><td class="n">714.292</td><td class="n">7.582</td><td class="n">166</td><td class="n">—</td><td><span class="st off">Pausado</span></td></tr>
+          <tr class="tot"><td>Conta Presenciais BR — total</td><td class="n">R$ 24.516,74</td><td class="n">792.822</td><td class="n">7.971</td><td class="n">373</td><td class="n">R$ 65,73</td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="nota"><b>A leitura:</b> a conta virou a Black. Das <b>R$ 24.516,74</b>, <b>86,9%</b> foram para ela. Por isso o custo por conversa da conta (R$ 65,73) não serve de comparação com os <b>R$ 15,65</b> de outubro: a conversa não era o objetivo da Black. Fora dela, EPIC e ONE gastaram <b>R$ 3.217,81</b> em 10 dias e fizeram <b>207 conversas a R$ 15,54</b> e <b>105 cadastros no formulário</b> — R$ 24,77 cada, contando só a verba das campanhas de formulário.</div>
+    <div class="nota"><b>A Black, pelo número que não muda com o Meta:</b> a planilha de inscritos registrou <b>943 inscritos</b>, <b>792 vindos de anúncio</b> e 151 sem origem marcada. A captação (11 a 17/11) custou <b>R$ 16.677,03</b>, ou <b>R$ 21,06 por inscrito de anúncio</b>, sem imposto. Os <b>estáticos</b> carregaram a captação: <b>R$ 13.167,47</b> e 727 inscritos pelo Meta, a R$ 18,11. As peças que mais inscreveram, todas encerradas, foram <b>G06</b> (210 inscritos a R$ 14,42), <b>T6</b> (138 a R$ 14,42) e <b>M1</b> (137 a R$ 15,68). Os <b>vídeos para público frio</b> foram a parte mais cara: R$ 1.836,12 para 37 inscritos pelo Meta. O público que já conhecia o Dr. Germani trouxe <b>451 dos 792 inscritos</b>.</div>
+    <div class="nota"><b>O EPIC parou antes do que o plano previa:</b> o plano de outubro era rodar o formulário até 25/11, com cerca de R$ 4.750. Ele parou em <b>10/11</b>, quando a conta passou a rodar a Black, com <b>R$ 1.126,82</b> e <b>38 cadastros a R$ 29,65</b>, praticamente o custo de outubro (R$ 30,25). <b>"Problema não é talento"</b> seguiu sendo a peça principal, com 34 dos 38 cadastros. A <b>Imersão ONE</b> de dezembro rodou na mesma semana e fez o cadastro mais barato da conta, a <b>R$ 22,00</b>; está pausada desde 10/11.</div>
+    <div class="nota"><b>Insiders e Especialização seguem na tabela sem número:</b> nenhuma das duas teve verba em novembro. Quando voltarem, aparecem com número; enquanto não voltarem, aparecem dizendo que não houve.</div>
+
+    <p class="sub m"><span class="dot m"></span>Portugal — Elevate Porto</p>
+    <div class="tw">
+      <table>
+        <thead>
+          <tr><th>Peça</th><th class="n">Verba</th><th class="n">Exibições</th><th class="n">Cliques</th><th class="n">Cadastros</th><th class="n">Custo por cadastro</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><b>Estático 01</b><span class="muted">o cadastro mais barato entre as peças com volume — segue como principal</span></td><td class="n">R$ 885,86</td><td class="n">20.511</td><td class="n">152</td><td class="n"><b>32</b></td><td class="n"><b>R$ 27,68</b></td><td><span class="st on">No ar</span></td></tr>
+          <tr><td><b>Vídeo Portugal</b><span class="muted">a que levou mais verba e mais cadastros — custo subiu de R$ 18,53 para R$ 32,87</span></td><td class="n">R$ 1.380,55</td><td class="n">20.496</td><td class="n">265</td><td class="n"><b>42</b></td><td class="n"><b>R$ 32,87</b></td><td><span class="st on">No ar</span></td></tr>
+          <tr><td>Estático 04 da nova campanha<span class="muted">a melhor da campanha aberta em 18/11</span></td><td class="n">R$ 342,66</td><td class="n">6.272</td><td class="n">37</td><td class="n">8</td><td class="n">R$ 42,83</td><td><span class="st off">Pausado</span></td></tr>
+          <tr><td>Vídeo 4<span class="muted">uma das três de outubro — custo subiu de R$ 24,76 para R$ 63,23</span></td><td class="n">R$ 316,13</td><td class="n">5.815</td><td class="n">47</td><td class="n">5</td><td class="n">R$ 63,23</td><td><span class="st off">Pausado</span></td></tr>
+          <tr><td>Prática<span class="muted">a principal de setembro — 1 cadastro em novembro</span></td><td class="n">R$ 296,70</td><td class="n">5.702</td><td class="n">28</td><td class="n">1</td><td class="n">R$ 296,70</td><td><span class="st off">Pausado</span></td></tr>
+          <tr><td>As outras 29 peças<span class="muted">12 estáticos da campanha de 18/11, 13 cards de 30/11 (os 12 no ar) e 4 do teste de página</span></td><td class="n">R$ 1.778,93</td><td class="n">27.840</td><td class="n">211</td><td class="n">34</td><td class="n">R$ 52,32</td><td><span class="st on">12 no ar</span></td></tr>
+          <tr class="tot"><td>Conta Portugal — total</td><td class="n">R$ 5.000,83</td><td class="n">86.636</td><td class="n">740</td><td class="n">122</td><td class="n">R$ 40,99</td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="nota"><b>A leitura:</b> Portugal ficou mais cara em tudo. As duas peças que seguem no ar desde outubro levaram <b>R$ 2.266,41</b> e trouxeram <b>74 dos 122 cadastros, a R$ 30,63</b> — contra R$ 19,57 das três principais em outubro. A campanha aberta em <b>18/11</b> com estáticos novos levou <b>R$ 1.872,60</b> para <b>34 cadastros a R$ 55,08</b> e está pausada. Em 26/11 entrou um <b>teste com página própria</b> (R$ 170,77, 1 cadastro) e em 30/11 entraram <b>cards novos</b>, ainda sem tempo de leitura.</div>
+    <div class="nota"><b>O resultado contra o que cobramos em outubro:</b> a verba foi reduzida, mas não aos <b>R$ 80 por dia</b> previstos: a média foi de <b>R$ 166,69 por dia</b>. A frequência subiu de 6,1 para <b>6,7</b>, longe do limite de 5. O cadastro ficou em <b>R$ 40,99</b>, <b>muito acima da meta de R$ 26</b>. E das três peças que deveriam carregar o mês, só duas ficaram no ar. Ou seja: <b>nenhuma das metas de Portugal foi batida em novembro</b>.</div>
+  </section>
+
+  <!-- 5 -->
+  <section>
+    <h2>5 · O que vem em dezembro</h2>
+    <div class="plano">
+
+      <div class="acao">
+        <span class="num">01</span>
+        <div>
+          <h3>Paciente Modelo em Rio Preto: crescer em cima do vídeo "Curso" e do Mix</h3>
+          <p><b>Vídeo "Curso" (R$ 2,89)</b> e <b>Mix (R$ 3,95)</b> fizeram as conversas mais baratas da HOF pelo segundo mês seguido e estão no ar. A verba de Rio Preto sobe em degraus enquanto a conversa ficar abaixo de R$ 5. Os vídeos novos de 26/11 ganham 2 semanas de leitura antes de qualquer corte. São Paulo não volta em dezembro.</p>
+          <span class="muda">Verba: Rio Preto sobe em degraus a partir dos ~R$ 107/dia de novembro · o que cobramos dela: conversa abaixo de R$ 5</span>
+        </div>
+      </div>
+
+      <div class="acao">
+        <span class="num">02</span>
+        <div>
+          <h3>Black: fechar o número de vendas antes de qualquer nova campanha de venda</h3>
+          <p>A captação está medida: <b>792 inscritos de anúncio a R$ 21,06</b>. Falta a ponta que importa: quantas <b>vendas reais</b> saíram do carrinho, que fechou em 22/11. O Meta diz 11 compras, mas esse número não está confirmado. Com o extrato da plataforma de pagamento, o relatório de dezembro mostra quanto a Black devolveu em venda para cada real investido.</p>
+          <span class="muda">Depende de vocês: extrato de vendas da Black (18 a 22/11) · sem mudança de verba</span>
+        </div>
+      </div>
+
+      <div class="acao">
+        <span class="num">03</span>
+        <div>
+          <h3>Cursos presenciais: decidir a Imersão ONE de dezembro</h3>
+          <p>A ONE fez o cadastro mais barato da conta (<b>R$ 22,00</b>) e está pausada desde 10/11. Se a turma de dezembro ainda tem vaga, ela volta com o formulário e as mesmas peças. A Especialização e o Insiders seguem sem verba até haver turma aberta.</p>
+          <span class="muda">Estrutura: retomar o formulário da ONE se houver vaga · o que cobramos dela: cadastro abaixo de R$ 25</span>
+        </div>
+      </div>
+
+      <div class="acao">
+        <span class="num">04</span>
+        <div>
+          <h3>Portugal: cortar até o custo voltar para a meta</h3>
+          <p>Novembro não bateu nenhuma meta. A verba volta para o <b>patamar de R$ 80 por dia</b>, concentrada em <b>Estático 01</b> e <b>Vídeo Portugal</b>, e os cards novos e o teste de página têm 7 dias para mostrar cadastro abaixo de R$ 35; o que não chegar lá é pausado. Para baixar a frequência, os novos públicos entram no lugar dos atuais, não somados a eles.</p>
+          <span class="muda">Verba: R$ 80/dia, contra média de R$ 167/dia em novembro · o que cobramos dela: frequência abaixo de 5 e cadastro abaixo de R$ 26</span>
+        </div>
+      </div>
+
+      <div class="acao">
+        <span class="num">05</span>
+        <div>
+          <h3>Fechar a régua da matrícula — agora com três turmas já acontecidas</h3>
+          <p>Novembro foi publicado sabendo que abriram <b>1.240 conversas</b>, <b>943 inscrições na Black</b> e <b>122 cadastros</b>, mas <b>sem saber quantas viraram aluno ou paciente</b>, e foram <b>R$ 34.243,49</b> investidos nesse mês. O EPIC de 26/11 e o Elevate já aconteceram: basta nos passar o <b>total de inscritos de cada turma</b>. Para a clínica, a saída continua sendo <b>etiquetar no WhatsApp Business</b> as conversas que fecharam. Com isso, o relatório de dezembro mostra <b>custo por matrícula</b>.</p>
+          <span class="muda">Depende de vocês: inscritos do EPIC e do Elevate, extrato da Black e etiqueta nas conversas fechadas da clínica</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer>
+    <span>Preparado por GGD Growth Digital · dados fechados em 30 de novembro de 2026 · matrícula e venda não lidas neste mês</span>
+    <a href="../">Dashboard financeiro →</a>
+  </footer>
+
+</div>
+</body>
+</html>
