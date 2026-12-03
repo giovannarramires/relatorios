@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Roteiro de gravação · Dra. Fernanda Fiori</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500&family=Figtree:wght@400;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+:root{
+ --paper:#f6f7f9; --sheet:#ffffff; --ink:#1b2230; --muted:#5b6476; --line:#dde1e8;
+ --accent:#0e6b6b; --accent-soft:#e3f1f0; --warn:#9a4a00; --warn-soft:#fbefe2; --fill:#fff3b8;
+ --display:"Newsreader", Georgia, "Times New Roman", serif;
+ --body:"Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+ --mono:"JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+ --paper:#12161d; --sheet:#1a2029; --ink:#e7eaf0; --muted:#9aa3b5; --line:#2c3441;
+ --accent:#5cc2bd; --accent-soft:#16302f; --warn:#f0a35c; --warn-soft:#33251a; --fill:#4a4214; color-scheme:dark}}
+:root[data-theme="dark"]{
+ --paper:#12161d; --sheet:#1a2029; --ink:#e7eaf0; --muted:#9aa3b5; --line:#2c3441;
+ --accent:#5cc2bd; --accent-soft:#16302f; --warn:#f0a35c; --warn-soft:#33251a; --fill:#4a4214; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:16px/1.6 var(--body);margin:0;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:32px 64px}
+.wrap{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:44px}
+.eyebrow,.label{font:600 12px/1.4 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+h1{font:500 clamp(34px,6vw,50px)/1.08 var(--display);margin:8px 0 12px;text-wrap:balance}
+h2{font:500 30px/1.15 var(--display);margin:0;text-wrap:balance}
+h3{font:600 18px/1.3 var(--body);margin:0;text-wrap:balance}
+p{margin:0;max-width:68ch} .lead{font-size:18px;color:var(--muted)}
+.meta{color:var(--muted);font-size:14px}
+section{display:flex;flex-direction:column;gap:16px}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+ul,ol{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:6px}
+mark{background:var(--fill);color:inherit;border-radius:3px;padding:0 3px}
+.guide{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.person{background:var(--sheet);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.person .handle{font:500 14px var(--mono);text-decoration:none;align-self:flex-start;background:var(--accent-soft);padding:4px 10px;border-radius:99px}
+.person .handle:hover{text-decoration:underline}
+.person p{font-size:15px;color:var(--muted)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;counter-reset:s}
+.step{background:var(--sheet);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.step::before{counter-increment:s;content:"Passo " counter(s);font:600 12px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.step p{font-size:15px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.box{background:var(--sheet);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.box.warn{background:var(--warn-soft);border-color:transparent}
+.box.warn h3{color:var(--warn)}
+.check{list-style:none;padding:0}
+.check li{padding-left:26px;position:relative}
+.check li::before{content:"";position:absolute;left:2px;top:.4em;width:13px;height:13px;border:1.5px solid var(--muted);border-radius:3px}
+.sheet{display:grid;grid-template-columns:72px 1fr;background:var(--sheet);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.sheet .rail{background:var(--accent);color:var(--paper);display:flex;flex-direction:column;align-items:center;padding:16px 4px;gap:2px;text-align:center}
+.sheet .rail b{font:600 26px/1 var(--display)}
+.sheet .rail small{font-size:11px;opacity:.85}
+.sheet .content{padding:16px 18px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.take{display:grid;grid-template-columns:44px 1fr;gap:10px;padding-top:12px;border-top:1px solid var(--line)}
+.take:first-of-type{border-top:0;padding-top:0}
+.tid{font:500 13px/1.7 var(--mono);color:var(--accent)}
+.take p{font-size:16.5px}
+.take .q{font-weight:600;margin-bottom:4px}
+.tip{font-size:14px;color:var(--muted)}
+.legend{font-size:14px;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:13px}
+@media (max-width:520px){.sheet{grid-template-columns:1fr}.sheet .rail{flex-direction:row;justify-content:flex-start;gap:10px;padding:10px 16px}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="eyebrow">GGD Growth Digital · Roteiro de gravação · dezembro/2026</p>
+  <h1>Roteiro de gravação · Dra. Fernanda Fiori</h1>
+  <p class="lead">Uma sessão de mais ou menos 1 hora, gravada em partes curtas. Com elas a gente monta dezenas de versões de anúncio e descobre, no teste, qual fala traz mais resultado. O texto já está no seu jeito de falar: leia, ajuste o que quiser e grave.</p>
+</header>
+
+<section>
+  <p class="label">Quem nos guia</p>
+  <h2>O método por trás deste roteiro</h2>
+  <p>Este formato de gravação vem do que estudamos com quem está na frente do uso de IA para conteúdo e anúncio no Brasil. Vale seguir para acompanhar de perto.</p>
+  <div class="guide">
+    <div class="person">
+      <h3>Gabi Melo</h3>
+      <a class="handle" href="https://www.instagram.com/gabimelodigital/" target="_blank" rel="noopener">@gabimelodigital</a>
+      <p>Comunidade Hangar. De onde vem a ideia de gravar uma vez em blocos e transformar em vários vídeos e formatos.</p>
+    </div>
+    <div class="person">
+      <h3>Léo Molina</h3>
+      <p>Especialista em aula e webinário que vende. De onde vem a estrutura dor → solução → prova e a escolha de cada fala pelo momento de quem assiste.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <p class="label">Como funciona</p>
+  <h2>Do roteiro ao anúncio</h2>
+  <div class="steps">
+    <div class="step"><h3>Você grava</h3><p>As partes abaixo, numa sessão só, no celular.</p></div>
+    <div class="step"><h3>A gente monta</h3><p>Edita, legenda e combina aberturas, explicações e finais.</p></div>
+    <div class="step"><h3>O teste decide</h3><p>As versões rodam lado a lado e a que traz mais resultado ganha verba.</p></div>
+    <div class="step"><h3>Próximo roteiro</h3><p>No mês seguinte, o roteiro parte do que funcionou.</p></div>
+  </div>
+</section>
+
+<section>
+  <p class="label">Antes de apertar o REC</p>
+  <h2>Checklist rápido</h2>
+  <div class="cols">
+    <div class="box"><h3>Câmera e luz</h3><ul class="check">
+      <li>Celular na vertical, câmera de trás, em 4K</li>
+      <li>Rosto no centro, uma palma de folga acima da cabeça</li>
+      <li>Luz de frente (janela ou ring light), nunca de costas</li>
+      <li>Microfone de lapela ou lugar silencioso</li>
+      <li>Roupa lisa, sem listras finas</li>
+    </ul></div>
+    <div class="box"><h3>Na hora de gravar</h3><ul class="check">
+      <li>Fale o nome do take antes (ex.: “gancho 3”)</li>
+      <li>Fique 2 segundos parado no começo e no fim</li>
+      <li>Errou? Respira e repete a frase inteira, sem parar</li>
+      <li>Cada abertura do bloco A, grave 2 vezes</li>
+      <li>Mande os arquivos originais pelo Drive (o WhatsApp comprime)</li>
+    </ul></div>
+    <div class="box warn"><h3>Dicas de quem ensina</h3><ul><li>Fale como na sua melhor aula: o mesmo jeito, as mesmas expressões.</li><li>Números e casos só os que você pode comprovar.</li><li>Aluno ou paciente só aparece com autorização por escrito.</li></ul></div>
+  </div>
+</section>
+
+<section>
+  <p class="label">O roteiro</p>
+  <h2>Os cinco blocos</h2>
+  <p class="legend"><mark>Trecho marcado</mark> = informação que precisamos confirmar com você antes de gravar. Pode ajustar com as suas palavras.</p>
+  <div class="sheet"><div class="rail"><b>A</b><small>15 min</small></div><div class="content"><h3>Aberturas</h3><p class="tip">Uma frase de 3 a 5 segundos, olhando para a câmera, com energia. É o que faz a pessoa parar de rolar.</p><div class="take"><span class="tid">G1</span><div><p>Quem aplica toxina e fica esperando o telefone tocar no fim de semana… eu sei o que é isso.</p></div></div><div class="take"><span class="tid">G2</span><div><p>Tem médico que já fez um monte de curso de botox e continua inseguro. Por quê?</p></div></div><div class="take"><span class="tid">G3</span><div><p>Botox seguro não é ponto decorado.</p></div></div><div class="take"><span class="tid">G4</span><div><p>Naturalidade não é usar pouco. E pouco também não é seguro.</p></div></div><div class="take"><span class="tid">G5</span><div><p>Sou dermatologista há <mark title="a confirmar">14 anos — confirmar 14 × 15</mark> e já atendi mais de 10 mil pacientes.</p></div></div><div class="take"><span class="tid">G6</span><div><p>Não tem um dia da minha vida que eu não faço botox. E o que mudou o meu resultado não foi a mão.</p></div></div></div></div>
+  <div class="sheet"><div class="rail"><b>B</b><small>15 min</small></div><div class="content"><h3>Explicações</h3><p class="tip">30 a 45 segundos cada. Não precisa decorar: entenda a ideia e fale do seu jeito.</p><div class="take"><span class="tid">C1</span><div><p>Sabe aquele momento em que o paciente senta na sua frente, pede botox, e bate a dúvida: pra onde eu vou? Eu sei o que é isso, eu já passei por isso. Muita gente acha que essa insegurança é falta de prática. Pior: acha que falta mão. Aí faz mais um curso, decora mais um mapa… e continua insegura. Porque quanto mais informação solta, mais confuso você fica na frente do paciente. O que falta não é ponto. É organizar o raciocínio antes da agulha. Segurança não começa na agulha. Segurança começa na sua decisão.</p></div></div><div class="take"><span class="tid">C2</span><div><p>Ponto perfeito não há. Cada rosto tem uma musculatura, e musculatura diferente é igual a conduta diferente. Por isso eu organizei a minha avaliação num passo a passo com nome: MIDAS. M, mapear a dinâmica muscular. I, interpretar o que você está vendo. D, definir o desejo do paciente. A, atuar com exatidão, no músculo certo, sem tiro no escuro. S, saber a profundidade. O ponto vira consequência da avaliação, e não um desenho copiado da internet. Na Imersão Prática Botox com Segurança eu mostro esse raciocínio aplicado, músculo a músculo, para médicos.</p></div></div><div class="take"><span class="tid">C3</span><div><p>Quando eu comecei, num consultório pequeno, atendendo basicamente convênio, quando aparecia um botox eu já soltava fogo de artifício. E a minha secretária não podia me ligar no fim de semana: o coração vinha parar na boca. Hoje eu faço botox todos os dias, e a maior parte dos meus pacientes chega por indicação de quem fez e gostou. O que mudou não foi a mão. Foi ter um processo de avaliação que eu repito em todo paciente. Se a Fernanda de dez anos atrás soubesse o que eu sei hoje… É essa curva que eu quero encurtar pra você.</p></div></div></div></div>
+  <div class="sheet"><div class="rail"><b>C</b><small>5 min</small></div><div class="content"><h3>Finais</h3><p class="tip">O convite do fim do vídeo. Curto e direto.</p><div class="take"><span class="tid">F1</span><div><p>Toca em saiba mais e garante o seu lugar na Imersão Prática Botox com Segurança. Exclusiva para médicos.</p></div></div><div class="take"><span class="tid">F2</span><div><p>Comenta MIDAS aqui embaixo que a gente te manda o link da Imersão.</p></div></div><div class="take"><span class="tid">F3</span><div><p>A próxima Imersão é <mark title="a confirmar">dia/mês/ano da próxima turma — confirmar</mark>, online, de R$997 por R$97 <mark title="a confirmar">confirmar valor 2027</mark>. Toca em saiba mais.</p></div></div></div></div>
+  <div class="sheet"><div class="rail"><b>D</b><small>15 min</small></div><div class="content"><h3>Respostas às dúvidas</h3><p class="tip">Leia a pergunta em voz alta e responda em 20 a 30 segundos.</p><div class="take"><span class="tid">D1</span><div><p class="q">Já fiz curso de botox e continuo insegura. Por que agora seria diferente?</p><p>Porque o que falta quase nunca é informação. Tem gente que já fez um monte de curso e está fazendo outro, porque continua insegura. Você pode ter mil mapas decorados na cabeça, mas falta uma organização. Na Imersão eu não te dou mais um mapa: eu te mostro como investigar antes de marcar. O ponto vira consequência da avaliação.</p></div></div><div class="take"><span class="tid">D2</span><div><p class="q">Acho que me falta mão. Não é prática que eu preciso?</p><p>Muita gente acha que é insegura porque falta prática. Pior ainda, acha que falta mão. Mas pra pegar uma seringuinha de botox desse tamanho, com uma agulhinha desse tamanho, mão não tem importância. O que dá firmeza é posição e apoio: maca inclinada, um tripezinho com o dedo. Apoia, aplica e inclina. O resto é raciocínio.</p></div></div><div class="take"><span class="tid">D3</span><div><p class="q">Estou começando agora. A Imersão é pra mim?</p><p>É. A maioria das pessoas que estão na Imersão são pessoas que estão começando, querendo largar plantão, sair do convênio ou começar a viver de estética. Eu também comecei assim, num consultório pequeno. Ela é exclusiva para médicos e parte do básico da avaliação: repouso, movimento, fala, foto. Quem já aplica também revê o próprio processo.</p></div></div><div class="take"><span class="tid">D4</span><div><p class="q">Aplicar menos não é o jeito mais seguro?</p><p>Naturalidade não é usar pouco. Usar pouco só tem uma certeza: vai durar pouco. E meia unidadezinha no lugar errado pode ser catastrófica. Segurança não é fazer menos, é saber por que você escolheu aquela dose e aquele músculo. Quando você não entende o porquê, qualquer número vira aposta. É isso que a gente organiza na Imersão.</p></div></div><div class="take"><span class="tid">D5</span><div><p class="q">É mais um curso. Vale mesmo a pena?</p><p>Eu mesma continuo fazendo curso, no Brasil e fora. E sempre que eu volto com uma dica que muda a minha prática, ela já valeu o preço. A Imersão é um dia para você ver o raciocínio aplicado, do jeito que eu faço no consultório, sem receita de bolo. Se fizer sentido, você continua comigo. <mark title="a confirmar">conferir se o valor da turma entra na fala</mark></p></div></div></div></div>
+  <div class="sheet"><div class="rail"><b>E</b><small>10 min</small></div><div class="content">
+    <h3>Imagens de apoio e fotos</h3>
+    <p class="tip">2 a 3 minutos de cenas sem fala, mais 10 fotos em alta com rosto inteiro e fundo limpo.</p>
+    <div class="cols"><div><p class="q" style="font-weight:600;margin-bottom:6px">Cenas</p><ul><li>Ela avaliando um paciente em repouso, em movimento e falando (só com autorização de imagem; sem antes/depois)</li><li>Teste da caneta feito nela mesma, de olhos fechados, câmera de frente</li><li>Mãos: apoio do dedo (&#x27;tripezinho&#x27;), seringa e agulha em close, sem marca de toxina visível</li><li>Ela anotando na ficha o desejo do paciente (ficha fictícia, sem nome)</li><li>Sala de foto com fundo preto montada (sem paciente identificável)</li><li>Ela caminhando na clínica, recepção e consultório, sem rosto de terceiros</li><li>Ela explicando no quadro ou em papel as letras do MIDAS</li></ul></div>
+    <div><p class="q" style="font-weight:600;margin-bottom:6px">Fotos</p><ul><li>Rosto inteiro, de frente, jaleco, fundo claro e limpo, sorriso leve</li><li>Rosto inteiro, braços cruzados, olhando para a câmera, fundo neutro</li><li>Meio corpo vertical com espaço livre acima da cabeça (para texto abaixo do rosto)</li><li>Segurando a seringa na altura do peito, olhando para a câmera, sem paciente</li><li>Ao lado da maca inclinada, sem paciente, mão apoiada</li><li>Sentada à mesa do consultório, anotando numa ficha, rosto inteiro visível</li><li>Apontando para o lado (espaço vazio para texto), expressão de explicação</li><li>Perfil 3/4, olhar pensativo, fundo escuro liso (para arte de fundo preto)</li><li>Aplicando em paciente com autorização assinada, rosto dela inteiro e do paciente fora de quadro</li><li>Foto descontraída rindo, rosto inteiro, fundo da clínica desfocado</li></ul></div></div>
+  </div></div>
+</section>
+
+<section>
+  <p class="label">Depois de gravar</p>
+  <h2>Como mandar</h2>
+  <p>Suba os vídeos originais na pasta do Drive que a GGD compartilhou com você e avise no WhatsApp. Em poucos dias as primeiras versões entram no ar, e no fim do mês você recebe o que funcionou melhor.</p>
+</section>
+
+<footer>GGD Growth Digital · Roteiro de gravação · Dra. Fernanda Fiori · dezembro/2026</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Roteiro de gravação · HOF Sem Segredos — Dr. Marcelo Germani</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500&family=Figtree:wght@400;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+:root{
+ --paper:#f6f7f9; --sheet:#ffffff; --ink:#1b2230; --muted:#5b6476; --line:#dde1e8;
+ --accent:#0e6b6b; --accent-soft:#e3f1f0; --warn:#9a4a00; --warn-soft:#fbefe2; --fill:#fff3b8;
+ --display:"Newsreader", Georgia, "Times New Roman", serif;
+ --body:"Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+ --mono:"JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+ --paper:#12161d; --sheet:#1a2029; --ink:#e7eaf0; --muted:#9aa3b5; --line:#2c3441;
+ --accent:#5cc2bd; --accent-soft:#16302f; --warn:#f0a35c; --warn-soft:#33251a; --fill:#4a4214; color-scheme:dark}}
+:root[data-theme="dark"]{
+ --paper:#12161d; --sheet:#1a2029; --ink:#e7eaf0; --muted:#9aa3b5; --line:#2c3441;
+ --accent:#5cc2bd; --accent-soft:#16302f; --warn:#f0a35c; --warn-soft:#33251a; --fill:#4a4214; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:16px/1.6 var(--body);margin:0;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:32px 64px}
+.wrap{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:44px}
+.eyebrow,.label{font:600 12px/1.4 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+h1{font:500 clamp(34px,6vw,50px)/1.08 var(--display);margin:8px 0 12px;text-wrap:balance}
+h2{font:500 30px/1.15 var(--display);margin:0;text-wrap:balance}
+h3{font:600 18px/1.3 var(--body);margin:0;text-wrap:balance}
+p{margin:0;max-width:68ch} .lead{font-size:18px;color:var(--muted)}
+.meta{color:var(--muted);font-size:14px}
+section{display:flex;flex-direction:column;gap:16px}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+ul,ol{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:6px}
+mark{background:var(--fill);color:inherit;border-radius:3px;padding:0 3px}
+.guide{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.person{background:var(--sheet);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.person .handle{font:500 14px var(--mono);text-decoration:none;align-self:flex-start;background:var(--accent-soft);padding:4px 10px;border-radius:99px}
+.person .handle:hover{text-decoration:underline}
+.person p{font-size:15px;color:var(--muted)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;counter-reset:s}
+.step{background:var(--sheet);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.step::before{counter-increment:s;content:"Passo " counter(s);font:600 12px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.step p{font-size:15px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.box{background:var(--sheet);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.box.warn{background:var(--warn-soft);border-color:transparent}
+.box.warn h3{color:var(--warn)}
+.check{list-style:none;padding:0}
+.check li{padding-left:26px;position:relative}
+.check li::before{content:"";position:absolute;left:2px;top:.4em;width:13px;height:13px;border:1.5px solid var(--muted);border-radius:3px}
+.sheet{display:grid;grid-template-columns:72px 1fr;background:var(--sheet);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.sheet .rail{background:var(--accent);color:var(--paper);display:flex;flex-direction:column;align-items:center;padding:16px 4px;gap:2px;text-align:center}
+.sheet .rail b{font:600 26px/1 var(--display)}
+.sheet .rail small{font-size:11px;opacity:.85}
+.sheet .content{padding:16px 18px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.take{display:grid;grid-template-columns:44px 1fr;gap:10px;padding-top:12px;border-top:1px solid var(--line)}
+.take:first-of-type{border-top:0;padding-top:0}
+.tid{font:500 13px/1.7 var(--mono);color:var(--accent)}
+.take p{font-size:16.5px}
+.take .q{font-weight:600;margin-bottom:4px}
+.tip{font-size:14px;color:var(--muted)}
+.legend{font-size:14px;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:13px}
+@media (max-width:520px){.sheet{grid-template-columns:1fr}.sheet .rail{flex-direction:row;justify-content:flex-start;gap:10px;padding:10px 16px}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="eyebrow">GGD Growth Digital · Roteiro de gravação · dezembro/2026</p>
+  <h1>Roteiro de gravação · HOF Sem Segredos — Dr. Marcelo Germani</h1>
+  <p class="lead">Uma sessão de mais ou menos 1 hora, gravada em partes curtas. Com elas a gente monta dezenas de versões de anúncio e descobre, no teste, qual fala traz mais resultado. O texto já está no seu jeito de falar: leia, ajuste o que quiser e grave.</p>
+</header>
+
+<section>
+  <p class="label">Quem nos guia</p>
+  <h2>O método por trás deste roteiro</h2>
+  <p>Este formato de gravação vem do que estudamos com quem está na frente do uso de IA para conteúdo e anúncio no Brasil. Vale seguir para acompanhar de perto.</p>
+  <div class="guide">
+    <div class="person">
+      <h3>Gabi Melo</h3>
+      <a class="handle" href="https://www.instagram.com/gabimelodigital/" target="_blank" rel="noopener">@gabimelodigital</a>
+      <p>Comunidade Hangar. De onde vem a ideia de gravar uma vez em blocos e transformar em vários vídeos e formatos.</p>
+    </div>
+    <div class="person">
+      <h3>Léo Molina</h3>
+      <p>Especialista em aula e webinário que vende. De onde vem a estrutura dor → solução → prova e a escolha de cada fala pelo momento de quem assiste.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <p class="label">Como funciona</p>
+  <h2>Do roteiro ao anúncio</h2>
+  <div class="steps">
+    <div class="step"><h3>Você grava</h3><p>As partes abaixo, numa sessão só, no celular.</p></div>
+    <div class="step"><h3>A gente monta</h3><p>Edita, legenda e combina aberturas, explicações e finais.</p></div>
+    <div class="step"><h3>O teste decide</h3><p>As versões rodam lado a lado e a que traz mais resultado ganha verba.</p></div>
+    <div class="step"><h3>Próximo roteiro</h3><p>No mês seguinte, o roteiro parte do que funcionou.</p></div>
+  </div>
+</section>
+
+<section>
+  <p class="label">Antes de apertar o REC</p>
+  <h2>Checklist rápido</h2>
+  <div class="cols">
+    <div class="box"><h3>Câmera e luz</h3><ul class="check">
+      <li>Celular na vertical, câmera de trás, em 4K</li>
+      <li>Rosto no centro, uma palma de folga acima da cabeça</li>
+      <li>Luz de frente (janela ou ring light), nunca de costas</li>
+      <li>Microfone de lapela ou lugar silencioso</li>
+      <li>Roupa lisa, sem listras finas</li>
+    </ul></div>
+    <div class="box"><h3>Na hora de gravar</h3><ul class="check">
+      <li>Fale o nome do take antes (ex.: “gancho 3”)</li>
+      <li>Fique 2 segundos parado no começo e no fim</li>
+      <li>Errou? Respira e repete a frase inteira, sem parar</li>
+      <li>Cada abertura do bloco A, grave 2 vezes</li>
+      <li>Mande os arquivos originais pelo Drive (o WhatsApp comprime)</li>
+    </ul></div>
+    <div class="box warn"><h3>Dicas de quem ensina</h3><ul><li>Fale como na sua melhor aula: o mesmo jeito, as mesmas expressões.</li><li>Números e casos só os que você pode comprovar.</li><li>Aluno ou paciente só aparece com autorização por escrito.</li></ul></div>
+  </div>
+</section>
+
+<section>
+  <p class="label">O roteiro</p>
+  <h2>Os cinco blocos</h2>
+  <p class="legend"><mark>Trecho marcado</mark> = informação que precisamos confirmar com você antes de gravar. Pode ajustar com as suas palavras.</p>
+  <div class="sheet"><div class="rail"><b>A</b><small>15 min</small></div><div class="content"><h3>Aberturas</h3><p class="tip">Uma frase de 3 a 5 segundos, olhando para a câmera, com energia. É o que faz a pessoa parar de rolar.</p><div class="take"><span class="tid">G1</span><div><p>Quem está começando na harmonização costuma pular a etapa mais importante.</p></div></div><div class="take"><span class="tid">G2</span><div><p>Ver a técnica na tela é uma coisa. Aplicar num paciente real é outra.</p></div></div><div class="take"><span class="tid">G3</span><div><p>Harmonização facial não é moda. É planejamento e técnica. E isso se aprende numa ordem.</p></div></div><div class="take"><span class="tid">G4</span><div><p>Intercorrência não se resolve na hora. Se resolve antes, no planejamento.</p></div></div><div class="take"><span class="tid">G5</span><div><p>Todo profissional experiente já foi iniciante. Eu também fui.</p></div></div><div class="take"><span class="tid">G6</span><div><p>Turma de <mark title="a confirmar">nº de vagas — confirmar</mark>, com prática supervisionada em paciente real. É assim o HSS ONE.</p></div></div></div></div>
+  <div class="sheet"><div class="rail"><b>B</b><small>15 min</small></div><div class="content"><h3>Explicações</h3><p class="tip">30 a 45 segundos cada. Não precisa decorar: entenda a ideia e fale do seu jeito.</p><div class="take"><span class="tid">C1</span><div><p>Quem está começando na harmonização geralmente faz assim: assiste muito conteúdo, faz um curso de fim de semana só observando e vai para o primeiro paciente com mais dúvida do que segurança. Aí aparece o medo de intercorrência, o medo de errar o produto, o medo de travar na hora. E a culpa não é de quem está começando. É de um caminho que pula etapas: anatomia aplicada, planejamento, mão na massa supervisionada. Foi para isso que a gente criou o HSS ONE: para você começar na HOF pelo caminho certo, com quem ensina e aplica todos os dias.</p></div></div><div class="take"><span class="tid">C2</span><div><p>O HSS ONE é a imersão presencial da HOF Sem Segredos para quem está começando ou quer aprimorar a base. <mark title="a confirmar">Formato da edição de março — confirmar: em dez/2026 foram teoria e hands-on em modelos de simulação + prática clínica supervisionada em pacientes reais</mark>. Anatomia aplicada, toxina botulínica, ácido hialurônico e intercorrências, nessa ordem, porque é a ordem que dá segurança. Você não vai só observar: vai aplicar com supervisão do lado. São <mark title="a confirmar">2 dias — confirmar</mark> em São Paulo, <mark title="a confirmar">local — confirmar se é a Merz Hauz</mark>, e a turma é pequena de propósito.</p></div></div><div class="take"><span class="tid">C3</span><div><p><mark title="a confirmar">Depoimento de aluna de turma anterior do HSS ONE, com autorização: como chegou, o que fez no curso, como saiu — confirmar com o time</mark>. Ou, se não houver depoimento: bastidor. Eu e <mark title="a confirmar">professora</mark> mostrando a sala de prática, os modelos de simulação, o paciente sendo avaliado antes de qualquer aplicação. É isso que a gente quer que você viva: sair da teoria e aplicar com segurança, do jeito que a HOF Sem Segredos ensina. As vagas são poucas e vendidas em lotes. Fala com o nosso time e garante a sua.</p></div></div></div></div>
+  <div class="sheet"><div class="rail"><b>C</b><small>5 min</small></div><div class="content"><h3>Finais</h3><p class="tip">O convite do fim do vídeo. Curto e direto.</p><div class="take"><span class="tid">F1</span><div><p>Toque em Enviar mensagem e fale com o nosso time.</p></div></div><div class="take"><span class="tid">F2</span><div><p>Me chama no direct com a palavra ONE que o time te passa tudo.</p></div></div><div class="take"><span class="tid">F3</span><div><p>19 e 20 de março, em São Paulo. Turma pequena. Fala com o time e garante a sua vaga.</p></div></div></div></div>
+  <div class="sheet"><div class="rail"><b>D</b><small>15 min</small></div><div class="content"><h3>Respostas às dúvidas</h3><p class="tip">Leia a pergunta em voz alta e responda em 20 a 30 segundos.</p><div class="take"><span class="tid">D1</span><div><p class="q">Nunca apliquei nada. O curso é para mim?</p><p>É exatamente para você. O HSS ONE foi pensado para quem está começando: a gente parte da anatomia aplicada e do planejamento antes de qualquer agulha. Todo profissional experiente já foi iniciante. O que faz diferença é começar pela ordem certa e com supervisão. Ninguém começa sabendo, e ninguém precisa começar sozinho.</p></div></div><div class="take"><span class="tid">D2</span><div><p class="q">Vou aplicar de verdade ou só assistir?</p><p>Você não vai só observar. <mark title="a confirmar">Confirmar formato de março: em dez/2026, teoria e hands-on em modelos de simulação + prática clínica supervisionada em paciente real</mark>. A ideia é sair do curso tendo feito, com alguém do lado corrigindo a sua mão. É isso que transforma conteúdo em confiança na hora de atender o primeiro paciente.</p></div></div><div class="take"><span class="tid">D3</span><div><p class="q">Tenho medo de intercorrência. Como o curso trata isso?</p><p>Intercorrência é conteúdo do curso, não um assunto escondido. A maior parte se previne no planejamento: escolha do produto, anatomia, técnica de injeção lenta, aspiração. E a gente ensina o que fazer se acontecer. Segurança vem de saber o porquê de cada passo. Quem entende o porquê não trava na hora.</p></div></div><div class="take"><span class="tid">D4</span><div><p class="q">Quem pode fazer? Só dentista?</p><p><mark title="a confirmar">Confirmar com o time as formações aceitas na edição de março — no formulário de dez/2026 farmacêutico contava como qualificado</mark>. Fala com o nosso time pelo WhatsApp que eles te confirmam se a sua formação permite a prática. Assim você não perde tempo com uma turma que não vai poder aproveitar.</p></div></div><div class="take"><span class="tid">D5</span><div><p class="q">Qual o valor? Dá para parcelar?</p><p>A turma é vendida em lotes e o valor muda conforme as vagas acabam. <mark title="a confirmar">Valores e parcelamento de março — confirmar com o time, não citar no vídeo</mark>. O caminho mais rápido é tocar em Enviar mensagem: o time te passa o lote atual e as condições. As vagas são limitadas, então vale falar cedo.</p></div></div></div></div>
+  <div class="sheet"><div class="rail"><b>E</b><small>10 min</small></div><div class="content">
+    <h3>Imagens de apoio e fotos</h3>
+    <p class="tip">2 a 3 minutos de cenas sem fala, mais 10 fotos em alta com rosto inteiro e fundo limpo.</p>
+    <div class="cols"><div><p class="q" style="font-weight:600;margin-bottom:6px">Cenas</p><ul><li>Sala de prática montada: macas, bandejas, seringas e produtos (sem marca em destaque, a confirmar com o time se pode mostrar)</li><li>Mãos de aluna aplicando em modelo de simulação, com professora do lado</li><li>Marcelo/professora marcando pontos de anatomia num rosto de modelo (sem resultado antes/depois)</li><li>Close de seringa e aspiração lenta (como no vídeo BLK39 da Black)</li><li>Turma em auditório prestando atenção / anotando</li><li>Entrega de certificado ao fim do curso</li><li>Fachada e interior do local do curso em São Paulo</li><li>Marcelo caminhando pela sala de prática orientando alunas</li></ul></div>
+    <div><p class="q" style="font-weight:600;margin-bottom:6px">Fotos</p><ul><li>Marcelo retrato frontal em estúdio, fundo escuro liso, rosto inteiro com folga acima da cabeça (padrão das fotos IMG_1548–1551 que agradaram)</li><li>Marcelo de terno, meio corpo, braços cruzados, fundo escuro</li><li>Marcelo orientando aluna no paciente/modelo, rosto dele inteiro e visível (como DSC04392)</li><li>Marcelo sorrindo, fundo claro liso</li><li>Marcelo segurando seringa/produto, rosto inteiro no topo da foto</li><li>Professora da edição de março, retrato frontal fundo liso, rosto inteiro</li><li>Marcelo e professora juntos, plano médio, fundo limpo</li><li>Turma do HSS ONE em grupo (com autorização), todos com rosto inteiro</li><li>Aluna aplicando com supervisão, foco nas mãos (sem rosto de paciente)</li><li>Marcelo em pé apontando para baixo (espaço para texto abaixo do rosto)</li></ul></div></div>
+  </div></div>
+</section>
+
+<section>
+  <p class="label">Depois de gravar</p>
+  <h2>Como mandar</h2>
+  <p>Suba os vídeos originais na pasta do Drive que a GGD compartilhou com você e avise no WhatsApp. Em poucos dias as primeiras versões entram no ar, e no fim do mês você recebe o que funcionou melhor.</p>
+</section>
+
+<footer>GGD Growth Digital · Roteiro de gravação · HOF Sem Segredos — Dr. Marcelo Germani · dezembro/2026</footer>
+</div>
+</body>
+</html>

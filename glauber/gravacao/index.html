@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Roteiro de gravação · Dr. Glauber Voltan (NervUS)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500&family=Figtree:wght@400;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+:root{
+ --paper:#f6f7f9; --sheet:#ffffff; --ink:#1b2230; --muted:#5b6476; --line:#dde1e8;
+ --accent:#0e6b6b; --accent-soft:#e3f1f0; --warn:#9a4a00; --warn-soft:#fbefe2; --fill:#fff3b8;
+ --display:"Newsreader", Georgia, "Times New Roman", serif;
+ --body:"Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+ --mono:"JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+ --paper:#12161d; --sheet:#1a2029; --ink:#e7eaf0; --muted:#9aa3b5; --line:#2c3441;
+ --accent:#5cc2bd; --accent-soft:#16302f; --warn:#f0a35c; --warn-soft:#33251a; --fill:#4a4214; color-scheme:dark}}
+:root[data-theme="dark"]{
+ --paper:#12161d; --sheet:#1a2029; --ink:#e7eaf0; --muted:#9aa3b5; --line:#2c3441;
+ --accent:#5cc2bd; --accent-soft:#16302f; --warn:#f0a35c; --warn-soft:#33251a; --fill:#4a4214; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:16px/1.6 var(--body);margin:0;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:32px 64px}
+.wrap{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:44px}
+.eyebrow,.label{font:600 12px/1.4 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+h1{font:500 clamp(34px,6vw,50px)/1.08 var(--display);margin:8px 0 12px;text-wrap:balance}
+h2{font:500 30px/1.15 var(--display);margin:0;text-wrap:balance}
+h3{font:600 18px/1.3 var(--body);margin:0;text-wrap:balance}
+p{margin:0;max-width:68ch} .lead{font-size:18px;color:var(--muted)}
+.meta{color:var(--muted);font-size:14px}
+section{display:flex;flex-direction:column;gap:16px}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+ul,ol{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:6px}
+mark{background:var(--fill);color:inherit;border-radius:3px;padding:0 3px}
+.guide{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.person{background:var(--sheet);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.person .handle{font:500 14px var(--mono);text-decoration:none;align-self:flex-start;background:var(--accent-soft);padding:4px 10px;border-radius:99px}
+.person .handle:hover{text-decoration:underline}
+.person p{font-size:15px;color:var(--muted)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;counter-reset:s}
+.step{background:var(--sheet);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.step::before{counter-increment:s;content:"Passo " counter(s);font:600 12px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.step p{font-size:15px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.box{background:var(--sheet);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.box.warn{background:var(--warn-soft);border-color:transparent}
+.box.warn h3{color:var(--warn)}
+.check{list-style:none;padding:0}
+.check li{padding-left:26px;position:relative}
+.check li::before{content:"";position:absolute;left:2px;top:.4em;width:13px;height:13px;border:1.5px solid var(--muted);border-radius:3px}
+.sheet{display:grid;grid-template-columns:72px 1fr;background:var(--sheet);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.sheet .rail{background:var(--accent);color:var(--paper);display:flex;flex-direction:column;align-items:center;padding:16px 4px;gap:2px;text-align:center}
+.sheet .rail b{font:600 26px/1 var(--display)}
+.sheet .rail small{font-size:11px;opacity:.85}
+.sheet .content{padding:16px 18px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.take{display:grid;grid-template-columns:44px 1fr;gap:10px;padding-top:12px;border-top:1px solid var(--line)}
+.take:first-of-type{border-top:0;padding-top:0}
+.tid{font:500 13px/1.7 var(--mono);color:var(--accent)}
+.take p{font-size:16.5px}
+.take .q{font-weight:600;margin-bottom:4px}
+.tip{font-size:14px;color:var(--muted)}
+.legend{font-size:14px;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:13px}
+@media (max-width:520px){.sheet{grid-template-columns:1fr}.sheet .rail{flex-direction:row;justify-content:flex-start;gap:10px;padding:10px 16px}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="eyebrow">GGD Growth Digital · Roteiro de gravação · dezembro/2026</p>
+  <h1>Roteiro de gravação · Dr. Glauber Voltan (NervUS)</h1>
+  <p class="lead">Uma sessão de mais ou menos 1 hora, gravada em partes curtas. Com elas a gente monta dezenas de versões de anúncio e descobre, no teste, qual fala traz mais resultado. O texto já está no seu jeito de falar: leia, ajuste o que quiser e grave.</p>
+</header>
+
+<section>
+  <p class="label">Quem nos guia</p>
+  <h2>O método por trás deste roteiro</h2>
+  <p>Este formato de gravação vem do que estudamos com quem está na frente do uso de IA para conteúdo e anúncio no Brasil. Vale seguir para acompanhar de perto.</p>
+  <div class="guide">
+    <div class="person">
+      <h3>Gabi Melo</h3>
+      <a class="handle" href="https://www.instagram.com/gabimelodigital/" target="_blank" rel="noopener">@gabimelodigital</a>
+      <p>Comunidade Hangar. De onde vem a ideia de gravar uma vez em blocos e transformar em vários vídeos e formatos.</p>
+    </div>
+    <div class="person">
+      <h3>Léo Molina</h3>
+      <p>Especialista em aula e webinário que vende. De onde vem a estrutura dor → solução → prova e a escolha de cada fala pelo momento de quem assiste.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <p class="label">Como funciona</p>
+  <h2>Do roteiro ao anúncio</h2>
+  <div class="steps">
+    <div class="step"><h3>Você grava</h3><p>As partes abaixo, numa sessão só, no celular.</p></div>
+    <div class="step"><h3>A gente monta</h3><p>Edita, legenda e combina aberturas, explicações e finais.</p></div>
+    <div class="step"><h3>O teste decide</h3><p>As versões rodam lado a lado e a que traz mais resultado ganha verba.</p></div>
+    <div class="step"><h3>Próximo roteiro</h3><p>No mês seguinte, o roteiro parte do que funcionou.</p></div>
+  </div>
+</section>
+
+<section>
+  <p class="label">Antes de apertar o REC</p>
+  <h2>Checklist rápido</h2>
+  <div class="cols">
+    <div class="box"><h3>Câmera e luz</h3><ul class="check">
+      <li>Celular na vertical, câmera de trás, em 4K</li>
+      <li>Rosto no centro, uma palma de folga acima da cabeça</li>
+      <li>Luz de frente (janela ou ring light), nunca de costas</li>
+      <li>Microfone de lapela ou lugar silencioso</li>
+      <li>Roupa lisa, sem listras finas</li>
+    </ul></div>
+    <div class="box"><h3>Na hora de gravar</h3><ul class="check">
+      <li>Fale o nome do take antes (ex.: “gancho 3”)</li>
+      <li>Fique 2 segundos parado no começo e no fim</li>
+      <li>Errou? Respira e repete a frase inteira, sem parar</li>
+      <li>Cada abertura do bloco A, grave 2 vezes</li>
+      <li>Mande os arquivos originais pelo Drive (o WhatsApp comprime)</li>
+    </ul></div>
+    <div class="box warn"><h3>Dicas de quem ensina</h3><ul><li>Fale como na sua melhor aula: o mesmo jeito, as mesmas expressões.</li><li>Números e casos só os que você pode comprovar.</li><li>Aluno ou paciente só aparece com autorização por escrito.</li></ul></div>
+  </div>
+</section>
+
+<section>
+  <p class="label">O roteiro</p>
+  <h2>Os cinco blocos</h2>
+  <p class="legend"><mark>Trecho marcado</mark> = informação que precisamos confirmar com você antes de gravar. Pode ajustar com as suas palavras.</p>
+  <div class="sheet"><div class="rail"><b>A</b><small>15 min</small></div><div class="content"><h3>Aberturas</h3><p class="tip">Uma frase de 3 a 5 segundos, olhando para a câmera, com energia. É o que faz a pessoa parar de rolar.</p><div class="take"><span class="tid">G1</span><div><p>Laudo genérico deixa o médico invisível. Ninguém lê o nome dele.</p></div></div><div class="take"><span class="tid">G2</span><div><p>Eu já tive medo de concluir um laudo de nervo.</p></div></div><div class="take"><span class="tid">G3</span><div><p>Pediram ultrassom de um nódulo doloroso no tornozelo. Não era só um nódulo.</p></div></div><div class="take"><span class="tid">G4</span><div><p>O nervo não aparece pra quem procura no escuro. Aparece pra quem sabe o caminho.</p></div></div><div class="take"><span class="tid">G5</span><div><p>Eu moro numa cidade de 40 mil habitantes, a 760 km da capital. Demanda se cria.</p></div></div><div class="take"><span class="tid">G6</span><div><p><mark title="a confirmar">Nº de exames de nervo — confirmar 2.200/2.250/2.500</mark> exames de nervo na minha agenda. E eu comecei como paciente.</p></div></div></div></div>
+  <div class="sheet"><div class="rail"><b>B</b><small>15 min</small></div><div class="content"><h3>Explicações</h3><p class="tip">30 a 45 segundos cada. Não precisa decorar: entenda a ideia e fale do seu jeito.</p><div class="take"><span class="tid">C1</span><div><p>O pedido chega assim: &#x27;US nervos&#x27;. E a gente tem que ser adivinho. Você desliza o gel, caça o nervo, mede, escreve que está normal e manda. Respondeu a pergunta. Mas resolveu o caso? Se o laudo é genérico, você fica invisível: ninguém lê o seu nome. E o laudo ruim apaga um exame bom. Eu já tive medo de concluir. Já tive laudo rejeitado. O problema não era o aparelho. Era procurar no escuro, sem método, e virar refém de tabela. Pessoal, gravem isso: nós não somos operadores de ultrassom. Somos médicos.</p></div></div><div class="take"><span class="tid">C2</span><div><p>O nervo não aparece pra quem procura no escuro. Aparece pra quem sabe o caminho. Por isso eu organizei o exame num método: MARCAR. Mentalidade médica, Aparelho, Referência anatômica, Caminho do nervo, Aferição e Raciocínio. Primeiro o landmark, depois o nervo. Pensa antes de medir. E a medida não decide sozinha: tabela é o começo de um raciocínio, não o fim da decisão. Assimetria e focalização mudam a conclusão. Máquina top, na mão de quem não tem método, só entrega imagem. É esse caminho, do ajuste do aparelho ao laudo, que eu mostro na Imersão, 100% online.</p></div></div><div class="take"><span class="tid">C3</span><div><p>Eu comecei de verdade como paciente. Investigando uma neuropatia, com atrofia na mão direita, o transdutor começou a cair. Fui procurar curso de ultrassom de nervos no Brasil: zero. Fui parar num congresso mundial na Eslovênia. Comecei com um aparelho simples, e quando não tinha aparelho, aluguei. Hoje eu moro numa cidade de 40 mil habitantes, no interior do Mato Grosso, e a minha agenda tem <mark title="a confirmar">nº de exames de nervo — confirmar</mark>. Demanda se cria. Eu não nasci pronto: eu li, apanhei. E esse caminho, que me levou anos, eu quero encurtar pra você.</p></div></div></div></div>
+  <div class="sheet"><div class="rail"><b>C</b><small>5 min</small></div><div class="content"><h3>Finais</h3><p class="tip">O convite do fim do vídeo. Curto e direto.</p><div class="take"><span class="tid">F1</span><div><p>Toca em saiba mais e conhece a Imersão Prática Dominando US de Nervos Periféricos. 100% online, para médicos.</p></div></div><div class="take"><span class="tid">F2</span><div><p>Comenta NERVO aqui embaixo que a gente te manda o link da Imersão.</p></div></div></div></div>
+  <div class="sheet"><div class="rail"><b>D</b><small>15 min</small></div><div class="content"><h3>Respostas às dúvidas</h3><p class="tip">Leia a pergunta em voz alta e responda em 20 a 30 segundos.</p><div class="take"><span class="tid">D1</span><div><p class="q">Meu aparelho não é top. Dá pra fazer nervo?</p><p>Aparelho top é pré-requisito? Não é. Eu comecei com um aparelho simples, uma sonda de 3 a 10 megahertz, e quando não tinha aparelho, eu aluguei até conseguir comprar. Máquina top, na mão de quem não tem método, só entrega imagem. Não tem aparelho ruim, é a mão esquerda que não está funcionando. Começa com o que você tem.</p></div></div><div class="take"><span class="tid">D2</span><div><p class="q">Na minha região ninguém pede esse exame.</p><p>Demanda se cria. Eu sou a prova disso: moro numa cidade de 40 mil habitantes, no interior do Mato Grosso, a 760 km da capital, e estou no interior do interior feliz da vida. O exame de nervo aparece quando o seu laudo começa a responder o que o colega precisa. O laudo bom continua trabalhando por você depois que o paciente sai da sala.</p></div></div><div class="take"><span class="tid">D3</span><div><p class="q">Nunca fiz ultrassom de nervo. Consigo acompanhar?</p><p>Consegue, porque a gente começa pelo caminho, não pelo nervo. Pensa antes de medir: procura o landmark antes de procurar o nervo. No cotovelo, olecrano e epicôndilo medial: colocou, apareceu. O nervo sempre esteve ali, a gente é que não sabia encontrar. Eu não nasci pronto, ninguém nasce. A Imersão vai do ajuste do aparelho ao laudo.</p></div></div><div class="take"><span class="tid">D4</span><div><p class="q">Não é só medir a área e comparar com a tabela?</p><p>Como usar a CSA sem virar refém de número, sem virar papagaio de tabela? Quando a medida normal não é normal, é um nervo alterado. Já ouvi muito: &#x27;Pô Glauber, 8 não é espessado&#x27;, mas é neuropático, porque deu diferença. Assimetria e focalização mudam a conclusão. CSA normal nunca encerra o caso. Tabela é o começo de um raciocínio, não o fim.</p></div></div><div class="take"><span class="tid">D5</span><div><p class="q">E se eu não tiver certeza na hora de laudar?</p><p>Segurança não é fingir certeza. Linguagem cautelosa não é fraqueza, e o ultrassom não é um oráculo. O que dá segurança é critério: laudo forte não nasce de &#x27;eu acho&#x27;, nasce do critério. E não promete mais do que vai entregar. Se eu não souber, eu sei onde procurar. Se eu não souber onde procurar, eu sei para quem perguntar.</p></div></div></div></div>
+  <div class="sheet"><div class="rail"><b>E</b><small>10 min</small></div><div class="content">
+    <h3>Imagens de apoio e fotos</h3>
+    <p class="tip">2 a 3 minutos de cenas sem fala, mais 10 fotos em alta com rosto inteiro e fundo limpo.</p>
+    <div class="cols"><div><p class="q" style="font-weight:600;margin-bottom:6px">Cenas</p><ul><li>Tela do ultrassom em varredura de nervo (vídeo, sem dado de paciente; usar voluntário/modelo)</li><li>Mão segurando o transdutor no landmark do cotovelo (olecrano/epicôndilo medial), em voluntário</li><li>Ele ajustando botões do aparelho (ganho, profundidade, faixa dinâmica)</li><li>Ele digitando um laudo no computador (laudo fictício, tela borrada se necessário)</li><li>Sala de exame na penumbra, ele de costas para a câmera olhando a tela</li><li>Fachada/rua da cidade no interior do Mato Grosso e chegada à clínica</li><li>Ele folheando artigos/tese na mesa</li><li>Ele escrevendo as letras do MARCAR num quadro ou papel</li></ul></div>
+    <div><p class="q" style="font-weight:600;margin-bottom:6px">Fotos</p><ul><li>Rosto inteiro, de frente, jaleco, fundo claro e limpo (a IMG01_006 campeã é clara, com foto dele)</li><li>Segurando o transdutor na altura do peito, olhando para a câmera</li><li>Ao lado da tela do ultrassom ligada, rosto inteiro, apontando para a imagem</li><li>Braços cruzados, meio corpo vertical, espaço livre acima da cabeça</li><li>Sentado laudando, virado para a câmera, rosto inteiro</li><li>Sorrindo, de frente, fundo escuro liso (para arte escura tipo NEW_CANVA_LEO_07)</li><li>Perfil 3/4 olhando a tela do aparelho, sala na penumbra</li><li>Examinando um voluntário no cotovelo, rosto dele inteiro visível, voluntário de costas</li><li>Em frente a quadro/slides de aula, rosto inteiro</li><li>Foto descontraída rindo, rosto inteiro, fundo da clínica desfocado</li></ul></div></div>
+  </div></div>
+</section>
+
+<section>
+  <p class="label">Depois de gravar</p>
+  <h2>Como mandar</h2>
+  <p>Suba os vídeos originais na pasta do Drive que a GGD compartilhou com você e avise no WhatsApp. Em poucos dias as primeiras versões entram no ar, e no fim do mês você recebe o que funcionou melhor.</p>
+</section>
+
+<footer>GGD Growth Digital · Roteiro de gravação · Dr. Glauber Voltan (NervUS) · dezembro/2026</footer>
+</div>
+</body>
+</html>

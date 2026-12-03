@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Roteiro de gravação · Amanda Arantes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500&family=Figtree:wght@400;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+:root{
+ --paper:#f6f7f9; --sheet:#ffffff; --ink:#1b2230; --muted:#5b6476; --line:#dde1e8;
+ --accent:#0e6b6b; --accent-soft:#e3f1f0; --warn:#9a4a00; --warn-soft:#fbefe2; --fill:#fff3b8;
+ --display:"Newsreader", Georgia, "Times New Roman", serif;
+ --body:"Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+ --mono:"JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+ --paper:#12161d; --sheet:#1a2029; --ink:#e7eaf0; --muted:#9aa3b5; --line:#2c3441;
+ --accent:#5cc2bd; --accent-soft:#16302f; --warn:#f0a35c; --warn-soft:#33251a; --fill:#4a4214; color-scheme:dark}}
+:root[data-theme="dark"]{
+ --paper:#12161d; --sheet:#1a2029; --ink:#e7eaf0; --muted:#9aa3b5; --line:#2c3441;
+ --accent:#5cc2bd; --accent-soft:#16302f; --warn:#f0a35c; --warn-soft:#33251a; --fill:#4a4214; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:16px/1.6 var(--body);margin:0;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:32px 64px}
+.wrap{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:44px}
+.eyebrow,.label{font:600 12px/1.4 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+h1{font:500 clamp(34px,6vw,50px)/1.08 var(--display);margin:8px 0 12px;text-wrap:balance}
+h2{font:500 30px/1.15 var(--display);margin:0;text-wrap:balance}
+h3{font:600 18px/1.3 var(--body);margin:0;text-wrap:balance}
+p{margin:0;max-width:68ch} .lead{font-size:18px;color:var(--muted)}
+.meta{color:var(--muted);font-size:14px}
+section{display:flex;flex-direction:column;gap:16px}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+ul,ol{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:6px}
+mark{background:var(--fill);color:inherit;border-radius:3px;padding:0 3px}
+.guide{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.person{background:var(--sheet);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.person .handle{font:500 14px var(--mono);text-decoration:none;align-self:flex-start;background:var(--accent-soft);padding:4px 10px;border-radius:99px}
+.person .handle:hover{text-decoration:underline}
+.person p{font-size:15px;color:var(--muted)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;counter-reset:s}
+.step{background:var(--sheet);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.step::before{counter-increment:s;content:"Passo " counter(s);font:600 12px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.step p{font-size:15px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.box{background:var(--sheet);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.box.warn{background:var(--warn-soft);border-color:transparent}
+.box.warn h3{color:var(--warn)}
+.check{list-style:none;padding:0}
+.check li{padding-left:26px;position:relative}
+.check li::before{content:"";position:absolute;left:2px;top:.4em;width:13px;height:13px;border:1.5px solid var(--muted);border-radius:3px}
+.sheet{display:grid;grid-template-columns:72px 1fr;background:var(--sheet);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.sheet .rail{background:var(--accent);color:var(--paper);display:flex;flex-direction:column;align-items:center;padding:16px 4px;gap:2px;text-align:center}
+.sheet .rail b{font:600 26px/1 var(--display)}
+.sheet .rail small{font-size:11px;opacity:.85}
+.sheet .content{padding:16px 18px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.take{display:grid;grid-template-columns:44px 1fr;gap:10px;padding-top:12px;border-top:1px solid var(--line)}
+.take:first-of-type{border-top:0;padding-top:0}
+.tid{font:500 13px/1.7 var(--mono);color:var(--accent)}
+.take p{font-size:16.5px}
+.take .q{font-weight:600;margin-bottom:4px}
+.tip{font-size:14px;color:var(--muted)}
+.legend{font-size:14px;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:13px}
+@media (max-width:520px){.sheet{grid-template-columns:1fr}.sheet .rail{flex-direction:row;justify-content:flex-start;gap:10px;padding:10px 16px}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="eyebrow">GGD Growth Digital · Roteiro de gravação · dezembro/2026</p>
+  <h1>Roteiro de gravação · Amanda Arantes</h1>
+  <p class="lead">Uma sessão de mais ou menos 1 hora, gravada em partes curtas. Com elas a gente monta dezenas de versões de anúncio e descobre, no teste, qual fala traz mais resultado. O texto já está no seu jeito de falar: leia, ajuste o que quiser e grave.</p>
+</header>
+
+<section>
+  <p class="label">Quem nos guia</p>
+  <h2>O método por trás deste roteiro</h2>
+  <p>Este formato de gravação vem do que estudamos com quem está na frente do uso de IA para conteúdo e anúncio no Brasil. Vale seguir para acompanhar de perto.</p>
+  <div class="guide">
+    <div class="person">
+      <h3>Gabi Melo</h3>
+      <a class="handle" href="https://www.instagram.com/gabimelodigital/" target="_blank" rel="noopener">@gabimelodigital</a>
+      <p>Comunidade Hangar. De onde vem a ideia de gravar uma vez em blocos e transformar em vários vídeos e formatos.</p>
+    </div>
+    <div class="person">
+      <h3>Léo Molina</h3>
+      <p>Especialista em aula e webinário que vende. De onde vem a estrutura dor → solução → prova e a escolha de cada fala pelo momento de quem assiste.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <p class="label">Como funciona</p>
+  <h2>Do roteiro ao anúncio</h2>
+  <div class="steps">
+    <div class="step"><h3>Você grava</h3><p>As partes abaixo, numa sessão só, no celular.</p></div>
+    <div class="step"><h3>A gente monta</h3><p>Edita, legenda e combina aberturas, explicações e finais.</p></div>
+    <div class="step"><h3>O teste decide</h3><p>As versões rodam lado a lado e a que traz mais resultado ganha verba.</p></div>
+    <div class="step"><h3>Próximo roteiro</h3><p>No mês seguinte, o roteiro parte do que funcionou.</p></div>
+  </div>
+</section>
+
+<section>
+  <p class="label">Antes de apertar o REC</p>
+  <h2>Checklist rápido</h2>
+  <div class="cols">
+    <div class="box"><h3>Câmera e luz</h3><ul class="check">
+      <li>Celular na vertical, câmera de trás, em 4K</li>
+      <li>Rosto no centro, uma palma de folga acima da cabeça</li>
+      <li>Luz de frente (janela ou ring light), nunca de costas</li>
+      <li>Microfone de lapela ou lugar silencioso</li>
+      <li>Roupa lisa, sem listras finas</li>
+    </ul></div>
+    <div class="box"><h3>Na hora de gravar</h3><ul class="check">
+      <li>Fale o nome do take antes (ex.: “gancho 3”)</li>
+      <li>Fique 2 segundos parado no começo e no fim</li>
+      <li>Errou? Respira e repete a frase inteira, sem parar</li>
+      <li>Cada abertura do bloco A, grave 2 vezes</li>
+      <li>Mande os arquivos originais pelo Drive (o WhatsApp comprime)</li>
+    </ul></div>
+    <div class="box warn"><h3>Dicas para o seu dia a dia</h3><ul><li>Grave onde o trabalho acontece: o espaço, o equipamento, as pessoas.</li><li>Fale com a câmera como se fosse com um cliente na sua frente.</li><li>Quem aparecer além de você precisa autorizar o uso de imagem.</li></ul></div>
+  </div>
+</section>
+
+<section>
+  <p class="label">O roteiro</p>
+  <h2>Os cinco blocos</h2>
+  <p class="legend"><mark>Trecho marcado</mark> = informação que precisamos confirmar com você antes de gravar. Pode ajustar com as suas palavras.</p>
+  <div class="sheet"><div class="rail"><b>A</b><small>15 min</small></div><div class="content"><h3>Aberturas</h3><p class="tip">Uma frase de 3 a 5 segundos, olhando para a câmera, com energia. É o que faz a pessoa parar de rolar.</p><div class="take"><span class="tid">G1</span><div><p>O treino mais difícil do meu dia não é o treino. É conseguir sair de casa.</p></div></div><div class="take"><span class="tid">G2</span><div><p>A foto ficou linda. O que estava acontecendo dois passos atrás da câmera… nem tanto.</p></div></div><div class="take"><span class="tid">G3</span><div><p>Ué… mas você achou que o Natal aqui em casa ia sair do jeito que eu planejei?</p></div></div><div class="take"><span class="tid">G4</span><div><p>Uma peça, três versões de mim. A terceira quem escolheu foi a Heleonora.</p></div></div><div class="take"><span class="tid">G5</span><div><p>Mais de 11 mil pessoas compartilharam aquele meu vídeo de novembro. Então aqui vai a parte 2.</p></div></div><div class="take"><span class="tid">G6</span><div><p>Somos <mark title="a confirmar">nº de seguidores no dia da gravação — confirmar</mark> aqui. E a pergunta que mais chega é sempre a mesma: como você dá conta?</p></div></div></div></div>
+  <div class="sheet"><div class="rail"><b>B</b><small>15 min</small></div><div class="content"><h3>Explicações</h3><p class="tip">30 a 45 segundos cada. Não precisa decorar: entenda a ideia e fale do seu jeito.</p><div class="take"><span class="tid">C1</span><div><p>Tem dia que eu acordo com a agenda perfeita na cabeça. Treino cedo, look escolhido, café com calma. E aí a Heleonora acorda antes de mim, o café esfria e o look vira o primeiro que eu alcanço. Por muito tempo eu achei que estava fazendo alguma coisa errada. Não estava. É só a vida real acontecendo no meio da vida bonita. Hoje eu não espero o dia perfeito pra me cuidar: eu encaixo o que dá, do jeito que dá, e aprendi a achar graça no caminho. Se você também vive nesse meio-termo, fica: aqui eu mostro as duas partes.</p></div></div><div class="take"><span class="tid">C2</span><div><p>Me perguntam muito como eu dou conta de treino, maternidade, trabalho e ainda estar arrumada. A resposta é menos glamourosa do que parece: escolhas pequenas que eu repito todo dia. Treino no horário que é só meu, <mark title="a confirmar">horário do treino — confirmar</mark>. Uma peça curinga que vira três looks. Um momento do dia que é só meu e da Heleonora, sem celular. E deixar de lado o que não cabe. Não é rotina perfeita, é rotina possível. Eu vou mostrando aqui, um pedacinho por vez, as escolhas que fazem o meu dia funcionar.</p></div></div><div class="take"><span class="tid">C3</span><div><p>Esse é o bastidor que quase ninguém vê. Do lado de cá da câmera tem luz, tem roupa trocada três vezes e tem uma menininha que decide a hora de encerrar a gravação. Faz um ano que eu virei mãe, e o que mais mudou foi isso: hoje eu mostro as duas versões de mim. A produção bonita, que eu amo fazer, e a vida real que acontece no meio. Foi esse conteúdo verdadeiro que trouxe muita gente pra cá. Se você chegou agora, seja bem-vinda. Tem muita coisa boa vindo por aí.</p></div></div></div></div>
+  <div class="sheet"><div class="rail"><b>C</b><small>5 min</small></div><div class="content"><h3>Finais</h3><p class="tip">O convite do fim do vídeo. Curto e direto.</p><div class="take"><span class="tid">F1</span><div><p>Se você se viu aqui, vem me acompanhar.</p></div></div><div class="take"><span class="tid">F2</span><div><p>Me segue pra ver como termina. A parte 2 já está gravada.</p></div></div><div class="take"><span class="tid">F3</span><div><p>Até o fim do ano eu mostro tudo por aqui: a ceia, o look e a virada. Vem junto.</p></div></div></div></div>
+  <div class="sheet"><div class="rail"><b>D</b><small>15 min</small></div><div class="content"><h3>Respostas às dúvidas</h3><p class="tip">Leia a pergunta em voz alta e responda em 20 a 30 segundos.</p><div class="take"><span class="tid">D1</span><div><p class="q">Como você dá conta de treinar sendo mãe?</p><p>Não dou conta de tudo, e tudo bem. Eu escolho o que não abro mão: o meu treino, <mark title="a confirmar">quantas vezes por semana — confirmar</mark>. O resto eu encaixo. Tem semana que sai lindo, tem semana que sai do jeito que dá. O que eu aprendi é que constância vale mais do que perfeição, principalmente depois que a Heleonora chegou.</p></div></div><div class="take"><span class="tid">D2</span><div><p class="q">Isso é vida real ou é só produção?</p><p>Os dois. Eu amo produção bonita, é o meu trabalho e eu faço com carinho. Mas a vida real está sempre ali do lado: a bebê que acorda na hora errada, o look que muda no último minuto. Por isso eu mostro as duas versões. Quem me acompanha sabe que aqui tem as duas.</p></div></div><div class="take"><span class="tid">D3</span><div><p class="q">Onde é esse look? Onde você compra?</p><p>Eu sempre marco quando a peça é de uma marca parceira, então dá pra achar direitinho no post. E quando é peça antiga do meu armário, eu conto também. O meu jeito favorito é pegar uma peça só e transformar em três looks diferentes. Fica de olho que tem mais desses vindo.</p></div></div><div class="take"><span class="tid">D4</span><div><p class="q">Você treina todo dia?</p><p>Treino <mark title="a confirmar">frequência real — confirmar com a Amanda</mark>. Tem fase em que dá pra mais, tem fase em que dá pra menos, e eu respeito isso. O treino é o momento que é só meu no dia, então eu protejo esse horário. Não é sobre treinar mais, é sobre não largar.</p></div></div><div class="take"><span class="tid">D5</span><div><p class="q">Como é a rotina com a Heleonora?</p><p>Intensa e a melhor parte do meu dia. Ela tem o ritmo dela, e eu aprendi a ajustar o meu a ela, não o contrário. Tem dia de passeio, dia de bagunça e dia de ficar juntinhas em casa. Eu mostro um pouquinho desse dia a dia aqui, sempre do jeito que faz sentido pra gente.</p></div></div></div></div>
+  <div class="sheet"><div class="rail"><b>E</b><small>10 min</small></div><div class="content">
+    <h3>Imagens de apoio e fotos</h3>
+    <p class="tip">2 a 3 minutos de cenas sem fala, mais 10 fotos em alta com rosto inteiro e fundo limpo.</p>
+    <div class="cols"><div><p class="q" style="font-weight:600;margin-bottom:6px">Cenas</p><ul><li>Treino ao ar livre ou na academia: tênis, mãos no peso, respiração, close de suor (sem música de fundo com direito autoral)</li><li>Montagem da mesa e da árvore de Natal com a Heleonora (mãos pequenas pendurando enfeite, luzinhas)</li><li>Escolhendo look: cabide, tecido em câmera lenta, joia, detalhe de luz do verão</li><li>Bastidor de produção: luz sendo montada, troca de roupa, a filha entrando no quadro</li><li>Café da manhã e mesa posta, com a mão dela servindo</li><li>Fim de tarde de verão: caminhada, água, céu, look leve</li><li>Momento mãe e filha sem fala: abraço, risada, colo</li></ul></div>
+    <div><p class="q" style="font-weight:600;margin-bottom:6px">Fotos</p><ul><li>Retrato de frente, rosto inteiro, fundo neutro claro, luz natural de janela</li><li>Meio corpo com look de Natal, fundo limpo, sorrindo para a câmera</li><li>Com a Heleonora no colo, os dois rostos inteiros, fundo neutro</li><li>Look de treino, corpo inteiro, fundo limpo (parede ou estúdio)</li><li>Look de Réveillon (branco ou claro), corpo inteiro, fundo limpo</li><li>Retrato sério e elegante, rosto inteiro, fundo escuro liso</li><li>Close de rosto rindo, natural, sem maquiagem pesada</li><li>Sentada à mesa de Natal posta, rosto inteiro, sem objetos na frente do rosto</li><li>Look de verão ao ar livre, rosto inteiro, céu ou parede clara atrás</li><li>Mãe e filha de mãos dadas de costas para a câmera (foto de capa, sem precisar do rosto da criança)</li></ul></div></div>
+  </div></div>
+</section>
+
+<section>
+  <p class="label">Depois de gravar</p>
+  <h2>Como mandar</h2>
+  <p>Suba os vídeos originais na pasta do Drive que a GGD compartilhou com você e avise no WhatsApp. Em poucos dias as primeiras versões entram no ar, e no fim do mês você recebe o que funcionou melhor.</p>
+</section>
+
+<footer>GGD Growth Digital · Roteiro de gravação · Amanda Arantes · dezembro/2026</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Roteiro de gravação · Santosha por aí</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500&family=Figtree:wght@400;600&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+:root{
+ --paper:#f6f7f9; --sheet:#ffffff; --ink:#1b2230; --muted:#5b6476; --line:#dde1e8;
+ --accent:#0e6b6b; --accent-soft:#e3f1f0; --warn:#9a4a00; --warn-soft:#fbefe2; --fill:#fff3b8;
+ --display:"Newsreader", Georgia, "Times New Roman", serif;
+ --body:"Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+ --mono:"JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+ --paper:#12161d; --sheet:#1a2029; --ink:#e7eaf0; --muted:#9aa3b5; --line:#2c3441;
+ --accent:#5cc2bd; --accent-soft:#16302f; --warn:#f0a35c; --warn-soft:#33251a; --fill:#4a4214; color-scheme:dark}}
+:root[data-theme="dark"]{
+ --paper:#12161d; --sheet:#1a2029; --ink:#e7eaf0; --muted:#9aa3b5; --line:#2c3441;
+ --accent:#5cc2bd; --accent-soft:#16302f; --warn:#f0a35c; --warn-soft:#33251a; --fill:#4a4214; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:16px/1.6 var(--body);margin:0;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:32px 64px}
+.wrap{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:44px}
+.eyebrow,.label{font:600 12px/1.4 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+h1{font:500 clamp(34px,6vw,50px)/1.08 var(--display);margin:8px 0 12px;text-wrap:balance}
+h2{font:500 30px/1.15 var(--display);margin:0;text-wrap:balance}
+h3{font:600 18px/1.3 var(--body);margin:0;text-wrap:balance}
+p{margin:0;max-width:68ch} .lead{font-size:18px;color:var(--muted)}
+.meta{color:var(--muted);font-size:14px}
+section{display:flex;flex-direction:column;gap:16px}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+ul,ol{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:6px}
+mark{background:var(--fill);color:inherit;border-radius:3px;padding:0 3px}
+.guide{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.person{background:var(--sheet);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.person .handle{font:500 14px var(--mono);text-decoration:none;align-self:flex-start;background:var(--accent-soft);padding:4px 10px;border-radius:99px}
+.person .handle:hover{text-decoration:underline}
+.person p{font-size:15px;color:var(--muted)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;counter-reset:s}
+.step{background:var(--sheet);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.step::before{counter-increment:s;content:"Passo " counter(s);font:600 12px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.step p{font-size:15px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.box{background:var(--sheet);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.box.warn{background:var(--warn-soft);border-color:transparent}
+.box.warn h3{color:var(--warn)}
+.check{list-style:none;padding:0}
+.check li{padding-left:26px;position:relative}
+.check li::before{content:"";position:absolute;left:2px;top:.4em;width:13px;height:13px;border:1.5px solid var(--muted);border-radius:3px}
+.sheet{display:grid;grid-template-columns:72px 1fr;background:var(--sheet);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.sheet .rail{background:var(--accent);color:var(--paper);display:flex;flex-direction:column;align-items:center;padding:16px 4px;gap:2px;text-align:center}
+.sheet .rail b{font:600 26px/1 var(--display)}
+.sheet .rail small{font-size:11px;opacity:.85}
+.sheet .content{padding:16px 18px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.take{display:grid;grid-template-columns:44px 1fr;gap:10px;padding-top:12px;border-top:1px solid var(--line)}
+.take:first-of-type{border-top:0;padding-top:0}
+.tid{font:500 13px/1.7 var(--mono);color:var(--accent)}
+.take p{font-size:16.5px}
+.take .q{font-weight:600;margin-bottom:4px}
+.tip{font-size:14px;color:var(--muted)}
+.legend{font-size:14px;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:13px}
+@media (max-width:520px){.sheet{grid-template-columns:1fr}.sheet .rail{flex-direction:row;justify-content:flex-start;gap:10px;padding:10px 16px}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="eyebrow">GGD Growth Digital · Roteiro de gravação · dezembro/2026</p>
+  <h1>Roteiro de gravação · Santosha por aí</h1>
+  <p class="lead">Uma sessão de mais ou menos 1 hora, gravada em partes curtas. Com elas a gente monta dezenas de versões de anúncio e descobre, no teste, qual fala traz mais resultado. O texto já está no seu jeito de falar: leia, ajuste o que quiser e grave.</p>
+</header>
+
+<section>
+  <p class="label">Quem nos guia</p>
+  <h2>O método por trás deste roteiro</h2>
+  <p>Este formato de gravação vem do que estudamos com quem está na frente do uso de IA para conteúdo e anúncio no Brasil. Vale seguir para acompanhar de perto.</p>
+  <div class="guide">
+    <div class="person">
+      <h3>Gabi Melo</h3>
+      <a class="handle" href="https://www.instagram.com/gabimelodigital/" target="_blank" rel="noopener">@gabimelodigital</a>
+      <p>Comunidade Hangar. De onde vem a ideia de gravar uma vez em blocos e transformar em vários vídeos e formatos.</p>
+    </div>
+    <div class="person">
+      <h3>Léo Molina</h3>
+      <p>Especialista em aula e webinário que vende. De onde vem a estrutura dor → solução → prova e a escolha de cada fala pelo momento de quem assiste.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <p class="label">Como funciona</p>
+  <h2>Do roteiro ao anúncio</h2>
+  <div class="steps">
+    <div class="step"><h3>Você grava</h3><p>As partes abaixo, numa sessão só, no celular.</p></div>
+    <div class="step"><h3>A gente monta</h3><p>Edita, legenda e combina aberturas, explicações e finais.</p></div>
+    <div class="step"><h3>O teste decide</h3><p>As versões rodam lado a lado e a que traz mais resultado ganha verba.</p></div>
+    <div class="step"><h3>Próximo roteiro</h3><p>No mês seguinte, o roteiro parte do que funcionou.</p></div>
+  </div>
+</section>
+
+<section>
+  <p class="label">Antes de apertar o REC</p>
+  <h2>Checklist rápido</h2>
+  <div class="cols">
+    <div class="box"><h3>Câmera e luz</h3><ul class="check">
+      <li>Celular na vertical, câmera de trás, em 4K</li>
+      <li>Rosto no centro, uma palma de folga acima da cabeça</li>
+      <li>Luz de frente (janela ou ring light), nunca de costas</li>
+      <li>Microfone de lapela ou lugar silencioso</li>
+      <li>Roupa lisa, sem listras finas</li>
+    </ul></div>
+    <div class="box"><h3>Na hora de gravar</h3><ul class="check">
+      <li>Fale o nome do take antes (ex.: “gancho 3”)</li>
+      <li>Fique 2 segundos parado no começo e no fim</li>
+      <li>Errou? Respira e repete a frase inteira, sem parar</li>
+      <li>Cada abertura do bloco A, grave 2 vezes</li>
+      <li>Mande os arquivos originais pelo Drive (o WhatsApp comprime)</li>
+    </ul></div>
+    <div class="box warn"><h3>Dicas para produto</h3><ul><li>Produto sempre na mão ou em uso real, nunca parado em cima da mesa.</li><li>Mostre detalhe de perto: tecido, acabamento, tamanho ao lado da mão.</li><li>Se um cliente real topar gravar, melhor ainda: peça autorização de imagem.</li></ul></div>
+  </div>
+</section>
+
+<section>
+  <p class="label">O roteiro</p>
+  <h2>Os cinco blocos</h2>
+  <p class="legend"><mark>Trecho marcado</mark> = informação que precisamos confirmar com você antes de gravar. Pode ajustar com as suas palavras.</p>
+  <div class="sheet"><div class="rail"><b>A</b><small>15 min</small></div><div class="content"><h3>Aberturas</h3><p class="tip">Uma frase de 3 a 5 segundos, olhando para a câmera, com energia. É o que faz a pessoa parar de rolar.</p><div class="take"><span class="tid">G1</span><div><p>Abre o tapete, olha pra ele... e não sabe por onde começar a prática.</p></div></div><div class="take"><span class="tid">G2</span><div><p>Sabe aquela mão que escorrega no cachorro olhando pra baixo?</p></div></div><div class="take"><span class="tid">G3</span><div><p>Um baralho que monta a sua prática de yoga por você.</p></div></div><div class="take"><span class="tid">G4</span><div><p>Escolhe um número. Esse é o seu flow de hoje.</p></div></div><div class="take"><span class="tid">G5</span><div><p>Um vídeo desse baralho passou de 1,6 milhão de visualizações no nosso perfil.</p></div></div><div class="take"><span class="tid">G6</span><div><p>Desde 2021 colocando yoga e arte no tapetinho de <mark title="a confirmar">nº de clientes — confirmar com a Luiza</mark> yogis.</p></div></div></div></div>
+  <div class="sheet"><div class="rail"><b>B</b><small>15 min</small></div><div class="content"><h3>Explicações</h3><p class="tip">30 a 45 segundos cada. Não precisa decorar: entenda a ideia e fale do seu jeito.</p><div class="take"><span class="tid">C1</span><div><p>Sabe quando você abre o tapetinho em casa, olha pra ele e trava? Não sabe que sequência fazer, abre um vídeo, perde vinte minutos escolhendo aula e, quando vê, a prática não aconteceu. Não é falta de vontade, é falta de um caminho pronto. Foi pra isso que existe o CartasFlow: um baralho com 21 flows ilustrados, cada um com um tema, tipo matinal, energia, ciclo feminino. Você tira uma carta, segue a sequência e, se quiser, aponta o celular pro QR code e pratica com a aula guiada. Simples assim. Bora?</p></div></div><div class="take"><span class="tid">C2</span><div><p>Esse aqui é o Matosha, o tapete de yoga do Santosha. Olha a superfície: ela é aveludada. Em vez de deixar o suor escorrer, ela absorve, e é por isso que a mão não desliza no cachorro olhando pra baixo, nem na prática mais suada. Ele tem 4 milímetros e uma linha guia pra você alinhar as posturas. E a estampa é autoral, desenhada aqui, então ele fica lindo até enroladinho no canto da sala. Um tapete de yoga pra quem sobe nele todo dia, e não só de vez em quando.</p></div></div><div class="take"><span class="tid">C3</span><div><p>Deixa eu te mostrar como é a minha manhã. Café, varanda, Matosha aberto e uma carta do CartasFlow. Hoje saiu <mark title="a confirmar">nome do flow sorteado na hora</mark>. Eu sigo a sequência da carta por uns <mark title="a confirmar">minutos — a Luiza diz quanto dura o dela</mark> e começo o dia de outro jeito. Esse ritual com o CartasFlow virou um dos vídeos mais vistos do nosso perfil, com mais de 1,6 milhão de visualizações, e até hoje chega mensagem de quem montou a própria rotina assim <mark title="a confirmar">mostrar 1 ou 2 mensagens reais, com autorização</mark>. Se você também quer começar o dia mais presente, o kit é esse: um tapete que não escorrega e um baralho que escolhe o flow por você.</p></div></div></div></div>
+  <div class="sheet"><div class="rail"><b>C</b><small>5 min</small></div><div class="content"><h3>Finais</h3><p class="tip">O convite do fim do vídeo. Curto e direto.</p><div class="take"><span class="tid">F1</span><div><p>Toca em saiba mais e escolhe o seu no site.</p></div></div><div class="take"><span class="tid">F2</span><div><p>Ficou na dúvida entre os baralhos? Me chama no direct que eu te ajudo a escolher.</p></div></div><div class="take"><span class="tid">F3</span><div><p>Pra chegar antes do Natal, garante o seu até <mark title="a confirmar">data limite de envio — confirmar com a loja</mark>.</p></div></div></div></div>
+  <div class="sheet"><div class="rail"><b>D</b><small>15 min</small></div><div class="content"><h3>Respostas às dúvidas</h3><p class="tip">Leia a pergunta em voz alta e responda em 20 a 30 segundos.</p><div class="take"><span class="tid">D1</span><div><p class="q">Por que um tapete de yoga desse preço?</p><p>Porque ele é feito pra prática de todo dia. A superfície é aveludada, absorve o suor e segura a mão no lugar, mesmo na aula mais puxada. Ele tem 4 milímetros, linha guia pra alinhar as posturas e uma estampa autoral, que você não encontra em outro lugar. É aquele tapete que você não troca daqui a seis meses. <mark title="a confirmar">Formas de pagamento e parcelamento — confirmar com a Luiza antes de citar.</mark></p></div></div><div class="take"><span class="tid">D2</span><div><p class="q">Aveludado não fica escorregadio quando eu suo?</p><p>É o contrário. O aveludado absorve o suor em vez de deixar ele escorrer, então a mão fica firme no cachorro olhando pra baixo. Quanto mais a prática esquenta, mais você sente a diferença. E pra limpar é tranquilo: <mark title="a confirmar">instrução oficial de lavagem — confirmar; já existe o vídeo MAT_COMO_LAVAR na conta</mark>. Cuidando direitinho, ele acompanha muitos anos de prática. É um tapete pra usar de verdade, com suor, todo dia.</p></div></div><div class="take"><span class="tid">D3</span><div><p class="q">Sou iniciante. O CartasFlow serve pra mim?</p><p>Serve, e foi pensado pra quem não quer ficar inventando a prática. São 21 flows ilustrados com temas, tipo matinal e energia, e cada carta tem um QR code que leva pra aula guiada. Então você não precisa decorar nada: tira a carta, aponta o celular e pratica junto. <mark title="a confirmar">Confirmar se há flows indicados por nível.</mark> Começa pelo que combinar com o seu dia.</p></div></div><div class="take"><span class="tid">D4</span><div><p class="q">Qual a diferença entre o CartasFlow e as Cartasanas?</p><p>O CartasFlow te dá a sequência pronta: são 21 flows, você tira uma carta e pratica. As Cartasanas são pra montar a sua própria prática e aprender as posturas: 120 cartas em 12 categorias, com a postura e o nome na frente e os efeitos físicos e emocionais no verso, mais um livrinho guia. Quer praticar sem pensar? CartasFlow. Quer criar e estudar? Cartasanas.</p></div></div><div class="take"><span class="tid">D5</span><div><p class="q">Quanto tempo demora pra chegar? E se eu precisar trocar?</p><p>A gente envia pra todo o Brasil e você recebe o código de rastreio pra acompanhar. O prazo depende do seu CEP: <mark title="a confirmar">prazo médio por região — confirmar com a loja</mark>. Se precisar trocar, <mark title="a confirmar">política de troca e devolução — confirmar</mark>. Qualquer dúvida no caminho, é só chamar a gente no direct que a gente resolve junto com você. Se for presente, avisa no direct que a gente te ajuda a acertar a escolha antes de enviar.</p></div></div></div></div>
+  <div class="sheet"><div class="rail"><b>E</b><small>10 min</small></div><div class="content">
+    <h3>Imagens de apoio e fotos</h3>
+    <p class="tip">2 a 3 minutos de cenas sem fala, mais 10 fotos em alta com rosto inteiro e fundo limpo.</p>
+    <div class="cols"><div><p class="q" style="font-weight:600;margin-bottom:6px">Cenas</p><ul><li>Mão tirando uma carta do CartasFlow e virando pra câmera, em close</li><li>Matosha sendo desenrolado no chão de madeira, com luz natural da manhã</li><li>Mão passando devagar na superfície aveludada (close de textura)</li><li>Cachorro olhando pra baixo com as mãos firmes no tapete, câmera baixa</li><li>Celular escaneando o QR code da carta e a aula guiada abrindo na tela</li><li>Matosha enrolado no canto da sala, ao lado de um pôster Santosha na parede</li><li>Cartasanas espalhadas no chão formando uma sequência</li><li>Pacote sendo aberto: CartasFlow + Matosha saindo da embalagem (bom para o ângulo de presente)</li></ul></div>
+    <div><p class="q" style="font-weight:600;margin-bottom:6px">Fotos</p><ul><li>Luiza sentada de pernas cruzadas no Matosha, segurando uma carta do CartasFlow, rosto inteiro, fundo claro e limpo</li><li>Luiza em pé segurando o Matosha enrolado debaixo do braço, sorrindo, parede lisa</li><li>Luiza em postura simples (cachorro olhando pra baixo) no Matosha, corpo inteiro no quadro, sem corte de cabeça</li><li>Luiza de frente, mostrando o leque do CartasFlow aberto na mão, rosto inteiro</li><li>Flat lay de cima: Matosha aberto + CartasFlow + xícara de café, sem pessoa</li><li>Close da textura aveludada com a linha guia aparecendo</li><li>Cartasanas abertas em leque com o livrinho guia ao lado, fundo neutro</li><li>Luiza na varanda, sentada no Matosha, olhando pra câmera, luz da manhã</li><li>Estampas disponíveis enroladas lado a lado (só as que estão à venda no dia)</li><li>Kit de presente montado (baralho + tapete enrolado + laço discreto), fundo limpo</li></ul></div></div>
+  </div></div>
+</section>
+
+<section>
+  <p class="label">Depois de gravar</p>
+  <h2>Como mandar</h2>
+  <p>Suba os vídeos originais na pasta do Drive que a GGD compartilhou com você e avise no WhatsApp. Em poucos dias as primeiras versões entram no ar, e no fim do mês você recebe o que funcionou melhor.</p>
+</section>
+
+<footer>GGD Growth Digital · Roteiro de gravação · Santosha por aí · dezembro/2026</footer>
+</div>
+</body>
+</html>
