@@ -144,11 +144,11 @@ td a{color:inherit}
 // Registros ficam numa Planilha Google da GGD, gravados pelo n8n (workflow "GGD — Giácomo leads por anúncio")
 const API = "https://n8n.giogrowthdigital.com.br/webhook/giacomo-leads";
 // muda a cada publicação: aba aberta com versão velha se recarrega sozinha
-const VERSAO = "2026-12-02-1";
+const VERSAO = "2026-12-04-1";
 
 const ARTES = {A:"NOIR",B:"ARCOS",C:"GALERIA",D:"LAMINA",E:"MONOCROMO",F:"DETALHE",H:"CARROSSEL_CAPA"};
-// no ar = ligados na Meta (02/12/2026: estrutura de dezembro: D01+D03 religados no quente, D07 e F08V seguem, F11V+F12V no P14_FRIO_VIDEOS_DEZ, estáticos F06A/F04F/F05H em teste de 03 a 07/12; saem D05 e D08, reprovados · 23/11/2026: entram D09/D10, vídeos novos nos PINOS · 19/11/2026: Gio desligou tudo; só D07/D08 voltam nos anúncios novos da campanha PINOS, mesmo post e mesmo código; D05 reprovado de novo, D01 entra no lugar)
-const NO_AR = ["D01","D03","D07","F08V","F11V","F12V","F06A","F04F","F05H"];
+// no ar = ligados na Meta (04/12/2026: saem D01, D03, D05, F08V e os estáticos F06A/F04F/F05H (sem conversa); entram D08 recriado no quente e o teste de antes/depois Q06A (quente) + F06D (frio) até 11/12; seguem D07, F11V, F12V · 02/12/2026: estrutura de dezembro: D01+D03 religados no quente, D07 e F08V seguem, F11V+F12V no P14_FRIO_VIDEOS_DEZ, estáticos F06A/F04F/F05H em teste de 03 a 07/12; saem D05 e D08, reprovados · 23/11/2026: entram D09/D10, vídeos novos nos PINOS · 19/11/2026: Gio desligou tudo; só D07/D08 voltam nos anúncios novos da campanha PINOS, mesmo post e mesmo código; D05 reprovado de novo, D01 entra no lugar)
+const NO_AR = ["D07","D08","F11V","F12V","Q06A","F06D"];
 const CODIGOS = {};
 ["01","02","03","04","05","06"].forEach(p=>{
   Object.entries(ARTES).forEach(([l,arte])=>{
@@ -181,6 +181,8 @@ CODIGOS.D10 = ["Direct · quando volto a trabalhar depois da lipo (vídeo 7264)"
 NO_AR.forEach(c=>{ if(CODIGOS[c]) CODIGOS[c][1]=1; });
 // link do anúncio no Instagram (instagram_permalink_url do criativo, lido na Meta em 26/10 e 18/11/2026)
 const LINKS = {
+  Q06A:"https://www.instagram.com/p/Dgiqj83M-xM/",
+  F06D:"https://www.instagram.com/p/Dgiq3Y2s1OY/",
   F06A:"https://www.instagram.com/p/DesKBPpMZ-U/",
   F04F:"https://www.instagram.com/p/DesI0ZQseuM/",
   F05H:"https://www.instagram.com/p/DgJOp5XMWwD/",
