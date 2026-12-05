@@ -44,6 +44,24 @@ label{display:block;font-weight:600;margin:14px 0 6px}
 .okmsg{background:var(--ok-bg);color:var(--ok);border-radius:10px;padding:10px 12px;margin:12px 0;font-size:15px}
 .hide{display:none!important}
 
+/* três blocos */
+.wrap.largo{max-width:1120px}
+.totalzao{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:16px 2px 0;font-size:15px}
+.totalzao b{font-size:18px}
+.blocos{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;margin-top:12px;align-items:start}
+.bloco{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;border-top:6px solid var(--pri)}
+.bloco.b-dia23{border-top-color:#7A4FD0}
+.bloco.b-crp{border-top-color:#C77A12}
+.bloco .rot{font-size:19px;font-weight:700;letter-spacing:-.01em}
+.bloco .dica{min-height:42px;margin-top:10px}
+.bloco .btn{margin-top:12px}
+details.mais{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
+details.mais>summary{cursor:pointer;color:var(--pri);font-weight:600;font-size:14.5px;padding:6px 0;list-style:none}
+details.mais>summary::-webkit-details-marker{display:none}
+details.mais>summary:before{content:"▸ "}
+details.mais[open]>summary:before{content:"▾ "}
+details.mais details.mes{border-radius:10px}
+body{padding-bottom:calc(env(safe-area-inset-bottom,0) + 24px)!important}
 /* resumo geral */
 .geral{display:grid;gap:6px;margin-top:10px}
 .geral .lin{display:flex;justify-content:space-between;gap:10px;font-size:15px}
@@ -147,38 +165,11 @@ details.mes summary .val{text-align:right}
 
     <div id="aviso" class="okmsg hide"></div>
 
-    <div class="card" style="margin-top:14px">
-      <div class="muted small">Resumo — são três contas separadas</div>
-      <div class="geral" id="geral"></div>
-    </div>
-
-    <div class="abas" id="abas" role="tablist"></div>
-
-    <div class="card" style="margin-top:12px">
-      <div class="muted small" id="g-rot">Falta pagar</div>
-      <div class="saldo num" id="g-saldo">—</div>
-      <div class="muted small" id="g-atraso"></div>
-      <div class="barra"><i id="g-barra" style="width:0%"></i></div>
-      <div class="grid2">
-        <div class="mini-card"><span class="muted small">Total</span><b class="num" id="g-total">—</b></div>
-        <div class="mini-card"><span class="muted small">Já pago</span><b class="num" id="g-pago">—</b></div>
-      </div>
-    </div>
-
-    <div class="card como" id="como"></div>
-
-    <div id="sec-parcelas">
-      <h2 id="tit-parcelas">Parcelas</h2>
-      <div id="parcelas"></div>
-    </div>
-
-    <h2 id="tit-hist">Histórico</h2>
-    <div class="card" id="historico"></div>
-    <p class="muted small" style="margin-top:10px">O que foi pago antes desta página aparece como pago, sem comprovante aqui.</p>
+    <div class="totalzao"><span class="muted">Falta no total (as três contas)</span><b class="num" id="geral-saldo">—</b></div>
+    <div class="blocos" id="blocos"></div>
+    <p class="muted small" style="margin-top:14px">O que foi pago antes desta página aparece como pago, sem comprovante aqui.</p>
   </section>
 </div>
-
-<div class="fixo hide" id="fixo"><div class="in"><button class="btn pri full" id="b-enviar">Enviar</button></div></div>
 
 <!-- FOLHA: LANÇAR -->
 <div class="folha hide" id="folha-enviar">
@@ -231,15 +222,15 @@ var MAX = 10*1024*1024;
 var MESES = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
 var ORDEM = ['ifood','dia23','crp'];
 var G = {
-  ifood:{aba:'iFood', sub:'abatimento', botao:'Lançar entrada do iFood', tit:'Entrada do cartão iFood',
+  ifood:{rot:'Cartão iFood', botao:'Lançar entrada iFood', tit:'Entrada do cartão iFood',
     env:'Entrou crédito no cartão iFood? Anexe o print e digite o valor que entrou. Ele abate as parcelas da mais antiga para a mais nova.',
-    rotValor:'Quanto entrou no iFood?', rotArq:'Print do valor que entrou (até 10 MB)', confirmar:'Lançar e abater', hist:'Entradas do iFood', parc:'Parcelas (por mês)'},
-  dia23:{aba:'Cartão', sub:'todo dia 23', botao:'Enviar comprovante do mês', tit:'Pagamento do dia 23',
+    rotValor:'Quanto entrou no iFood?', rotArq:'Print do valor que entrou (até 10 MB)', confirmar:'Lançar e abater', hist:'Ver entradas lançadas'},
+  dia23:{rot:'Cartão — todo dia 23', botao:'Enviar comprovante do dia 23', tit:'Pagamento do dia 23',
     env:'Escolha o mês que você pagou e anexe o comprovante. O mês fica marcado como pago na hora.',
-    rotArq:'Comprovante (foto, print ou PDF — até 10 MB)', confirmar:'Enviar e marcar como pago', hist:'Comprovantes enviados', parc:'Parcelas (vencem dia 23)'},
-  crp:{aba:'CRP', sub:'empréstimo', botao:'Enviar pagamento do CRP', tit:'Pagamento do CRP',
+    rotArq:'Comprovante (foto, print ou PDF — até 10 MB)', confirmar:'Enviar e marcar como pago', hist:'Ver comprovantes enviados'},
+  crp:{rot:'CRP — empréstimo', botao:'Enviar pagamento CRP', tit:'Pagamento do CRP',
     env:'Digite quanto você pagou desta vez e anexe o comprovante. O saldo diminui na hora.',
-    rotValor:'Quanto você pagou?', rotArq:'Comprovante (foto, print ou PDF — até 10 MB)', confirmar:'Enviar e abater do saldo', hist:'Pagamentos do CRP'}
+    rotValor:'Quanto você pagou?', rotArq:'Comprovante (foto, print ou PDF — até 10 MB)', confirmar:'Enviar e abater do saldo', hist:'Ver pagamentos enviados'}
 };
 var NOME_TAG = {paga:'Paga', aberta:'Em aberto', atrasada:'Atrasada', parcial:'Parte paga'};
 var $ = function(id){return document.getElementById(id)};
@@ -271,7 +262,7 @@ function dia(iso){ var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso||''); return m ?
 function num(txt){ var s = String(txt||'').replace(/[^\d,.]/g,''); if (s.indexOf(',') >= 0) s = s.replace(/\./g,'').replace(',','.'); var n = parseFloat(s); return isNaN(n) ? 0 : Math.round(n*100)/100; }
 function r2(n){ return Math.round(n*100)/100; }
 function el(tag, cls, txt){ var e = document.createElement(tag); if(cls) e.className = cls; if(txt !== undefined) e.textContent = txt; return e; }
-function mostra(id){ ['tela-entrada','tela-link','tela-painel'].forEach(function(t){ $(t).classList.toggle('hide', t!==id); }); $('fixo').classList.toggle('hide', id!=='tela-painel'); }
+function mostra(id){ ['tela-entrada','tela-link','tela-painel'].forEach(function(t){ $(t).classList.toggle('hide', t!==id); }); if (id !== 'tela-painel') document.querySelector('.wrap').classList.remove('largo'); }
 function erro(id, msg){ var e = $(id); e.textContent = msg||''; e.classList.toggle('hide', !msg); }
 function ocupado(btn, sim, txt){ if(sim){ btn.dataset.t = btn.textContent; btn.disabled = true; btn.innerHTML = '<span class="gira"></span> ' + (txt||'Aguarde…'); } else { btn.disabled = false; btn.textContent = btn.dataset.t || btn.textContent; } }
 function abre(id){ $(id).classList.remove('hide'); document.body.style.overflow='hidden'; }
@@ -279,80 +270,70 @@ function fecha(){ ['folha-enviar','folha-ver','folha-conf'].forEach(function(f){
 function abertasOrd(g){ return E.grupos[g].parcelas.map(function(p,i){ return {p:p,i:i}; }).filter(function(x){ return x.p.falta > 0.005; })
   .sort(function(a,b){ var ka = a.p.comp||'9999-99', kb = b.p.comp||'9999-99'; return ka<kb?-1:ka>kb?1:a.i-b.i; }).map(function(x){ return x.p; }); }
 
+function mesesAbertos(g){ var m = {}, ordem = [];
+  abertasOrd(g).forEach(function(p){ var k = p.comp || ''; if(!m[k]){ m[k] = {comp:p.comp, venc:p.venc, ids:[], nomes:[], valor:0}; ordem.push(k); } m[k].ids.push(p.id); m[k].nomes.push(p.divida); m[k].valor = r2(m[k].valor + p.falta); if (p.venc && (!m[k].venc || p.venc < m[k].venc)) m[k].venc = p.venc; });
+  return ordem.map(function(k){ return m[k]; }); }
+
 /* ---------- desenho ---------- */
+var abertos = {};
 function desenha(){
   var gio = E.papel === 'gio';
+  document.querySelector('.wrap').classList.add('largo');
   $('ola').textContent = gio ? 'Acerto — visão da Gio' : (E.nome ? 'Olá, ' + E.nome.split(' ')[0] : 'Acerto de parcelas');
-  $('sub').textContent = gio ? (E.nome || '') : 'Aqui fica tudo registrado: o que falta, o que já foi pago e os comprovantes.';
-  var ge = $('geral'); ge.textContent = '';
-  ORDEM.forEach(function(k){ var l = el('div','lin'); l.appendChild(el('span','', E.grupos[k].nome)); l.appendChild(el('span','num', 'falta ' + brl(E.grupos[k].saldo))); ge.appendChild(l); });
-  var t = el('div','lin tot'); t.appendChild(el('span','','Falta no total')); t.appendChild(el('span','num', brl(E.geral.saldo))); ge.appendChild(t);
-
-  var ab = $('abas'); ab.textContent = '';
-  ORDEM.forEach(function(k){ var b = el('button', k===aba ? 'on' : ''); b.type = 'button'; b.setAttribute('role','tab'); b.appendChild(document.createTextNode(G[k].aba)); b.appendChild(el('small','', G[k].sub));
-    b.onclick = function(){ aba = k; desenha(); }; ab.appendChild(b); });
-  desenhaGrupo();
+  $('sub').textContent = gio ? (E.nome || '') : 'São três contas separadas. Cada uma tem seu saldo e seu botão.';
+  $('geral-saldo').textContent = brl(E.geral.saldo);
+  var cx = $('blocos'); cx.textContent = '';
+  ORDEM.forEach(function(k){ cx.appendChild(bloco(k, gio)); });
 }
 
-function desenhaGrupo(){
-  var g = E.grupos[aba], cfg = G[aba], gio = E.papel === 'gio';
-  $('g-rot').textContent = 'Falta pagar — ' + g.nome;
-  $('g-saldo').textContent = brl(g.saldo);
-  $('g-total').textContent = brl(g.total);
-  $('g-pago').textContent = brl(g.pago);
-  $('g-barra').style.width = (g.total ? Math.min(100, Math.round(g.pago/g.total*100)) : 0) + '%';
-  $('g-atraso').textContent = g.saldo <= 0.005 ? 'Tudo quitado 🎉' : (g.atrasado > 0 ? brl(g.atrasado) + ' com vencimento já passado' : '');
-  $('g-atraso').style.color = g.atrasado > 0 ? 'var(--bad)' : '';
+function bloco(k, gio){
+  var g = E.grupos[k], cfg = G[k], b = el('div','bloco b-' + k);
+  b.appendChild(el('div','rot', cfg.rot));
+  b.appendChild(el('div','muted small', g.saldo > 0.005 ? 'Falta pagar' : 'Tudo quitado 🎉'));
+  b.appendChild(el('div','saldo num', brl(g.saldo)));
+  b.appendChild(el('div','muted small num', 'Total ' + brl(g.total) + ' · já pago ' + brl(g.pago)));
+  var br = el('div','barra'), bi = el('i'); bi.style.width = (g.total ? Math.min(100, Math.round(g.pago/g.total*100)) : 0) + '%'; br.appendChild(bi); b.appendChild(br);
 
-  // cartão "como funciona / próxima"
-  var c = $('como'); c.textContent = ''; c.classList.remove('atrasada');
-  if (aba === 'ifood'){
-    c.appendChild(el('div','muted small','Como esta conta é paga'));
-    c.appendChild(el('div','','Pelo crédito que entra no cartão iFood. A cada entrada, lança-se o print e o valor: ele abate as parcelas da mais antiga para a mais nova.'));
-    if (g.proxima) c.appendChild(el('div','small muted','Próxima a ser abatida: ' + g.proxima.divida + ' · ' + mes(g.proxima.comp) + ' · faltam ' + brl(g.proxima.valor)));
-  } else if (aba === 'dia23'){
-    c.appendChild(el('div','muted small','Próxima parcela'));
-    if (g.proxima){
-      var atras = g.proxima.venc && g.proxima.venc < E.hoje; c.classList.toggle('atrasada', !!atras);
-      var l = el('div'); l.style.cssText = 'display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin-top:2px';
-      l.appendChild(el('b','',mes(g.proxima.comp))); l.appendChild(el('b','num',brl(g.proxima.valor))); c.appendChild(l);
-      var v = el('div','small', (atras ? 'Venceu em ' : 'Vence em ') + dia(g.proxima.venc)); v.style.color = atras ? 'var(--bad)' : 'var(--muted)'; c.appendChild(v);
-    } else c.appendChild(el('div','','Nenhuma parcela em aberto.'));
-  } else {
-    c.appendChild(el('div','muted small','Como esta conta é paga'));
-    c.appendChild(el('div','','Não tem parcela fixa. A cada pagamento, envie o comprovante e o valor pago: o saldo diminui.'));
+  var d = el('div','dica small');
+  if (k === 'ifood') d.appendChild(el('div','muted','Entrou crédito no cartão iFood? Lance o valor e o print. O sistema abate sozinho, da parcela mais antiga para a mais nova.'));
+  if (k === 'dia23'){
+    var px = mesesAbertos('dia23')[0];
+    if (px){ var atras = px.venc && px.venc < E.hoje;
+      var l = el('div','', 'Próxima: ' + mes(px.comp) + ' — ' + brl(px.valor)); l.style.fontWeight = '600'; d.appendChild(l);
+      var v = el('div','', (atras ? 'Venceu em ' : 'Vence em ') + dia(px.venc)); v.style.color = atras ? 'var(--bad)' : 'var(--muted)'; d.appendChild(v); }
   }
+  if (k === 'crp') d.appendChild(el('div','muted','Sem parcela fixa. A cada pagamento, envie o comprovante e o valor pago: o saldo diminui.'));
+  b.appendChild(d);
 
-  $('b-enviar').textContent = g.saldo > 0.005 ? cfg.botao : 'Tudo pago';
-  $('b-enviar').disabled = !(g.saldo > 0.005);
+  var bt = el('button','btn pri full', g.saldo > 0.005 ? cfg.botao : 'Tudo pago'); bt.type = 'button'; bt.disabled = !(g.saldo > 0.005);
+  bt.onclick = function(){ aba = k; abreEnviar(); }; b.appendChild(bt);
 
-  // parcelas
-  var cx = $('parcelas'); cx.textContent = '';
-  $('sec-parcelas').classList.toggle('hide', aba === 'crp');
-  $('tit-parcelas').textContent = cfg.parc || '';
-  if (aba === 'ifood') desenhaMeses(cx, g, gio);
-  if (aba === 'dia23'){ var card = el('div','card lista'); g.parcelas.forEach(function(p){ card.appendChild(linhaParcela(p, gio, true)); }); cx.appendChild(card); }
-
-  // histórico da dívida
-  $('tit-hist').textContent = cfg.hist;
-  var h = $('historico'); h.textContent = '';
-  var lista = E.pagamentos.filter(function(x){ return x.grupo === aba; });
-  if (!lista.length) h.appendChild(el('div','muted','Nada lançado por aqui ainda.'));
+  if (k !== 'crp'){
+    var dp = el('details','mais'); dp.open = !!abertos[k + 'p']; dp.ontoggle = function(){ abertos[k + 'p'] = dp.open; };
+    dp.appendChild(el('summary','', 'Ver parcelas (' + g.parcelas.length + ')'));
+    var pc = el('div'); pc.style.marginTop = '8px'; desenhaMeses(pc, g, gio, k === 'dia23'); dp.appendChild(pc); b.appendChild(dp);
+  }
+  var lista = E.pagamentos.filter(function(x){ return x.grupo === k; });
+  var dh = el('details','mais'); dh.open = !!abertos[k + 'h']; dh.ontoggle = function(){ abertos[k + 'h'] = dh.open; };
+  dh.appendChild(el('summary','', cfg.hist + ' (' + lista.length + ')'));
+  if (!lista.length) dh.appendChild(el('div','muted small','Nada lançado por aqui ainda.'));
   lista.forEach(function(x){
-    var d = el('div','pag'), t = el('div','top');
+    var p = el('div','pag'), t = el('div','top');
     t.appendChild(el('b','',x.quando)); t.appendChild(el('b','num',brl(x.valor)));
-    d.appendChild(t); d.appendChild(el('div','small muted','Lançado por ' + x.quem));
-    if (aba !== 'crp' && x.abat && x.abat.length){ var ul = el('ul'); x.abat.forEach(function(a){ ul.appendChild(el('li','', a.divida + (a.comp ? ' · ' + mes(a.comp) : '') + ': ' + brl(a.valor))); }); d.appendChild(ul); }
-    if (x.obs) d.appendChild(el('div','muted small','Obs.: ' + x.obs));
-    if (x.status === 'desfeito') d.appendChild(el('span','tag desfeito','Desfeito' + (x.desfeito_em ? ' em ' + x.desfeito_em : '')));
+    p.appendChild(t); p.appendChild(el('div','small muted','Lançado por ' + x.quem));
+    if (k !== 'crp' && x.abat && x.abat.length){ var ul = el('ul'); x.abat.forEach(function(a){ ul.appendChild(el('li','', a.divida + (a.comp ? ' · ' + mes(a.comp) : '') + ': ' + brl(a.valor))); }); p.appendChild(ul); }
+    if (x.obs) p.appendChild(el('div','muted small','Obs.: ' + x.obs));
+    if (x.status === 'desfeito') p.appendChild(el('span','tag desfeito','Desfeito' + (x.desfeito_em ? ' em ' + x.desfeito_em : '')));
     var a = el('div','acoes');
-    if (x.tem_arquivo){ var b = el('button','btn mini', aba === 'ifood' ? 'Ver print' : 'Ver comprovante'); b.onclick = function(){ ver(x, b); }; a.appendChild(b); }
+    if (x.tem_arquivo){ var bv = el('button','btn mini', k === 'ifood' ? 'Ver print' : 'Ver comprovante'); bv.onclick = function(){ ver(x, bv); }; a.appendChild(bv); }
     if (gio && x.link){ var lk = el('a','btn mini','Abrir no Drive'); lk.href = x.link; lk.target = '_blank'; lk.rel = 'noopener'; lk.style.textDecoration = 'none'; a.appendChild(lk); }
     if (gio && x.status !== 'desfeito'){ var u = el('button','btn mini perigo','Desfazer');
       u.onclick = function(){ confirma('Desfazer lançamento', 'O lançamento de ' + brl(x.valor) + ' (' + x.quando + ') é desfeito e o que ele abateu volta a ficar em aberto. O arquivo fica guardado no Drive, marcado como desfeito.', {acao:'desfazer', pagamento_id:x.id}); };
       a.appendChild(u); }
-    d.appendChild(a); h.appendChild(d);
+    p.appendChild(a); dh.appendChild(p);
   });
+  b.appendChild(dh);
+  return b;
 }
 
 function linhaParcela(p, gio, comMes){
@@ -370,18 +351,20 @@ function linhaParcela(p, gio, comMes){
   return li;
 }
 
-function desenhaMeses(cx, g, gio){
+function desenhaMeses(cx, g, gio, comVenc){
   var gr = {}, ordem = [];
   g.parcelas.forEach(function(p){ var k = p.comp || 'zzzz'; if(!gr[k]){ gr[k] = {comp:p.comp, itens:[], total:0, falta:0}; ordem.push(k); } gr[k].itens.push(p); gr[k].total += p.valor; gr[k].falta += p.falta; });
   ordem.sort(); var abriu = false;
   ordem.forEach(function(k){ var x = gr[k];
     var pagas = x.itens.filter(function(p){ return p.status === 'paga'; }).length;
     var algum = x.itens.some(function(p){ return p.pago > 0; });
-    var st = pagas === x.itens.length ? 'paga' : (algum ? 'parcial' : 'aberta');
+    var atr = x.itens.some(function(p){ return p.status === 'atrasada'; });
+    var venc = x.itens.map(function(p){ return p.venc; }).filter(String).sort()[0];
+    var st = pagas === x.itens.length ? 'paga' : (atr ? 'atrasada' : (algum ? 'parcial' : 'aberta'));
     var d = el('details','mes'), s = el('summary');
     if (!abriu && st !== 'paga'){ d.open = true; abriu = true; }
     var t = el('div','tit'); t.appendChild(el('b','',mes(x.comp)));
-    t.appendChild(el('span','muted small', x.itens.length + (x.itens.length > 1 ? ' itens' : ' item') + (st === 'paga' ? '' : ' · total ' + brl(x.total))));
+    t.appendChild(el('span','muted small', (comVenc && venc && st !== 'paga' ? 'vence ' + dia(venc) + ' · ' : '') + x.itens.length + (x.itens.length > 1 ? ' itens' : ' item') + (st === 'paga' ? '' : ' · total ' + brl(x.total))));
     var v = el('div','val'); v.appendChild(el('div','num', st === 'paga' ? brl(x.total) : 'faltam ' + brl(x.falta))); v.appendChild(el('span','tag '+st, NOME_TAG[st]));
     s.appendChild(t); s.appendChild(v); d.appendChild(s);
     var its = el('div','itens'); x.itens.forEach(function(p){ its.appendChild(linhaParcela(p, gio, false)); });
@@ -400,11 +383,11 @@ function abreEnviar(){
   if (aba !== 'dia23') $('rot-valor').textContent = cfg.rotValor;
   if (aba === 'dia23'){
     var cx = $('lista-meses'); cx.textContent = '';
-    abertasOrd('dia23').forEach(function(p, i){
+    mesesAbertos('dia23').forEach(function(m, i){
       var li = el('label','item'); li.style.margin = '0'; li.style.fontWeight = '400';
-      var c = el('input'); c.type = 'checkbox'; c.checked = i === 0; c.value = p.id; c.dataset.v = p.falta; c.onchange = soma;
-      var nm = el('span','nm'); nm.appendChild(el('div','',mes(p.comp))); nm.appendChild(el('div','muted small','vence ' + dia(p.venc)));
-      li.appendChild(c); li.appendChild(nm); li.appendChild(el('span','num',brl(p.falta))); cx.appendChild(li);
+      var c = el('input'); c.type = 'checkbox'; c.checked = i === 0; c.value = m.ids.join(','); c.dataset.v = m.valor; c.onchange = soma;
+      var nm = el('span','nm'); nm.appendChild(el('div','',mes(m.comp))); nm.appendChild(el('div','muted small','vence ' + dia(m.venc) + ' · ' + m.nomes.join(' + ')));
+      li.appendChild(c); li.appendChild(nm); li.appendChild(el('span','num',brl(m.valor))); cx.appendChild(li);
     });
     soma();
   }
@@ -434,7 +417,7 @@ function tipoDe(f){ var t = (f.type||'').toLowerCase(); if (t) return t; var x =
 function confirmaEnvio(){
   erro('erro-enviar','');
   var corpo = {acao:'enviar', grupo:aba, obs:$('obs').value.trim()}, f = $('arquivo').files[0];
-  if (aba === 'dia23'){ corpo.parcelas = marcados().map(function(c){ return c.value; }); if (!corpo.parcelas.length) return erro('erro-enviar','Marque o mês que você pagou.'); }
+  if (aba === 'dia23'){ corpo.parcelas = [].concat.apply([], marcados().map(function(c){ return c.value.split(','); })); if (!corpo.parcelas.length) return erro('erro-enviar','Marque o mês que você pagou.'); }
   else { corpo.valor = num($('valor').value); if (!(corpo.valor > 0)) return erro('erro-enviar','Digite o valor.');
     if (corpo.valor > E.grupos[aba].saldo + 0.005) return erro('erro-enviar','Esse valor é maior que o saldo desta conta (' + brl(E.grupos[aba].saldo) + ').'); }
   if (!f) return erro('erro-enviar', aba === 'ifood' ? 'Anexe o print do valor que entrou.' : 'Anexe o comprovante (foto, print ou PDF).');
@@ -445,7 +428,7 @@ function confirmaEnvio(){
   lerArquivo(f).then(function(b64){ corpo.arquivo = {nome:f.name, tipo:tipo, base64:b64}; return chama(corpo); })
     .then(function(d){ E = d; fecha(); desenha();
       var a = $('aviso'); a.className = 'okmsg';
-      a.textContent = '✓ Lançado em ' + E.grupos[d.enviado.grupo].nome + ': ' + brl(d.enviado.valor) + (d.enviado.descricao ? ' — ' + d.enviado.descricao : '') + '.' + (d.enviado.aviso ? ' A Gio foi avisada.' : '');
+      a.textContent = '✓ Lançado em ' + G[d.enviado.grupo].rot + ': ' + brl(d.enviado.valor) + (d.enviado.descricao && d.enviado.grupo !== 'crp' ? ' — ' + d.enviado.descricao : '') + '.' + (d.enviado.aviso ? ' A Gio foi avisada.' : '');
       window.scrollTo(0,0); })
     .catch(function(e){ erro('erro-enviar', e.message); })
     .then(function(){ ocupado(b, false); });
@@ -480,7 +463,6 @@ function entra(s, lembrar, silencioso){
 }
 $('f-entrada').onsubmit = function(ev){ ev.preventDefault(); var s = $('senha').value.trim(); if (s) entra(s, $('lembrar').checked, false); };
 $('b-sair').onclick = function(){ mem.del('acerto_s'); senha = ''; E = null; $('senha').value = ''; mostra('tela-entrada'); };
-$('b-enviar').onclick = abreEnviar;
 $('valor').oninput = previa;
 $('b-confirmar').onclick = confirmaEnvio;
 [].forEach.call(document.querySelectorAll('[data-fechar]'), function(b){ b.onclick = fecha; });
